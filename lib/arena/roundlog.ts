@@ -23,7 +23,7 @@ function describeCall(name:string,args:Record<string,unknown>){
  if(name==='wait')return args.reason?`wait (${clip(args.reason,100)})`:'wait';
  if(name==='set_plan')return `set_plan “${clip(args.plan,500)}”`;
  if(name==='set_strategy'){
-  const vars=(Array.isArray(args.vars)?args.vars:[]).map((v:any)=>`${v?.name} = ${v?.value}`),orders=(Array.isArray(args.orders)?args.orders:[]).map((o:any)=>`${o?.side} ${o?.quantity} @ ${o?.price}${o?.when?' when '+o.when:''}`);
+  const vars=(Array.isArray(args.vars)?args.vars:[]).map((v:any)=>`${v?.name} = ${v?.value}`),orders=(Array.isArray(args.orders)?args.orders:[]).map((o:any)=>`${o?.side} ${o?.quantity} @ ${o?.price}${o?.when?' when '+o.when:''}${o?.reduceOnly?' reduce-only':''}${o?.postOnly?' post-only':''}`);
   return clip(`set_strategy${args.note?' “'+args.note+'”':''}: ${[...vars,...orders,`maxPosition ${args.maxPosition}`,...(args.stopWhen?[`stop when ${args.stopWhen}`]:[])].join('; ')}`,700);
  }
  return name;
@@ -32,10 +32,11 @@ function describeOutcome(r:any){
  if(!r||typeof r!=='object')return '';
  if(r.ok===false)return '✗ '+clip(r.error||'failed',160);
  const x=r.result;if(!x||typeof x!=='object')return '✓';
- if('filledQuantity' in x||'filled' in x){const filled=x.filledQuantity??x.filled,resting=x.remainingQuantity??x.resting,parts=[String(x.status??'')];if(filled)parts.push(`filled ${filled}${x.averageFillPrice!=null?' @ '+money(x.averageFillPrice):''}`);if(resting)parts.push(`${resting} resting`);if(x.canceledQuantity)parts.push(`${x.canceledQuantity} canceled`);return '✓ '+parts.filter(Boolean).join(', ');}
+ if('filledQuantity' in x||'filled' in x){const filled=x.filledQuantity??x.filled,resting=x.remainingQuantity??x.resting,parts=[String(x.status??'')];if(filled)parts.push(`filled ${filled}${x.averageFillPrice!=null?' @ '+money(x.averageFillPrice):''}`);if(resting)parts.push(`${resting} resting`);if(x.canceledQuantity??x.canceled)parts.push(`${x.canceledQuantity??x.canceled} canceled`);if(x.strategySlotsPaused?.length)parts.push(`strategy slots ${x.strategySlotsPaused.join(', ')} paused`);return '✓ '+parts.filter(Boolean).join(', ');}
+ if(x.unchanged)return `✓ v${x.version} unchanged; orders keep queue priority`;
  if('rightNow' in x)return `✓ v${x.version} running; right now: ${(x.rightNow?.orders||[]).map((o:any)=>o.active?`${o.side} ${o.quantity} @ ${money(o.price)}`:`${o.side} off${o.problem?' ('+o.problem+')':''}`).join(', ')}`;
  if('plan' in x&&x.status==='saved')return '✓ plan saved';
- if('canceled' in x)return `✓ ${x.status==='stopped'?'strategy stopped, ':''}canceled ${x.canceled}`;
+ if('canceled' in x)return `✓ ${x.status==='stopped'?'strategy stopped, ':''}canceled ${x.canceled}${x.strategySlotsPaused?.length?'; strategy slots '+x.strategySlotsPaused.join(', ')+' paused':''}`;
  if(Array.isArray(x.ticks))return `✓ read ${x.ticks.length} Atlas executions${x.total!=null?' of '+x.total:''}`;
  if(Array.isArray(x.fills))return `✓ read ${x.fills.length} fills`;
  if(x.book)return `✓ read the full snapshot (${(x.book.bids?.length||0)+(x.book.asks?.length||0)} levels, ${Array.isArray(x.atlas?.ticks)?x.atlas.ticks.length:0} Atlas executions)`;

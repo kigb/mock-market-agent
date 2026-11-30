@@ -63,6 +63,9 @@ export function summarizeAction(action:Intent,outcome:{ok:boolean;result?:any;er
   summary.marketableAtObservation=marketable;
   if(outcome.ok&&outcome.result)Object.assign(summary,{orderId:outcome.result.orderId,status:outcome.result.status,filledQuantity:outcome.result.filledQuantity,averageFillPrice:outcome.result.averageFillPrice,missedFill:marketable&&!outcome.result.filledQuantity});
  }
+ if(outcome.result?.strategySlotsPaused)summary.strategySlotsPaused=outcome.result.strategySlotsPaused;
+ if(action.reduceOnly!==undefined)summary.reduceOnly=action.reduceOnly;
+ if(outcome.result?.canceledQuantity)summary.canceledQuantity=outcome.result.canceledQuantity;
  if(action.action==='cancel_order')summary.orderId=action.orderId;
  if(action.action==='set_plan')summary.plan=typeof action.plan==='string'?action.plan.slice(0,600):null;
  if(action.action==='set_strategy'||action.action==='clear_strategy')Object.assign(summary,{version:outcome.result?.version??null,...(action.action==='set_strategy'?{orders:Array.isArray(action.orders)?action.orders.length:null,maxPosition:action.maxPosition??null}:{})});

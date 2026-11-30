@@ -394,6 +394,10 @@
                   },
                   "postOnly": {
                     "type": "boolean"
+                  },
+                  "reduceOnly": {
+                    "type": "boolean",
+                    "description": "Only reduce existing inventory. Size is clipped at execution and resting orders shrink or cancel as position changes; never reverses through flat."
                   }
                 },
                 "required": [
@@ -882,6 +886,10 @@
                   },
                   "orderId": {
                     "type": "string"
+                  },
+                  "reduceOnly": {
+                    "type": "boolean",
+                    "description": "Only reduce existing inventory. Size is clipped at execution and resting orders shrink or cancel as position changes; never reverses through flat."
                   }
                 },
                 "required": [

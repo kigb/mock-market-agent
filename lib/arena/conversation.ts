@@ -15,7 +15,7 @@ export function leanSnapshot<T>(value:T,others?:PartyLabels):T{
 export function leanToolResult<T extends {ok:boolean;result?:any}>(entry:T,others?:PartyLabels):T{
  if(!entry.ok||!entry.result||typeof entry.result!=='object')return entry;
  const r=entry.result;
- if('filledQuantity' in r)return {...entry,result:{orderId:r.orderId,status:r.status,filled:r.filledQuantity,...(r.filledQuantity?{averageFillPrice:r.averageFillPrice}:{}),...(r.remainingQuantity?{resting:r.remainingQuantity}:{})}};
+ if('filledQuantity' in r)return {...entry,result:{orderId:r.orderId,status:r.status,filled:r.filledQuantity,...(r.filledQuantity?{averageFillPrice:r.averageFillPrice}:{}),...(r.remainingQuantity?{resting:r.remainingQuantity}:{}),...(r.canceledQuantity?{canceled:r.canceledQuantity}:{}),...(r.reduceOnly?{reduceOnly:true}:{}),...(r.strategySlotsPaused?{strategySlotsPaused:r.strategySlotsPaused}:{})}};
  if('book' in r)return {...entry,result:leanSnapshot(r,others)};
  return entry;
 }
@@ -36,7 +36,7 @@ export const labelParty=(id:unknown,me:unknown,others?:PartyLabels)=>id==='$atla
 export const labelTicks=(ticks:any[],me:unknown,others?:PartyLabels)=>ticks.map(t=>Array.isArray(t.executions)?{...t,executions:t.executions.map((x:any)=>({...x,maker:labelParty(x.maker,me,others)}))}:t);
 // The trading view of the account: what a market maker needs to manage inventory and notice adverse selection.
 export const leanPosition=(p:any)=>({position:p.position,cash:p.cash,pnl:p.pnl,realizedPnl:p.realizedPnl,unrealizedPnl:p.unrealizedPnl,averageEntry:p.averageEntry,fills:p.fills,makerFills:p.makerFills,takerFills:p.takerFills,peakPosition:p.peakPosition,maxDrawdown:p.maxDrawdown});
-export const leanOrders=(orders:any[],serverTime:number)=>orders.map(x=>({id:x.id,side:x.side,price:x.price,quantity:x.quantity,filled:typeof x.originalQuantity==='number'?x.originalQuantity-x.quantity:0,ageMs:typeof x.time==='number'&&typeof serverTime==='number'?Math.max(0,serverTime-x.time):null,...(x.auto?{placedBy:'strategy v'+x.auto}:{})}));
+export const leanOrders=(orders:any[],serverTime:number)=>orders.map(x=>({id:x.id,side:x.side,price:x.price,quantity:x.quantity,filled:typeof x.originalQuantity==='number'?x.originalQuantity-x.quantity:0,ageMs:typeof x.time==='number'&&typeof serverTime==='number'?Math.max(0,serverTime-x.time):null,...(x.auto?{placedBy:'strategy v'+x.auto}:{}),...(x.reduceOnly?{reduceOnly:true}:{})}));
 // The per-turn header: the minimum every decision needs. Everything else is pulled through the read tools.
 export function headerSnapshot(o:any,sinceTime:number){
  const ticks:any[]=Array.isArray(o?.atlas?.ticks)?o.atlas.ticks:[],filled=ticks.filter(t=>t.filledQuantity>0);

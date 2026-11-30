@@ -2,7 +2,7 @@ import {LIMIT_BAND_CENTS, OFFSET_DEGREES_OF_FREEDOM, OFFSET_SCALE_CENTS, student
 import {BOT_MODES,DEFAULT_BOT_MODE,modeConfig,type BotMode} from './modes.ts';
 import {defaultAgent,MAX_AGENTS} from './presets.ts';
 import {sha256,sha256Hex,bytesFromHex,randomHex} from './sha256.ts';
-import {compileProgram,evaluateProgram,StrategyError,STRATEGY_INTERVAL_MS,type ProgramSpec,type Value} from './strategy.ts';
+import {compileProgram,evaluateProgram,strategyWarnings,StrategyError,STRATEGY_INTERVAL_MS,type ProgramSpec,type Value} from './strategy.ts';
 export {MAX_AGENTS,STRATEGY_INTERVAL_MS};
 // Hard cap on a standing strategy's maxPosition in modes without a position limit.
 export const STRATEGY_POSITION_CAP=100;
@@ -29,17 +29,17 @@ const LEGACY_SETTLEMENT_CENTS = 5000;
 export type Side = 'buy' | 'sell';
 export type AgentSpec = {preset?:string;name:string;provider:'baseline'|'modal'|'sail'|'fireworks'|'external';model?:string;strategy?:'maker'|'mean_reversion'|'momentum';intervalMs?:number;strategyTools?:boolean};
 // A standing strategy: the stored program plus the order each slot currently owns. recent keeps the last few automatic actions for get_strategy.
-export type Program=ProgramSpec&{version:number;installedAt:number;status:'running'|'stopped';stopReason?:string;slots:{orderId?:string;price?:number;target?:number;blocked?:string}[];actions:number;rejects:number;lastError?:string;recent:Record<string,unknown>[]};
+export type Program=ProgramSpec&{version:number;installedAt:number;status:'running'|'stopped';stopReason?:string;slots:{orderId?:string;price?:number;target?:number;blocked?:string;paused?:boolean}[];actions:number;rejects:number;lastError?:string;recent:Record<string,unknown>[]};
 // One strategy evaluation that acted; drained by the store into the decisions table with source "strategy". Never persisted in the game state.
 export type AutoRecord={agentId:string;time:number;version:number;bestBid:number|null;bestAsk:number|null;actions:Record<string,unknown>[]};
 export type Agent = AgentSpec & {plan?:string;planAt?:number;auto?:Program;autoActions?:number;autoRejects?:number;autoTakerQuantity?:number;autoFills?:number;autoFilledQuantity?:number;id:string;token:string;cash:number;position:number;average:number;realized:number;orders:number;submittedQuantity:number;filledQuantity:number;fills:number;makerFills:number;takerFills:number;cancellations:number;expired:number;peakPosition:number;peakPnl:number;maxDrawdown:number;calls:number;historyMessages?:number;errors:number;latencyMs:number;latencySamples:number;promptTokens:number;cachedPromptTokens?:number;cacheReportedPromptTokens?:number;completionTokens:number;lastDecision:number;leaseUntil:number;leaseId:string;requestWindow:number;requestCount:number};
-export type Order = {id:string;agentId:string;side:Side;price:number;quantity:number;originalQuantity:number;sequence:number;time:number;auto?:number};
+export type Order = {id:string;agentId:string;side:Side;price:number;quantity:number;originalQuantity:number;sequence:number;time:number;auto?:number;reduceOnly?:boolean};
 export type BotSelection = 'best'|'worst';
 export type AtlasArrival = {time:number;side:Side;quantity:number;limit:number;distance?:number};
 export type BotTick = {time:number;side:Side;selection:BotSelection;limitPrice?:number;referenceMid?:number;distance?:number;bestBid?:number|null;bestAsk?:number|null;skipReason?:'one_sided'|'wide_spread'|'no_executable_liquidity';requestedQuantity:number;filledQuantity:number;canceledQuantity:number;averageFillPrice:number|null;bestAvailablePrice:number|null;worstAvailablePrice:number|null;executions:{price:number;quantity:number;maker:string}[]};
 export type Fill = {id:number;time:number;price:number;quantity:number;side:Side;maker:string;taker:string;botSelection?:BotSelection};
 export type Event = {id:number;time:number;agentId:string;type:'order'|'fill'|'cancel'|'decision'|'error'|'system';message:string};
-export type Intent = {action:'place_order'|'cancel_order'|'cancel_all'|'replace_order'|'wait'|'get_rules'|'get_order_book'|'get_position'|'get_atlas_history'|'get_fills'|'get_strategy'|'set_plan'|'set_strategy'|'clear_strategy';plan?:string;note?:string;vars?:unknown;orders?:unknown;maxPosition?:number;stopWhen?:string;side?:Side;type?:'limit'|'market';quantity?:number;price?:number;orderId?:string;reason?:string;limit?:number;timeInForce?:'GTC'|'IOC';postOnly?:boolean};
+export type Intent = {action:'place_order'|'cancel_order'|'cancel_all'|'replace_order'|'wait'|'get_rules'|'get_order_book'|'get_position'|'get_atlas_history'|'get_fills'|'get_strategy'|'set_plan'|'set_strategy'|'clear_strategy';plan?:string;note?:string;vars?:unknown;orders?:unknown;maxPosition?:number;stopWhen?:string;side?:Side;type?:'limit'|'market';quantity?:number;price?:number;orderId?:string;reason?:string;limit?:number;timeInForce?:'GTC'|'IOC';postOnly?:boolean;reduceOnly?:boolean};
 export type Valuation={price:number|null;source:'midpoint'|'last_trade'|'unpriced'|'legacy_fixed'|'realized_only'|'atlas_center'|'window_vwap'|'full_round_vwap';bestBid:number|null;bestAsk:number|null};
 export type Game = {autoAt?:number;autoOut?:AutoRecord[];schema:2|3|4|5|6|7|8|9;botMode?:BotMode;tradeNotional?:number;tradeQuantity?:number;settlementTrades?:{time:number;price:number;quantity:number;event:string}[];settlement?:{source:string;price:number|null;quality:'low'|'normal'|'no_trades';windowVolume:number;windowEvents:number;fullRoundVwap:number|null;windowVwap:number|null;closingMidpoint:number|null;accounts:{agentId:string;cashBefore:number;positionBefore:number;cashAfter:number;positionAfter:number}[]};id:string;hostToken:string;owner:string;createdAt:number;status:'lobby'|'running'|'finished';startedAt:number|null;endsAt:number|null;finishedAt:number|null;seed:number;durationMs?:number;rng:number;sequence:number;botAt:number;botAttempts:number;botTicks?:BotTick[];atlasNonce?:number;atlasSecret?:string;atlasCommitment?:string;atlasCenter?:number;atlasPlan?:AtlasArrival[];agents:Agent[];orders:Order[];fills:Fill[];events:Event[];receipts:{agentId:string;id:string;result:unknown;signature?:string}[];series:{time:number;price:number;volume:number}[];lastPrice:number|null;firstPrice?:number|null;volume:number;finalBook:ReturnType<typeof orderBook>|null;closingValuation?:Valuation};
 export class ArenaError extends Error {status:number;constructor(message:string,status=400){super(message);this.name='ArenaError';this.status=status;}}
@@ -156,29 +156,53 @@ function account(a:Agent,side:Side,qty:number,price:number,maker:boolean,legacy=
  a.position+=change;a.cash-=change*price;a.filledQuantity+=qty;a.fills++;if(maker)a.makerFills++;else a.takerFills++;
  a.peakPosition=Math.max(a.peakPosition,Math.abs(a.position));if(!market){a.peakPnl=Math.max(a.peakPnl,pnl(a,legacy));a.maxDrawdown=Math.max(a.maxDrawdown,a.peakPnl-pnl(a,legacy));}
 }
-export function match(g:Game,a:Agent,side:Side,type:'limit'|'market',quantity:number,price:number|null,now:number,selection:BotSelection='best'){
+function reducible(a:Agent,side:Side){return Math.max(0,side==='buy'?-a.position:a.position);}
+function trimReduceOnlyOrders(g:Game,a:Agent,now:number){
+ const room={buy:reducible(a,'buy'),sell:reducible(a,'sell')};
+ for(const o of g.orders.filter(o=>o.agentId===a.id&&o.reduceOnly).sort((a,b)=>a.sequence-b.sequence)){
+  const keep=Math.min(o.quantity,room[o.side]);room[o.side]-=keep;
+  if(keep===o.quantity)continue;
+  o.originalQuantity-=o.quantity-keep;o.quantity=keep;
+  if(!keep){g.orders=g.orders.filter(x=>x!==o);a.cancellations++;}
+  addEvent(g,now,a.id,'cancel',`Reduce-only resized ${o.id} to ${keep}; no reversal through flat.`);
+ }
+}
+// Manual intervention takes control of the affected slot until set_strategy explicitly resumes it.
+function pauseSlots(a:Agent,orderId?:string){
+ const paused:number[]=[];
+ if(a.auto?.status==='running')a.auto.slots.forEach((slot,i)=>{
+  if(orderId===undefined||slot.orderId===orderId){a.auto!.slots[i]={paused:true};paused.push(i);}
+ });
+ return paused;
+}
+export function match(g:Game,a:Agent,side:Side,type:'limit'|'market',quantity:number,price:number|null,now:number,selection:BotSelection='best',reduceOnly=false){
  if(selection!=='best'&&selection!=='worst')throw new ArenaError('Unknown execution selection.');
  if(selection==='worst'&&(a.id!=='$atlas'||g.schema!==5||type!=='market'||price!==null))throw new ArenaError('Only Atlas may use worst-first execution.');
  if(a.id==='$atlas'&&g.schema>=5&&(!Number.isInteger(quantity)||quantity<1||quantity>5))throw new ArenaError('Atlas quantity must be 1–5 contracts per attempt.');
- let remaining=quantity,notional=0,filled=0;const id='ord_'+(++g.sequence);
+ let remaining=reduceOnly?Math.min(quantity,reducible(a,side)):quantity,notional=0,filled=0,canceled=quantity-remaining;const id='ord_'+(++g.sequence);
  a.orders++;a.submittedQuantity+=quantity;
  const priority=sorted(g,side==='buy'?'sell':'buy');
  if(selection==='worst')priority.sort((x,y)=>(side==='buy'?y.price-x.price:x.price-y.price)||x.sequence-y.sequence);
  for(const resting of priority){
-  if(!remaining)break;if(price!==null&&(side==='buy'?resting.price>price:resting.price<price))break;
+  if(!remaining)break;if(!g.orders.includes(resting))continue;if(price!==null&&(side==='buy'?resting.price>price:resting.price<price))break;
   if(resting.agentId===a.id){g.orders=g.orders.filter(o=>o.id!==resting.id);a.cancellations++;addEvent(g,now,a.id,'cancel',`Self-match prevention canceled ${resting.id}.`);continue;}
-  const qty=Math.min(remaining,resting.quantity),maker=g.agents.find(x=>x.id===resting.agentId)!;
+  const maker=g.agents.find(x=>x.id===resting.agentId)!;
+  const qty=Math.min(remaining,resting.quantity,resting.reduceOnly?reducible(maker,resting.side):Infinity);
+  if(!qty){g.orders=g.orders.filter(o=>o!==resting);maker.cancellations++;continue;}
   resting.quantity-=qty;remaining-=qty;filled+=qty;notional+=qty*resting.price;
   if(resting.auto){maker.autoFills=(maker.autoFills??0)+1;maker.autoFilledQuantity=(maker.autoFilledQuantity??0)+qty;}
   account(a,side,qty,resting.price,false,g.schema===2,g.schema>=4);account(maker,side==='buy'?'sell':'buy',qty,resting.price,true,g.schema===2,g.schema>=4);
   const f:Fill={id:++g.sequence,time:now,price:resting.price,quantity:qty,side,maker:maker.id,taker:a.id,...(a.id==='$atlas'&&g.schema===5?{botSelection:selection}:{})};g.fills.push(f);if(isRelative(g)){g.tradeNotional=(g.tradeNotional??0)+f.price*qty;g.tradeQuantity=(g.tradeQuantity??0)+qty;(g.settlementTrades??=[]).push({time:now,price:f.price,quantity:qty,event:id});g.settlementTrades=g.settlementTrades.filter(t=>t.time>=now-10000);}g.lastPrice=f.price;if(g.firstPrice==null)g.firstPrice=f.price;g.volume+=qty;g.series.push({time:now,price:f.price/100,volume:g.volume});
+  trimReduceOnlyOrders(g,maker,now);trimReduceOnlyOrders(g,a,now);
   addEvent(g,now,a.id,'fill',`${a.name}${a.id==='$atlas'&&g.schema===5?' ['+selection+' price]':''} ${side==='buy'?'bought':'sold'} ${qty} @ ${(f.price/100).toFixed(2)} from ${maker.name}.`);
  }
  g.orders=g.orders.filter(o=>o.quantity>0);
- if(remaining&&type==='limit')g.orders.push({id,agentId:a.id,side,price:price!,quantity:remaining,originalQuantity:quantity,sequence:g.sequence,time:now});
+ if(reduceOnly){const allowed=Math.min(remaining,Math.max(0,reducible(a,side)-(type==='limit'?g.orders.filter(o=>o.agentId===a.id&&o.side===side&&o.reduceOnly).reduce((n,o)=>n+o.quantity,0):0)));canceled+=remaining-allowed;remaining=allowed;}
+ if(remaining&&type==='limit')g.orders.push({id,agentId:a.id,side,price:price!,quantity:remaining,originalQuantity:filled+remaining,sequence:g.sequence,time:now,...(reduceOnly?{reduceOnly:true}:{})});
+ trimReduceOnlyOrders(g,a,now);
  g.fills=g.fills.slice(-1200);
  g.series=g.series.slice(-500);revalue(g);
- return {orderId:id,filledQuantity:filled,remainingQuantity:type==='limit'?remaining:0,canceledQuantity:type==='market'?remaining:0,averageFillPrice:filled?notional/filled/100:null,status:remaining?(type==='limit'?(filled?'partially_filled':'open'):(filled?'partially_filled':'unfilled')):'filled'};
+ return {orderId:id,filledQuantity:filled,remainingQuantity:type==='limit'?remaining:0,canceledQuantity:canceled+(type==='market'?remaining:0),averageFillPrice:filled?notional/filled/100:null,status:remaining?(type==='limit'?(filled?'partially_filled':'open'):(filled?'partially_filled':'unfilled')):(filled?'filled':'unfilled')};
 }
 // Limit IOC at normal price priority. No summary event: the limit and unfilled size stay hidden until the close.
 function arriveAtlas(g:Game,until:number){
@@ -225,28 +249,29 @@ function runStrategies(g:Game,now:number){
   const p=a.auto!,env=strategyEnv(g,a,now),actions:Record<string,unknown>[]=[],targets=evaluateProgram(p,env);
   if(targets.stop){const canceled=cancelSlots(g,a);p.status='stopped';p.stopReason='stopWhen';actions.push({action:'stop',ok:true,reason:'stopWhen became true',canceled});}
   else for(const [i,target] of targets.orders.entries()){
-   const slot=p.slots[i],resting=slot.orderId?g.orders.find(o=>o.id===slot.orderId&&o.agentId===a.id):undefined;
+   const slot=p.slots[i];if(slot.paused)continue;
+   const spec=p.orders[i],resting=slot.orderId?g.orders.find(o=>o.id===slot.orderId&&o.agentId===a.id):undefined;
    // maxPosition is a hard cap counting the position and every other resting order on the same side, manual ones included.
    const cap=isRelative(g)?Math.min(p.maxPosition,20):p.maxPosition,reserved=g.orders.filter(o=>o.agentId===a.id&&o.side===target.side&&o!==resting).reduce((n,o)=>n+o.quantity,0);
-   const room=target.side==='buy'?cap-a.position-reserved:cap+a.position-reserved,quantity=target.active?Math.min(target.quantity,room,isRelative(g)?20:1000):0,cents=target.price===null?null:Math.round(target.price*100);
+   const room=target.side==='buy'?cap-a.position-reserved:cap+a.position-reserved,quantity=target.active?Math.min(target.quantity,room,isRelative(g)?20:1000,spec.reduceOnly?Math.max(0,reducible(a,target.side)-reserved):Infinity):0,cents=target.price===null?null:Math.round(target.price*100);
    if(quantity<1||cents===null){
-    if(resting){g.orders=g.orders.filter(o=>o!==resting);a.cancellations++;actions.push({slot:i,action:'cancel',ok:true,side:target.side,reason:target.problem??(target.active?'maxPosition reached':'when is false')});}
+    if(resting){try{throttle(a,now);}catch(e){if(!(e instanceof ArenaError))throw e;actions.push({slot:i,action:'cancel',ok:false,error:e.message});break;}g.orders=g.orders.filter(o=>o!==resting);a.cancellations++;actions.push({slot:i,action:'cancel',ok:true,side:target.side,orderId:resting.id,reason:target.problem??(target.active?'maxPosition reached':'when is false')});}
     p.slots[i]={};continue;
    }
    // A partly filled quote is left to finish; it is only replaced when its price or intended size changes.
-   const wanted=`${target.side}:${cents}:${quantity}`;
-   if(resting&&resting.side===target.side&&resting.price===cents&&slot.target===quantity||!resting&&slot.blocked===wanted)continue;
+   if(resting&&resting.side===target.side&&resting.price===cents&&slot.target===quantity)continue;
    try{
-    const r=intent(g,a,{action:resting?'replace_order':'place_order',side:target.side,type:'limit',quantity,price:cents/100,...(resting?{orderId:resting.id}:{})},now) as ReturnType<typeof match>;
+    const r=intent(g,a,{action:resting?'replace_order':'place_order',side:target.side,type:'limit',quantity,price:cents/100,reduceOnly:!!spec.reduceOnly,postOnly:!!spec.postOnly,...(resting?{orderId:resting.id}:{})},now,undefined,'strategy') as ReturnType<typeof match>;
     const placed=g.orders.find(o=>o.id===r.orderId);if(placed)placed.auto=p.version;
+    delete p.lastError;
     p.slots[i]=placed?{orderId:placed.id,price:cents,target:quantity}:{};a.autoTakerQuantity=(a.autoTakerQuantity??0)+r.filledQuantity;
-    actions.push({slot:i,action:resting?'replace':'place',ok:true,side:target.side,price:cents/100,quantity,status:r.status,filledQuantity:r.filledQuantity,averageFillPrice:r.averageFillPrice});
+    actions.push({slot:i,action:resting?'replace':'place',ok:true,side:target.side,price:cents/100,quantity,orderId:r.orderId,...(resting?{replacedOrderId:resting.id}:{}),status:r.status,filledQuantity:r.filledQuantity,averageFillPrice:r.averageFillPrice});
    }catch(e){
     if(!(e instanceof ArenaError))throw e;
     p.lastError=e.message;actions.push({slot:i,action:resting?'replace':'place',ok:false,side:target.side,price:cents/100,quantity,error:e.message});
     if(e.status===429)break;
-    // An identical order is not retried every tick; it is tried again as soon as the target changes.
-    if(!resting)p.slots[i]={blocked:wanted};
+    // Re-evaluate transient failures (capacity, post-only crossing) on the next tick.
+    if(!resting)p.slots[i]={};
    }
   }
   if(!actions.length)continue;
@@ -264,25 +289,31 @@ function runClock(g:Game,until:number){
  }
  arriveAtlas(g,until);
 }
-export function programSummary(a:Agent){const p=a.auto;return p?{version:p.version,status:p.status,...(p.stopReason?{stopReason:p.stopReason}:{}),actions:a.autoActions??0,rejected:a.autoRejects??0,fillsOnStrategyOrders:a.autoFills??0,...(p.lastError?{lastError:p.lastError}:{})}:null;}
+export function programSummary(a:Agent){const p=a.auto;return p?{version:p.version,status:p.status,...(p.stopReason?{stopReason:p.stopReason}:{}),actions:a.autoActions??0,rejected:a.autoRejects??0,fillsOnStrategyOrders:a.autoFills??0,makerQuantity:a.autoFilledQuantity??0,takerQuantity:a.autoTakerQuantity??0,totalFilledQuantity:(a.autoFilledQuantity??0)+(a.autoTakerQuantity??0),pausedSlots:p.slots.flatMap((s,i)=>s.paused?[i]:[]),lastAction:p.recent.at(-1)??null,...(p.lastError?{lastError:p.lastError}:{})}:null;}
 // get_strategy: the installed program, what each formula evaluates to right now, and what each slot has resting.
 export function strategyView(g:Game,a:Agent,now:number){
  strategyTools(a);const p=a.auto;if(!p)return {plan:a.plan??null,strategy:null};
  const current=g.status==='running'?evaluateProgram(p,strategyEnv(g,a,now)):null;
- return {plan:a.plan??null,strategy:{...programSummary(a),...(p.note?{note:p.note}:{}),maxPosition:p.maxPosition,...(p.stopWhen?{stopWhen:p.stopWhen}:{}),vars:p.vars.map(([name,value])=>({name,value,now:shown(current?.vars[name])})),
-  orders:p.orders.map((o,i)=>{const t=current?.orders[i],resting=g.orders.find(x=>x.id===p.slots[i]?.orderId);return {...o,now:t?{active:t.active,price:t.price,quantity:t.quantity,...(t.problem?{problem:t.problem}:{})}:null,resting:resting?{orderId:resting.id,price:resting.price/100,quantity:resting.quantity}:null};}),recent:p.recent}};
+ return {plan:a.plan??null,strategy:{...programSummary(a),warnings:strategyWarnings(p),...(p.note?{note:p.note}:{}),maxPosition:p.maxPosition,...(p.stopWhen?{stopWhen:p.stopWhen}:{}),vars:p.vars.map(([name,value])=>({name,value,now:shown(current?.vars[name])})),
+  orders:p.orders.map((o,i)=>{const t=current?.orders[i],resting=g.orders.find(x=>x.id===p.slots[i]?.orderId);return {...o,paused:!!p.slots[i]?.paused,now:t?{active:t.active,price:t.price,quantity:t.quantity,...(t.problem?{problem:t.problem}:{})}:null,resting:resting?{orderId:resting.id,price:resting.price/100,quantity:resting.quantity}:null};}),recent:p.recent}};
 }
 export function ensureRunning(g:Game,now:number){if(g.status!=='running'||now>=g.endsAt!)throw new ArenaError(g.status==='lobby'?'Start the game before submitting orders.':'The game has ended. Late orders are rejected.',409);}
 export function advance(g:Game,now:number){if(g.status!=='running')return;const until=Math.min(now,g.endsAt!);if(g.schema>=6)runClock(g,until);else{const interval=g.schema===2?1000:BOT_INTERVAL_MS;while(g.botAt+interval<=until){g.botAt+=interval;g.botAttempts++;const a=g.agents.find(a=>a.id==='$atlas')!,side=random(g)>.5?'buy':'sell',qty=1+Math.floor(random(g)*5),selection:BotSelection=g.schema>=5&&random(g)>=.5?'worst':'best';const available=sorted(g,side==='buy'?'sell':'buy'),bestAvailablePrice=available.length?available[0].price/100:null,worstAvailablePrice=available.length?available.at(-1)!.price/100:null,priorFill=g.fills.at(-1)?.id??0;const result=match(g,a,side,'market',qty,null,g.botAt,selection);if(g.schema>=5){(g.botTicks??=[]).push({time:g.botAt,side,selection,requestedQuantity:qty,filledQuantity:result.filledQuantity,canceledQuantity:result.canceledQuantity,averageFillPrice:result.averageFillPrice,bestAvailablePrice,worstAvailablePrice,executions:g.fills.filter(f=>f.id>priorFill).map(f=>({price:f.price/100,quantity:f.quantity,maker:f.maker}))});addEvent(g,g.botAt,a.id,'system',`Atlas ${side.toUpperCase()} · ${selection} price · requested ${qty}, filled ${result.filledQuantity}.`);}}}
  if(now>=g.endsAt!){g.finalBook=orderBook(g);if(isRelative(g))g.closingValuation=vwapClose(g);else if(g.schema>=6)g.closingValuation={...marketValuation(g),price:g.atlasCenter!,source:'atlas_center'};else if(g.schema>=4)g.closingValuation=marketValuation(g);for(const o of g.orders){const a=g.agents.find(a=>a.id===o.agentId)!;a.expired++;}g.orders=[];g.status='finished';g.finishedAt=g.endsAt;revalue(g);for(const a of g.agents){a.leaseId='';a.leaseUntil=0;if(a.auto?.status==='running'){a.auto.status='stopped';a.auto.stopReason='game ended';}}addEvent(g,g.endsAt!,'$system','system',g.schema===2?'Legacy game finished at its fixed settlement. Leaderboard frozen.':g.schema===3?'Historical realized-only round finished.':`Game finished. Closing reference: ${g.closingValuation!.price===null?'unpriced':(g.closingValuation!.price/100).toFixed(3)} (${g.closingValuation!.source}). Total P&L frozen.`);}
 }
 function throttle(a:Agent,now:number){const window=Math.floor(now/1000);if(a.requestWindow!==window){a.requestWindow=window;a.requestCount=0;}if(++a.requestCount>20)throw new ArenaError('Maximum 20 trading actions per agent per second.',429);}
-function signature(input:Intent){return JSON.stringify(Object.fromEntries(['action','side','type','quantity','price','orderId','timeInForce','postOnly'].map(k=>[k,(input as unknown as Record<string,unknown>)[k]??null])));}
+function signature(input:Intent){
+ const keys=['action','side','type','quantity','price','orderId','timeInForce','postOnly'];
+ // Preserve signatures of old orders that did not carry the new optional flag.
+ if(input.reduceOnly!==undefined)keys.push('reduceOnly');
+ return JSON.stringify(Object.fromEntries(keys.map(k=>[k,(input as unknown as Record<string,unknown>)[k]??null])));
+}
 function validateOrder(g:Game,a:Agent,input:Intent,orders:Order[]){
  if(!['buy','sell'].includes(input.side||''))throw new ArenaError('Side must be buy or sell.');
  const type=input.type??'limit',tif=input.timeInForce??(type==='market'?'IOC':'GTC');
  if(!['limit','market'].includes(type))throw new ArenaError('Order type must be limit or market.');
  if(!['GTC','IOC'].includes(tif)||type==='market'&&tif!=='IOC')throw new ArenaError('Use GTC or IOC; market orders require IOC.');
+ if(input.reduceOnly!==undefined&&typeof input.reduceOnly!=='boolean')throw new ArenaError('reduceOnly must be a boolean.');
  if(input.postOnly!==undefined&&typeof input.postOnly!=='boolean')throw new ArenaError('postOnly must be a boolean.');
  if(input.postOnly&&(tif!=='GTC'||type!=='limit'))throw new ArenaError('postOnly requires a GTC limit order.');
  const max=isRelative(g)?20:1000;
@@ -295,20 +326,22 @@ function validateOrder(g:Game,a:Agent,input:Intent,orders:Order[]){
  if(input.postOnly&&opposite&&(input.side==='buy'?opposite.price<=price!:opposite.price>=price!))throw new ArenaError('POST_ONLY_WOULD_CROSS: order would immediately execute.');
  return {type,tif,price};
 }
-export function intent(g:Game,a:Agent,input:Intent,now:number,requestId?:string){
+export function intent(g:Game,a:Agent,input:Intent,now:number,requestId?:string,source:'manual'|'strategy'='manual'){
  if(requestId){if(typeof requestId!=='string'||requestId.length>100)throw new ArenaError('Request IDs must be strings up to 100 characters.');const prior=g.receipts.find(r=>r.id===requestId&&r.agentId===a.id);if(prior){if(isRelative(g)&&prior.signature!==signature(input))throw new ArenaError('IDEMPOTENCY_CONFLICT: request ID was used with different arguments.',409);return prior.result;}}
  ensureRunning(g,now);throttle(a,now);let result:unknown;
  if(input.action==='wait'){result={status:'waiting'};}
- else if(input.action==='cancel_all'){const own=g.orders.filter(o=>o.agentId===a.id);g.orders=g.orders.filter(o=>o.agentId!==a.id);a.cancellations+=own.length;result={status:'canceled',canceled:own.length};addEvent(g,now,a.id,'cancel',`Canceled ${own.length} open orders.`);}
- else if(input.action==='cancel_order'){const o=g.orders.find(o=>o.id===input.orderId&&o.agentId===a.id);if(!o)throw new ArenaError('Order not found, already filled, or not owned by this agent.',404);g.orders=g.orders.filter(x=>x.id!==o.id);a.cancellations++;result={status:'canceled',orderId:o.id};addEvent(g,now,a.id,'cancel',`Canceled ${o.id}.`);}
+ else if(input.action==='cancel_all'){const own=g.orders.filter(o=>o.agentId===a.id);g.orders=g.orders.filter(o=>o.agentId!==a.id);a.cancellations+=own.length;const paused=source==='manual'?pauseSlots(a):[];result={status:'canceled',canceled:own.length,...(paused.length?{strategySlotsPaused:paused}:{} )};addEvent(g,now,a.id,'cancel',`Canceled ${own.length} open orders.`);}
+ else if(input.action==='cancel_order'){const o=g.orders.find(o=>o.id===input.orderId&&o.agentId===a.id);if(!o)throw new ArenaError('Order not found, already filled, or not owned by this agent.',404);g.orders=g.orders.filter(x=>x.id!==o.id);a.cancellations++;const paused=source==='manual'?pauseSlots(a,o.id):[];result={status:'canceled',orderId:o.id,...(paused.length?{strategySlotsPaused:paused}:{})};addEvent(g,now,a.id,'cancel',`Canceled ${o.id}.`);}
  else if(input.action==='place_order'||input.action==='replace_order'){
   const replacing=input.action==='replace_order'?g.orders.find(o=>o.id===input.orderId&&o.agentId===a.id):undefined;
   if(input.action==='replace_order'&&!replacing)throw new ArenaError('Order not found, already filled, or not owned by this agent.',404);
   const orders=replacing?g.orders.filter(o=>o.id!==replacing.id):g.orders;
-  const normalized=validateOrder(g,a,input,orders);
+  const effective={...input,reduceOnly:input.reduceOnly??replacing?.reduceOnly};
+  const normalized=validateOrder(g,a,effective,orders);
   // Validation happens before removing the old order, so a failed replace leaves it intact.
   if(replacing){g.orders=orders;a.cancellations++;}
-  result={...match(g,a,input.side!,normalized.tif==='IOC'?'market':normalized.type,input.quantity!,normalized.price,now),...(replacing?{replacedOrderId:replacing.id}:{})};
+  result={...match(g,a,input.side!,normalized.tif==='IOC'?'market':normalized.type,input.quantity!,normalized.price,now,'best',!!effective.reduceOnly),...(replacing?{replacedOrderId:replacing.id}:{}),...(effective.reduceOnly?{reduceOnly:true}:{})};
+  if(replacing&&source==='manual'){const paused=pauseSlots(a,replacing.id);if(paused.length)result={...result as object,strategySlotsPaused:paused};}
   addEvent(g,now,a.id,'order',`${input.side!.toUpperCase()} ${input.quantity} ${TICKER} · ${normalized.price===null?'market':(normalized.price/100).toFixed(2)} · ${normalized.tif}`);
  }
  else if(input.action==='set_plan'){
@@ -318,11 +351,16 @@ export function intent(g:Game,a:Agent,input:Intent,now:number,requestId?:string)
  else if(input.action==='set_strategy'){
   strategyTools(a);if(g.autoAt===undefined)throw new ArenaError('Standing strategies are not available in this game.');
   let spec:ProgramSpec;try{spec=compileProgram(input,isRelative(g)?20:STRATEGY_POSITION_CAP);}catch(e){if(e instanceof StrategyError)throw new ArenaError(e.message);throw e;}
-  // Replacing is atomic: the previous version's resting orders are canceled and the new program starts at the next tick.
-  const canceled=cancelSlots(g,a),version=(a.auto?.version??0)+1,preview=evaluateProgram(spec,strategyEnv(g,a,now));
-  a.auto={...spec,version,installedAt:now,status:'running',slots:spec.orders.map(()=>({})),actions:0,rejects:0,recent:[]};
-  result={status:'running',version,previousOrdersCanceled:canceled,evaluatedEveryMs:STRATEGY_INTERVAL_MS,nextEvaluationInMs:Math.max(0,g.autoAt+STRATEGY_INTERVAL_MS-now),rightNow:{vars:Object.fromEntries(Object.entries(preview.vars).map(([k,v])=>[k,shown(v)])),stop:preview.stop,orders:preview.orders}};
-  addEvent(g,now,a.id,'system',`${a.name} installed standing strategy v${version} (${spec.orders.length} order slots).`);
+  const prior=a.auto;
+  if(prior?.status==='running'&&!prior.slots.some(s=>s.paused)&&JSON.stringify({...spec,note:undefined})===JSON.stringify({vars:prior.vars,orders:prior.orders,maxPosition:prior.maxPosition,...(prior.stopWhen?{stopWhen:prior.stopWhen}:{}),note:undefined})){
+   prior.note=spec.note;result={status:'running',version:prior.version,unchanged:true,previousOrdersCanceled:0,evaluatedEveryMs:STRATEGY_INTERVAL_MS,warnings:strategyWarnings(spec)};
+  }else{
+   // Replacing is atomic: the previous version's resting orders are canceled and the new program starts at the next tick.
+   const canceled=cancelSlots(g,a),version=(a.auto?.version??0)+1,preview=evaluateProgram(spec,strategyEnv(g,a,now));
+   a.auto={...spec,version,installedAt:now,status:'running',slots:spec.orders.map(()=>({})),actions:0,rejects:0,recent:[]};
+   result={status:'running',version,warnings:strategyWarnings(spec),previousOrdersCanceled:canceled,evaluatedEveryMs:STRATEGY_INTERVAL_MS,nextEvaluationInMs:Math.max(0,g.autoAt+STRATEGY_INTERVAL_MS-now),rightNow:{vars:Object.fromEntries(Object.entries(preview.vars).map(([k,v])=>[k,shown(v)])),stop:preview.stop,orders:preview.orders}};
+   addEvent(g,now,a.id,'system',`${a.name} installed standing strategy v${version} (${spec.orders.length} order slots).`);
+  }
  }
  else if(input.action==='clear_strategy'){
   strategyTools(a);if(a.auto?.status!=='running')throw new ArenaError('No standing strategy is running.',404);
@@ -354,7 +392,7 @@ export function publicState(g:Game,now:number){
  const legacy=g.schema===2,mark=valuation(g).price,scoreMode=g.schema===2?'legacy_fixed' as const:g.schema===3?'realized' as const:isRelative(g)?'market_vwap' as const:g.schema>=6?'hidden_center' as const:'closing_midpoint' as const,agents=g.agents.filter(a=>a.id!=='$atlas').map(a=>agentStats(a,legacy,mark)),leaderboard=[...agents].sort((a,b)=>b.pnl-a.pnl||b.filledQuantity-a.filledQuantity||a.name.localeCompare(b.name)).map((a,i)=>({...a,rank:i+1}));
  return {botMode:botModeOf(g),modeName:isRelative(g)?'Market relative':g.schema>=6?'Hidden center':'Historical Atlas',settlement:g.settlement??null,id:g.id,ticker:TICKER,status:g.status,createdAt:g.createdAt,startedAt:g.startedAt,endsAt:g.endsAt,finishedAt:g.finishedAt,now,remainingMs:g.status==='lobby'?durationOf(g):Math.max(0,g.endsAt!-now),durationMs:durationOf(g),seed:g.seed,rules:rulesFor(g),scoringMode:scoreMode,valuation:publicValuation(g),settlementPrice:legacy?LEGACY_SETTLEMENT_CENTS/100:g.status==='finished'&&mark!==null?mark/100:null,botIntervalMs:isRelative(g)?1000:legacy?1000:g.schema>=6?ATLAS_MEAN_INTERVAL_MS:BOT_INTERVAL_MS,lastPrice:g.lastPrice===null?null:g.lastPrice/100,firstPrice:legacy?(g.series[0]?.price??null):(g.firstPrice==null?null:g.firstPrice/100),volume:g.volume,book:g.status==='finished'?g.finalBook!:orderBook(g),agents,leaderboard,atlas:atlasPublic(g,legacy,mark),fills:g.fills.slice(-100).reverse().map(f=>({...f,price:f.price/100,makerName:g.agents.find(a=>a.id===f.maker)?.name,takerName:g.agents.find(a=>a.id===f.taker)?.name})),events:g.events.slice(-100).reverse(),series:g.series};
 }
-export function observation(g:Game,a:Agent,now:number){return {...(a.strategyTools?{plan:a.plan??null,strategy:programSummary(a)}:{}),botMode:botModeOf(g),riskCapacity:riskCapacity(g,a),gameId:g.id,ticker:TICKER,status:g.status,remainingMs:g.status==='lobby'?durationOf(g):Math.max(0,g.endsAt!-now),durationMs:durationOf(g),serverTime:now,rules:rulesFor(g),atlas:{...botInfo(g),intervalMs:isRelative(g)?1000:g.schema>=6?ATLAS_MEAN_INTERVAL_MS:g.schema===2?1000:BOT_INTERVAL_MS,attempts:atlasHidden(g)?null:g.botAttempts},scoringMode:rulesFor(g).scoringMode,valuation:publicValuation(g),lastPrice:g.lastPrice===null?null:g.lastPrice/100,book:g.status==='finished'?g.finalBook!:orderBook(g),position:agentStats(a,g.schema===2,valuation(g).price),openOrders:g.orders.filter(o=>o.agentId===a.id).map(o=>({...o,price:o.price/100})),recentFills:g.fills.slice(-10).reverse().map(f=>({...f,price:f.price/100}))};}
+export function observation(g:Game,a:Agent,now:number){return {...(a.strategyTools?{plan:a.plan??null,strategy:a.auto?{...programSummary(a),nextEvaluationInMs:a.auto.status==='running'?Math.max(0,(g.autoAt??now)+STRATEGY_INTERVAL_MS-now):null}:null}:{}),botMode:botModeOf(g),riskCapacity:riskCapacity(g,a),gameId:g.id,ticker:TICKER,status:g.status,remainingMs:g.status==='lobby'?durationOf(g):Math.max(0,g.endsAt!-now),durationMs:durationOf(g),serverTime:now,rules:rulesFor(g),atlas:{...botInfo(g),intervalMs:isRelative(g)?1000:g.schema>=6?ATLAS_MEAN_INTERVAL_MS:g.schema===2?1000:BOT_INTERVAL_MS,attempts:atlasHidden(g)?null:g.botAttempts},scoringMode:rulesFor(g).scoringMode,valuation:publicValuation(g),lastPrice:g.lastPrice===null?null:g.lastPrice/100,book:g.status==='finished'?g.finalBook!:orderBook(g),position:agentStats(a,g.schema===2,valuation(g).price),openOrders:g.orders.filter(o=>o.agentId===a.id).map(o=>({...o,price:o.price/100})),recentFills:g.fills.slice(-10).reverse().map(f=>({...f,price:f.price/100}))};}
 const BEST_WORST_RULES={ticker:TICKER,durationSeconds:60,priceRange:[0,100],tickSize:0.01,quantityRange:[1,1000],openingPrice:null,startingCash:0,startingInventory:0,longShort:true,fees:0,maxAgents:8,maxOpenOrders:50,maxActionsPerSecond:20,botIntervalSeconds:10,botExecutionMode:'best_worst_50_50' as const,botBestProbability:0.5,botWorstProbability:0.5,botQuantityRange:[1,5],botSideBuyProbability:0.5,scoringMode:'closing_midpoint' as const,matching:'Agent orders use price priority, then FIFO. Market orders sweep available prices; any unfilled quantity is canceled. Limit remainders rest. Self-matches cancel your resting leg. Atlas alone may reverse price priority for its disclosed worst-first executions; FIFO at equal prices is unchanged.',liquidity:'The book and trade history start empty. No opening price or fixed fundamental value is supplied. Competing agents choose all quotes. The first execution establishes the first traded price. No hidden market maker or quote refill.',bot:'Atlas is the only system bot. Every 10 seconds (10, 20, 30, 40, 50, 60), independently sample buy/sell (50/50), a total quantity from 1–5 contracts, and best-first/worst-first execution (50/50). Best buy: lowest asks first; worst buy: highest asks first. Best sell: highest bids first; worst sell: lowest bids first. At equal prices fill oldest orders first. Sweep in the chosen order until the sampled quantity is filled or that side is empty; cancel any remainder. The cap applies across all fills in that attempt. Atlas never quotes or creates liquidity. Worst-first is an explicit exception only for Atlas. All agents are told this mechanism; choices and fills are recorded. The seed determines the random sequence; probabilities do not guarantee exactly three attempts of each mode per game.',scoring:'Final total P&L = cash + position × closing reference price. After the final scheduled Atlas attempt, capture the remaining book before expiring orders. With both sides present, reference = (best bid + best ask) / 2. If either side is missing, use the last executed price. With no two-sided book and no trades, the reference is undefined and all zero-inventory scores are zero. Keep half-tick precision. Realized and unrealized P&L are reported separately; realized P&L is already included in cash, so do not add it again. Inventory is valued without creating liquidation trades. Live P&L uses the same rule on the current book and is provisional. Quotes can influence the closing reference; this is a market mark.',deadline:'Agent actions must arrive before the server deadline. The closing book, reference price, and scores freeze after 60 seconds; then unfilled orders expire. Atlas ticks advance on API access by server timestamps, including all six scheduled attempts when finalizing.',ties:'Equal total P&L ranks by filled quantity, then agent name.'};
 const HIDDEN_CENTER_V1_RULES={botMode:'hidden_center' as const,rulesVersion:'hidden-center-v1',ticker:TICKER,durationSeconds:DURATION/1000,durationRange:[MIN_DURATION/1000,MAX_DURATION/1000],priceRange:[0,100],tickSize:0.01,quantityRange:[1,1000],openingPrice:null,startingCash:0,startingInventory:0,longShort:true,fees:0,maxAgents:8,maxOpenOrders:50,maxActionsPerSecond:20,botArrival:'poisson' as const,botMeanIntervalSeconds:ATLAS_MEAN_INTERVAL_MS/1000,botExecutionMode:'limit_ioc' as const,botSideBuyProbability:0.5,botQuantityRange:[1,5],botCenterRange:[ATLAS_CENTER_RANGE_CENTS[0]/100,ATLAS_CENTER_RANGE_CENTS[1]/100],botLimitBand:ATLAS_LIMIT_BAND_CENTS/100,scoringMode:'hidden_center' as const,matching:'Every order, including Atlas, uses price priority, then FIFO. Market orders sweep available prices; any unfilled quantity is canceled. Limit remainders rest. Self-matches cancel your resting leg.',liquidity:'The book and trade history start empty. No opening price is supplied. Competing agents choose all quotes. The first execution establishes the first traded price. No hidden market maker or quote refill.',bot:'Atlas is the only system bot. Each game draws a hidden center price C uniformly from 20.00 to 80.00; C stays fixed for the whole game. Atlas orders arrive at random times (a Poisson process, on average one every 2 seconds). Each arrival independently samples buy or sell (50/50), a quantity of 1–5 contracts, and a limit price uniformly within C ± 5.00. A buy fills only against asks at or below its limit; a sell fills only against bids at or above its limit; best price first, then FIFO. Any unfilled remainder is canceled immediately (immediate-or-cancel). Atlas never quotes or creates liquidity. While the game runs, only Atlas executions are public; C, Atlas limit prices, and unfilled arrivals are revealed when the game ends. Atlas randomness derives from a per-game 256-bit secret, committed by SHA-256 at creation and revealed at the end.',botRandomness:'A 32-byte secret is drawn with a cryptographic generator when the game is created. atlas.commitment = SHA-256(secret) is public from the lobby. The center and every arrival are drawn from SHA-256(secret || seed as uint32 big-endian || counter as uint32 big-endian) digests, consumed as eight big-endian uint32 words per counter and each divided by 2^32: first the center (20.00–80.00 in cents), then per arrival the exponential gap in ms with mean 2000 (rounded, at least 1), side (below 0.5 is buy), quantity (1–5), and limit offset (uniform within ±500 cents). Arrivals stop at the deadline or at a cap of ceil(durationMs / 2000) × 3 + 50. The secret is revealed at the close, so anyone can recompute C and the full plan and compare them with atlas.ticks.',scoring:'Final total P&L = cash + position × C, the hidden Atlas center, revealed when the game ends. Quotes cannot move the final reference. While the game runs, live P&L is provisional: inventory is marked at the current best bid/ask midpoint, or the last executed price if either side is missing. Realized and unrealized P&L are reported separately; realized P&L is already included in cash, so do not add it again. Inventory is valued without liquidation trades.',deadline:'Agent actions must arrive before the server deadline. Atlas arrivals advance on API access by server timestamps; every arrival before the deadline is processed when finalizing. Scores then freeze and unfilled orders expire.',ties:'Equal total P&L ranks by filled quantity, then agent name.'};
 

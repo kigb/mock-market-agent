@@ -77,7 +77,7 @@ test('model snapshots drop the rules and slim the account, orders, and fills whi
  assert.deepEqual(leanSnapshot({position:1}),{position:1});assert.equal(leanSnapshot(null),null);
  const order:any=leanToolResult({action:'place_order',ok:true,result:{orderId:'ord_9',filledQuantity:2,remainingQuantity:3,canceledQuantity:0,averageFillPrice:40,status:'partially_filled'}});
  assert.deepEqual(order.result,{orderId:'ord_9',status:'partially_filled',filled:2,averageFillPrice:40,resting:3});
- assert.deepEqual(leanToolResult({action:'place_order',ok:true,result:{orderId:'ord_1',filledQuantity:0,remainingQuantity:0,canceledQuantity:4,averageFillPrice:null,status:'unfilled'}}).result,{orderId:'ord_1',status:'unfilled',filled:0});
+ assert.deepEqual(leanToolResult({action:'place_order',ok:true,result:{orderId:'ord_1',filledQuantity:0,remainingQuantity:0,canceledQuantity:4,averageFillPrice:null,status:'unfilled'}}).result,{orderId:'ord_1',status:'unfilled',filled:0,canceled:4});
  assert.deepEqual(leanToolResult({action:'cancel_all',ok:true,result:{status:'canceled',canceled:2}}).result,{status:'canceled',canceled:2});assert.deepEqual(leanToolResult({action:'wait',ok:false,error:'late'}),{action:'wait',ok:false,error:'late'});
  assert.ok(!('rules' in leanToolResult({action:'get_order_book',ok:true,result:full}).result));assert.equal((leanToolResult({action:'get_order_book',ok:true,result:full},others) as any).result.recentFills[0].maker,'other-1');
 });

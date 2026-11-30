@@ -83,7 +83,7 @@ const cache=new Map<string,Node>();
 function compiled(source:string,names:ReadonlySet<string>){const key=[...names].join(',')+'\n'+source;let tree=cache.get(key);if(!tree){tree=parse(source,names);if(cache.size>400)cache.clear();cache.set(key,tree);}return tree;}
 export function evaluateFormula(source:string,env:Record<string,Value>,names:ReadonlySet<string>=new Set(Object.keys(env))):Value{return run(compiled(source,names),env);}
 // The stored program is plain JSON: formula sources, never parsed trees.
-export type ProgramSpec={note?:string;vars:[string,string][];orders:{side:'buy'|'sell';price:string;quantity:string;when?:string}[];maxPosition:number;stopWhen?:string};
+export type ProgramSpec={note?:string;vars:[string,string][];orders:{side:'buy'|'sell';price:string;quantity:string;when?:string;reduceOnly?:boolean;postOnly?:boolean}[];maxPosition:number;stopWhen?:string};
 const formula=(value:unknown,label:string,names:ReadonlySet<string>)=>{
  const source=typeof value==='number'&&Number.isFinite(value)?String(value):typeof value==='string'?value.trim():'';
  if(!source)throw new StrategyError(`${label} needs a formula.`);
@@ -106,7 +106,8 @@ export function compileProgram(input:any,positionCap:number):ProgramSpec{
  if(!Array.isArray(input.orders)||!input.orders.length||input.orders.length>MAX_STRATEGY_ORDERS)throw new StrategyError(`orders must list 1–${MAX_STRATEGY_ORDERS} order slots.`);
  const orders=input.orders.map((o:any,i:number)=>{
   if(!o||!['buy','sell'].includes(o.side))throw new StrategyError(`orders[${i}].side must be buy or sell.`);
-  return {side:o.side as 'buy'|'sell',price:formula(o.price,`orders[${i}].price`,names),quantity:formula(o.quantity,`orders[${i}].quantity`,names),...(o.when==null||o.when===''?{}:{when:formula(o.when,`orders[${i}].when`,names)})};
+  for(const flag of ['reduceOnly','postOnly'])if(o[flag]!==undefined&&typeof o[flag]!=='boolean')throw new StrategyError(`orders[${i}].${flag} must be a boolean.`);
+  return {...(o.reduceOnly?{reduceOnly:true}:{}),...(o.postOnly?{postOnly:true}:{}),side:o.side as 'buy'|'sell',price:formula(o.price,`orders[${i}].price`,names),quantity:formula(o.quantity,`orders[${i}].quantity`,names),...(o.when==null||o.when===''?{}:{when:formula(o.when,`orders[${i}].when`,names)})};
  });
  if(!Number.isInteger(input.maxPosition)||input.maxPosition<1||input.maxPosition>positionCap)throw new StrategyError(`maxPosition must be an integer from 1 to ${positionCap}.`);
  if(input.note!=null&&typeof input.note!=='string')throw new StrategyError('note must be text.');
@@ -125,4 +126,19 @@ export function evaluateProgram(spec:ProgramSpec,base:Record<string,Value>):{var
   return {side:o.side,active:wanted&&!problem,price:price!==null&&price>=0&&price<=100?price:null,quantity,...(problem?{problem}:{})};
  });
  return {vars,stop,orders};
+}
+
+// Advisory checks for inventory guards observed in model calls.
+// They do not rewrite valid programs: a model may intentionally choose unusual conditions.
+export function strategyWarnings(spec:ProgramSpec):string[]{
+ return spec.orders.flatMap((o,i)=>{
+  const when=o.when?.trim()??'';
+  const closingGuard=o.side==='sell'?/^position\s*>\s*0$/:/^position\s*<\s*0$/;
+  if(!o.reduceOnly&&!when.includes('||')&&when.split('&&').some(part=>closingGuard.test(part.trim())))
+   return [`orders[${i}]: a position-sign guard is checked every tick, not on every fill, and does not cap quantity to the remaining position. For closing inventory without reversing it, use reduceOnly:true.`];
+  return o.side==='buy'&&/^position\s*(?:>|>=)\s*-\d+(?:\.\d+)?$/.test(when)
+   ? [`orders[${i}]: this buy guard stops buys when already short, but permits buys when long. For an upper inventory bound use position < limit; for closing shorts use reduceOnly:true.`]
+   : o.side==='sell'&&/^position\s*(?:<|<=)\s*\d+(?:\.\d+)?$/.test(when)
+   ? [`orders[${i}]: this sell guard stops sells when already long, but permits sells when short. For a lower inventory bound use position > -limit; for closing longs use reduceOnly:true.`] : [];
+ });
 }
