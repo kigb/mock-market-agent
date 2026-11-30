@@ -1,0 +1,119 @@
+{
+  "gameId": "game_78e0e647-7ef3-45de-951f-f5d550abe4a9",
+  "seed": 1005766478,
+  "durationMs": 1800000,
+  "startedAt": 1795745658989,
+  "endsAt": 1795747458989,
+  "commitment": "bb03fdb8d0a0b2d72f0f320373c530d800b500e8d4e9d5a0c57d352e45b74b44",
+  "sourceCommit": "16941083399a9367c99a5814cb812306285e1fb2",
+  "mode": "hidden_center",
+  "environment": "Isolated local SQLite, live Fireworks inference, continuous wall clock, production rules with 1800-second duration enabled",
+  "modelCallCap": 3000,
+  "seedMethod": "fresh cryptographic random seed and independent game secret",
+  "rules": {
+    "botMode": "hidden_center",
+    "rulesVersion": "hidden-center-v2",
+    "ticker": "MOCK",
+    "durationSeconds": 1800,
+    "durationRange": [
+      30,
+      1800
+    ],
+    "priceRange": [
+      0,
+      100
+    ],
+    "tickSize": 0.01,
+    "quantityRange": [
+      1,
+      1000
+    ],
+    "openingPrice": null,
+    "startingCash": 0,
+    "startingInventory": 0,
+    "longShort": true,
+    "fees": 0,
+    "maxAgents": 8,
+    "maxOpenOrders": 50,
+    "maxActionsPerSecond": 20,
+    "botArrival": "poisson",
+    "botMeanIntervalSeconds": 2,
+    "botExecutionMode": "limit_ioc",
+    "botSideBuyProbability": 0.5,
+    "botQuantityRange": [
+      1,
+      5
+    ],
+    "botCenterRange": [
+      20,
+      80
+    ],
+    "botLimitBand": 5,
+    "scoringMode": "hidden_center",
+    "matching": "Every order, including Atlas, uses price priority, then FIFO. Market orders sweep available prices; any unfilled quantity is canceled. Limit remainders rest. Self-matches cancel your resting leg.",
+    "liquidity": "The book and trade history start empty. No opening price is supplied. Competing agents choose all quotes. The first execution establishes the first traded price. No hidden market maker or quote refill.",
+    "bot": "Atlas is the only system bot. C is uniform from 20.00 to 80.00 and fixed for the round. Independent Poisson arrivals average one every two seconds. Each independently chooses buy or sell with equal probability, quantity 1–5 uniformly, and an IOC limit C plus a symmetric discrete Student-t offset (1.5 degrees of freedom, scale 1.00, restricted to ±5.00, in 0.01 ticks). About 59% of limits lie within 1.00 of C. A buy trades at resting asks at or below its limit; a sell trades at resting bids at or above its limit, best price then FIFO. Unfilled size is canceled. Only executed Atlas orders are visible during play. The private limits, all arrivals, C and the committed secret are revealed at close.",
+    "botRandomness": "Replay SHA-256(secret || seed || counter) using the secret bytes followed by two big-endian uint32 values. Read eight big-endian uint32 words per digest, each divided by 2^32. First draw C uniformly in cents from 2000 through 8000. Each arrival draws its exponential gap (mean 2000 ms, rounded to at least 1 ms), side, size, and one uniform u for its limit. For k=-500 to 500 cents assign weight round(1000000*(1+(k/100)^2/1.5)^(-1.25)). Choose the first k whose cumulative weight exceeds floor(u*totalWeight). Stop before the deadline or at ceil(durationMs/2000)*3+50 arrivals.",
+    "scoring": "Final total P&L = cash + position × C, the hidden Atlas center, revealed when the game ends. Quotes cannot move the final reference. While the game runs, live P&L is provisional: inventory is marked at the current best bid/ask midpoint, or the last executed price if either side is missing. Realized and unrealized P&L are reported separately; realized P&L is already included in cash, so do not add it again. Inventory is valued without liquidation trades.",
+    "deadline": "Agent actions must arrive before the server deadline. Atlas arrivals advance on API access by server timestamps; every arrival before the deadline is processed when finalizing. Scores then freeze and unfilled orders expire.",
+    "ties": "Equal total P&L ranks by filled quantity, then agent name.",
+    "botLimitDistribution": {
+      "family": "discrete_truncated_student_t",
+      "degreesOfFreedom": 1.5,
+      "scale": 1,
+      "band": 5,
+      "tickSize": 0.01
+    }
+  },
+  "agents": [
+    {
+      "id": "4e5de919-701f-4393-8d53-5c43aef47fd4",
+      "name": "DeepSeek V4.1 Flash",
+      "preset": "fw-deepseek",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/deepseek-v4p1-flash-1017",
+      "reasoningEffort": "none"
+    },
+    {
+      "id": "384de0e6-3d1a-4528-9530-44928ef6119f",
+      "name": "GLM 5.3 Flash · low",
+      "preset": "fw-glm-flash",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/glm-5p3-flash",
+      "reasoningEffort": "low"
+    },
+    {
+      "id": "623928d3-9248-431c-aca1-568c3632fc4f",
+      "name": "GLM 5.3 Flash · medium",
+      "preset": "fw-glm-flash-medium",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/glm-5p3-flash",
+      "reasoningEffort": "medium"
+    },
+    {
+      "id": "96a734e0-57cd-4ad4-a45e-b7c86ac6d3f9",
+      "name": "GLM 5.3 · low",
+      "preset": "fw-glm-low",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/glm-5p3",
+      "reasoningEffort": "low"
+    },
+    {
+      "id": "4174d4fa-eab4-4b17-8c43-444555e5f749",
+      "name": "GLM 5.3 · medium",
+      "preset": "fw-glm-medium",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/glm-5p3",
+      "reasoningEffort": "medium"
+    },
+    {
+      "id": "0a83c54b-70cd-4bbf-a2fb-39d6a58fc268",
+      "name": "Kimi K3.1 Pro · low",
+      "preset": "fw-kimi-pro",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/kimi-k3p1-pro",
+      "reasoningEffort": "low"
+    }
+  ],
+  "valuation": "At every minute-end after the round, cash + signed inventory × the same revealed C, in dollars; no intra-round cash settlement."
+}

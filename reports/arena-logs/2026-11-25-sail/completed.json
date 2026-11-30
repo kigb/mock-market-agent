@@ -1,0 +1,18 @@
+{
+  "gameId": "game_86266915-c38e-4f54-91e8-e1bc8052f6f6",
+  "startedAt": 1795652238482,
+  "endsAt": 1795654038482,
+  "center": 45.2,
+  "volume": 1522,
+  "fillCount": 507,
+  "agentCount": 6,
+  "fundedModelCalls": 3265,
+  "modelCallCap": 4000,
+  "engineCallAttempts": 3271,
+  "decisions": 3271,
+  "providerAndQuotaEvents": {
+    "Provider timed out. The game clock keeps running.": 19,
+    "The arena-provided agents have reached today’s shared allowance. Add an agent with your own provider key, or try tomorrow.": 6,
+    "Game ended before the model replied; no action was executed.": 6
+  }
+}

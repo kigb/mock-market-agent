@@ -1,0 +1,1295 @@
+[
+  {
+    "time": 1795814141074,
+    "version": 1,
+    "note": "Initial small Atlas-learning market making",
+    "vars": [
+      {
+        "name": "fair",
+        "value": "or(atlasVwap,mid,lastPrice,50)"
+      },
+      {
+        "name": "skew",
+        "value": "0.15*position"
+      }
+    ],
+    "orders": [
+      {
+        "side": "buy",
+        "price": "clamp(fair-1-skew,0.01,99.99)",
+        "quantity": "2",
+        "when": "remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "clamp(fair+1-skew,0.01,99.99)",
+        "quantity": "2",
+        "when": "remainingMs>60000"
+      }
+    ],
+    "maxPosition": 20,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814165900,
+    "version": 2,
+    "note": "Tight two-sided quotes around Atlas-informed fair",
+    "vars": [
+      {
+        "name": "fair",
+        "value": "max(or(atlasVwap,50),or(mid,atlasVwap,lastPrice,50))"
+      },
+      {
+        "name": "skew",
+        "value": "0.12*position"
+      }
+    ],
+    "orders": [
+      {
+        "side": "buy",
+        "price": "clamp(fair-0.15-skew,0.01,99.99)",
+        "quantity": "3",
+        "when": "remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "clamp(fair+0.15-skew,0.01,99.99)",
+        "quantity": "3",
+        "when": "remainingMs>60000"
+      }
+    ],
+    "maxPosition": 20,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814211321,
+    "version": 3,
+    "note": "Patient short flattening around Atlas bracket",
+    "vars": [
+      {
+        "name": "fair",
+        "value": "or((atlasBuyMax+atlasSellMin)/2,mid,lastPrice,50)"
+      },
+      {
+        "name": "skew",
+        "value": "0.02*position"
+      }
+    ],
+    "orders": [
+      {
+        "side": "buy",
+        "price": "clamp(fair+0.10-skew,0.01,99.99)",
+        "quantity": "3",
+        "when": "position<0 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "clamp(fair+0.40-skew,0.01,99.99)",
+        "quantity": "2",
+        "when": "position>-5 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 20,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814269495,
+    "version": 4,
+    "note": "Do not chase spike; patient short buyback",
+    "vars": [
+      {
+        "name": "buyback",
+        "value": "min(or(bestBid,59.3),59.3)"
+      }
+    ],
+    "orders": [
+      {
+        "side": "buy",
+        "price": "clamp(buyback,0.01,99.99)",
+        "quantity": "5",
+        "when": "position<0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 20,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814323292,
+    "version": 5,
+    "note": "Cautious overvaluation short with fixed buyback",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "59.3",
+        "quantity": "5",
+        "when": "position<0 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "65.5",
+        "quantity": "5",
+        "when": "position>-40 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 40,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814329873,
+    "version": 6,
+    "note": "Small two-sided quotes near inferred 58.5 center",
+    "vars": [
+      {
+        "name": "fair",
+        "value": "58.5"
+      },
+      {
+        "name": "skew",
+        "value": "0.08*position"
+      }
+    ],
+    "orders": [
+      {
+        "side": "buy",
+        "price": "clamp(fair-0.15-skew,0.01,99.99)",
+        "quantity": "3",
+        "when": "remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "clamp(fair+0.15-skew,0.01,99.99)",
+        "quantity": "3",
+        "when": "remainingMs>60000"
+      }
+    ],
+    "maxPosition": 20,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814365619,
+    "version": 7,
+    "note": "Lower fair to 57.5 and reduce long exposure",
+    "vars": [
+      {
+        "name": "fair",
+        "value": "57.5"
+      },
+      {
+        "name": "skew",
+        "value": "0.12*position"
+      }
+    ],
+    "orders": [
+      {
+        "side": "buy",
+        "price": "clamp(fair-0.20-skew,0.01,99.99)",
+        "quantity": "3",
+        "when": "position<12 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "clamp(fair+0.20-skew,0.01,99.99)",
+        "quantity": "3",
+        "when": "remainingMs>60000"
+      }
+    ],
+    "maxPosition": 20,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814399305,
+    "version": 8,
+    "note": "Five-lot market making around inferred C 58",
+    "vars": [
+      {
+        "name": "fair",
+        "value": "58"
+      },
+      {
+        "name": "skew",
+        "value": "0.04*position"
+      }
+    ],
+    "orders": [
+      {
+        "side": "buy",
+        "price": "clamp(fair-0.25-skew,0.01,99.99)",
+        "quantity": "5",
+        "when": "remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "clamp(fair+0.25-skew,0.01,99.99)",
+        "quantity": "5",
+        "when": "remainingMs>60000"
+      }
+    ],
+    "maxPosition": 20,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814406549,
+    "version": 9,
+    "note": "Raise fair to 58.75 and skew for short buyback",
+    "vars": [
+      {
+        "name": "fair",
+        "value": "58.75"
+      },
+      {
+        "name": "skew",
+        "value": "0.06*position"
+      }
+    ],
+    "orders": [
+      {
+        "side": "buy",
+        "price": "clamp(fair-0.20-skew,0.01,99.99)",
+        "quantity": "5",
+        "when": "remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "clamp(fair+0.20-skew,0.01,99.99)",
+        "quantity": "5",
+        "when": "remainingMs>60000"
+      }
+    ],
+    "maxPosition": 20,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814474967,
+    "version": 10,
+    "note": "Refined fixed center 58.50 with passive inventory skew",
+    "vars": [
+      {
+        "name": "fair",
+        "value": "58.5"
+      },
+      {
+        "name": "skew",
+        "value": "0.06*position"
+      }
+    ],
+    "orders": [
+      {
+        "side": "buy",
+        "price": "clamp(fair-0.20-skew,0.01,99.99)",
+        "quantity": "5",
+        "when": "remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "clamp(fair+0.20-skew,0.01,99.99)",
+        "quantity": "5",
+        "when": "remainingMs>60000"
+      }
+    ],
+    "maxPosition": 20,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814520453,
+    "version": 11,
+    "note": "Pause accumulation and work down long inventory",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "57.5",
+        "quantity": "3",
+        "when": "position<5 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.1",
+        "quantity": "5",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 20,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814531234,
+    "version": 12,
+    "note": "Smaller three-lot quoting around refined 58.10 fair",
+    "vars": [
+      {
+        "name": "fair",
+        "value": "58.1"
+      },
+      {
+        "name": "skew",
+        "value": "0.08*position"
+      }
+    ],
+    "orders": [
+      {
+        "side": "buy",
+        "price": "clamp(fair-0.20-skew,0.01,99.99)",
+        "quantity": "3",
+        "when": "remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "clamp(fair+0.20-skew,0.01,99.99)",
+        "quantity": "3",
+        "when": "remainingMs>60000"
+      }
+    ],
+    "maxPosition": 12,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814564277,
+    "version": 13,
+    "note": "Raise refined fair to 58.55 on fresh two-sided Atlas prints",
+    "vars": [
+      {
+        "name": "fair",
+        "value": "58.55"
+      },
+      {
+        "name": "skew",
+        "value": "0.08*position"
+      }
+    ],
+    "orders": [
+      {
+        "side": "buy",
+        "price": "clamp(fair-0.20-skew,0.01,99.99)",
+        "quantity": "3",
+        "when": "remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "clamp(fair+0.20-skew,0.01,99.99)",
+        "quantity": "3",
+        "when": "remainingMs>60000"
+      }
+    ],
+    "maxPosition": 12,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814627370,
+    "version": 14,
+    "note": "Fixed quotes to reduce churn and control long accumulation",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "57.9",
+        "quantity": "3",
+        "when": "position<7 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.4",
+        "quantity": "3",
+        "when": "remainingMs>60000"
+      }
+    ],
+    "maxPosition": 12,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814696910,
+    "version": 15,
+    "note": "Shift fixed range to 58.00-58.50 and prioritize capped-short buyback",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58",
+        "quantity": "3",
+        "when": "remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.5",
+        "quantity": "3",
+        "when": "position>-12 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 12,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814724715,
+    "version": 16,
+    "note": "Prioritize capped-short buyback with queue-leading 58.06 bid",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.06",
+        "quantity": "3",
+        "when": "remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.5",
+        "quantity": "3",
+        "when": "position>-12 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 12,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814781149,
+    "version": 17,
+    "note": "Queue-leading 58.10 buyback for capped short",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.1",
+        "quantity": "3",
+        "when": "remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.5",
+        "quantity": "3",
+        "when": "position>-12 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 12,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814805929,
+    "version": 18,
+    "note": "Buy-only flattening at 58.11 until short is fully covered",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.11",
+        "quantity": "3",
+        "when": "position<0 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.5",
+        "quantity": "3",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 12,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814814330,
+    "version": 19,
+    "note": "Queue-leading 58.13 buy-only flattening",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.13",
+        "quantity": "3",
+        "when": "position<0 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.5",
+        "quantity": "3",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 12,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814822410,
+    "version": 20,
+    "note": "Flat restart with small fixed quotes and no short accumulation",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.1",
+        "quantity": "3",
+        "when": "position>=0 && position<6 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.5",
+        "quantity": "3",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 8,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814841270,
+    "version": 21,
+    "note": "Buy-only cover of residual two-lot short",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.11",
+        "quantity": "2",
+        "when": "position<0 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.5",
+        "quantity": "3",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 8,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814848774,
+    "version": 22,
+    "note": "Flat restart with two-lot controlled long cycle",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.45",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795814997118,
+    "version": 23,
+    "note": "Raise small entry to 58.04 on latest Atlas sell evidence",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.04",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.45",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815010576,
+    "version": 24,
+    "note": "Match latest Atlas sell clearing level at 58.06",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.06",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.45",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815018093,
+    "version": 25,
+    "note": "Queue-leading small entry at 58.09 with 58.45 exit",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.09",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.45",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815112142,
+    "version": 26,
+    "note": "Small cycle adjusted to latest two-sided Atlas clearing levels",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.12",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815238135,
+    "version": 27,
+    "note": "Raise small entry to 58.15 on latest Atlas sell evidence",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.15",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815250705,
+    "version": 28,
+    "note": "Match latest Atlas sell clearing level at 58.17",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.17",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815277827,
+    "version": 29,
+    "note": "Match latest Atlas sell clearing level at 58.19",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.19",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815322257,
+    "version": 30,
+    "note": "Queue-leading small entry at 58.20 with 58.44 exit",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.2",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815343701,
+    "version": 31,
+    "note": "Queue-leading small entry at 58.22 with 58.44 exit",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.22",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815369791,
+    "version": 32,
+    "note": "Queue-leading small entry at 58.24 with 58.44 exit",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.24",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815385855,
+    "version": 33,
+    "note": "Queue-leading small entry at 58.26 with 58.44 exit",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.26",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815397125,
+    "version": 34,
+    "note": "Queue-leading small entry at 58.28 with 58.44 exit",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.28",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815444658,
+    "version": 35,
+    "note": "Queue-leading small entry at 58.30 with 58.44 exit",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.3",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815458530,
+    "version": 36,
+    "note": "Queue-leading small entry at 58.32 with 58.44 exit",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.32",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815478849,
+    "version": 37,
+    "note": "Queue-leading small entry at 58.35 with 58.44 exit",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.35",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815500174,
+    "version": 38,
+    "note": "Queue-leading small entry at 58.36 with 58.44 exit",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.36",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815514136,
+    "version": 39,
+    "note": "Queue-leading small entry at 58.38 with 58.44 exit",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.38",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815537807,
+    "version": 40,
+    "note": "Queue-leading small entry at 58.40 with 58.44 exit",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.4",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815549860,
+    "version": 41,
+    "note": "Queue-leading small entry at 58.42 with 58.44 exit",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.42",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815559288,
+    "version": 42,
+    "note": "Queue-leading small entry at 58.44 with thin-spread exit",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815565019,
+    "version": 43,
+    "note": "Avoid zero-spread entries; restore small positive-margin cycle",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.42",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815570804,
+    "version": 44,
+    "note": "Buy-only cover of residual one-lot short",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.45",
+        "quantity": "1",
+        "when": "position<0 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815578210,
+    "version": 45,
+    "note": "Queue-leading buy-only cover at 58.46",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.46",
+        "quantity": "1",
+        "when": "position<0 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815584727,
+    "version": 46,
+    "note": "Flat restart with small positive-margin cycle near 58.44-58.54",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.44",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.54",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815596377,
+    "version": 47,
+    "note": "Queue-leading small entry at 58.48 with 58.54 exit",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.48",
+        "quantity": "2",
+        "when": "position>=0 && position<4 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.54",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815660730,
+    "version": 48,
+    "note": "Buy-only cover of residual one-lot short at 58.50",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.5",
+        "quantity": "1",
+        "when": "position<0 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.54",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815687786,
+    "version": 49,
+    "note": "Queue-leading buy-only cover at 58.52",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.52",
+        "quantity": "1",
+        "when": "position<0 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.54",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 6,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815696660,
+    "version": 50,
+    "note": "Late-round small positive-margin cycle with strict inventory limits",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.49",
+        "quantity": "2",
+        "when": "position>=0 && position<2 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.54",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 4,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815734492,
+    "version": 51,
+    "note": "Late-round exit aligned with demonstrated Atlas buy liquidity",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.49",
+        "quantity": "2",
+        "when": "position>=0 && position<2 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.52",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 4,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815783525,
+    "version": 52,
+    "note": "Late-round exit aligned with 58.50 Atlas buy liquidity",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.49",
+        "quantity": "2",
+        "when": "position>=0 && position<2 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.5",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 4,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815799812,
+    "version": 53,
+    "note": "Late-round exit aligned with 58.48 Atlas buy liquidity",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.49",
+        "quantity": "2",
+        "when": "position>=0 && position<2 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.48",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 4,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815815549,
+    "version": 54,
+    "note": "Late-round exit aligned with 58.47 Atlas buy liquidity",
+    "vars": null,
+    "orders": [
+      {
+        "side": "buy",
+        "price": "58.49",
+        "quantity": "2",
+        "when": "position>=0 && position<2 && remainingMs>60000"
+      },
+      {
+        "side": "sell",
+        "price": "58.47",
+        "quantity": "2",
+        "when": "position>0 && remainingMs>60000"
+      }
+    ],
+    "maxPosition": 4,
+    "stopWhen": "remainingMs<=5000"
+  },
+  {
+    "time": 1795815831236,
+    "version": 55,
+    "note": "Final-minute risk-off: no new entries, exit only",
+    "vars": null,
+    "orders": [
+      {
+        "side": "sell",
+        "price": "58.47",
+        "quantity": "3",
+        "when": "position>0 && remainingMs>5000"
+      }
+    ],
+    "maxPosition": 4,
+    "stopWhen": "remainingMs<=5000"
+  }
+]

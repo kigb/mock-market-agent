@@ -1,0 +1,2061 @@
+{
+  "rules": {
+    "ticker": "MOCK",
+    "durationSeconds": 60,
+    "priceRange": [
+      0,
+      100
+    ],
+    "tickSize": 0.01,
+    "quantityRange": [
+      1,
+      1000
+    ],
+    "startingCash": 0,
+    "startingInventory": 0,
+    "longShort": true,
+    "fees": 0,
+    "maxAgents": 8,
+    "maxOpenOrders": 50,
+    "maxActionsPerSecond": 20,
+    "matching": "Price priority, then FIFO. Market orders sweep available prices; any unfilled market quantity is canceled. Limit remainders rest. Self-matches cancel your resting leg.",
+    "liquidity": "The book starts empty. Competing agents provide all quotes. There is no hidden market maker or quote refill.",
+    "bot": "Atlas is the only system bot. Every second it randomly buys or sells 1–5 contracts at the best available prices. It does not quote. With an empty opposite book it cannot fill.",
+    "scoring": "Final P&L = cash + position × 50.00. The settlement value is fixed and public. No initial capital, margin, or fees. No percent return is reported for a zero-capital portfolio.",
+    "deadline": "Agent actions must arrive before the server deadline. Results are immutable after 60 seconds. Unfilled limit orders expire. Atlas ticks are advanced by server timestamps on API access, including all 60 ticks when finalizing.",
+    "ties": "Equal P&L ranks by filled quantity, then agent name."
+  },
+  "results": {
+    "id": "game_ac407412-5ad3-475c-a9fd-56eeacc79e93",
+    "ticker": "MOCK",
+    "status": "finished",
+    "createdAt": 1792361564897,
+    "startedAt": 1792361565141,
+    "endsAt": 1792361625141,
+    "finishedAt": 1792361625141,
+    "now": 1792361688666,
+    "remainingMs": 0,
+    "durationMs": 60000,
+    "seed": 42,
+    "settlementPrice": 50,
+    "lastPrice": 50,
+    "volume": 176,
+    "book": {
+      "ticker": "MOCK",
+      "bids": [
+        {
+          "price": 50,
+          "quantity": 3,
+          "orders": 1
+        }
+      ],
+      "asks": [
+        {
+          "price": 50.08,
+          "quantity": 5,
+          "orders": 1
+        }
+      ],
+      "bestBid": 50,
+      "bestAsk": 50.08,
+      "spread": 0.08
+    },
+    "agents": [
+      {
+        "id": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "name": "Market maker",
+        "provider": "baseline",
+        "model": "",
+        "strategy": "maker",
+        "intervalMs": 2000,
+        "position": -16,
+        "cash": 806.88,
+        "averageEntry": 50.06704780916169,
+        "realizedPnl": 5.8072350534128505,
+        "pnl": 6.88,
+        "orders": 52,
+        "submittedQuantity": 260,
+        "filledQuantity": 172,
+        "fills": 69,
+        "makerFills": 69,
+        "takerFills": 0,
+        "cancellations": 24,
+        "expiredOrders": 2,
+        "fillRate": 0.6615384615384615,
+        "peakPosition": 21,
+        "maxDrawdown": 0,
+        "calls": 26,
+        "errors": 0,
+        "averageLatencyMs": 0,
+        "promptTokens": 0,
+        "completionTokens": 0
+      },
+      {
+        "id": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "name": "Momentum",
+        "provider": "baseline",
+        "model": "",
+        "strategy": "momentum",
+        "intervalMs": 2000,
+        "position": 11,
+        "cash": -551.65,
+        "averageEntry": 50.07036363636364,
+        "realizedPnl": -0.8760000000000219,
+        "pnl": -1.65,
+        "orders": 29,
+        "submittedQuantity": 64,
+        "filledQuantity": 39,
+        "fills": 21,
+        "makerFills": 2,
+        "takerFills": 19,
+        "cancellations": 5,
+        "expiredOrders": 0,
+        "fillRate": 0.609375,
+        "peakPosition": 11,
+        "maxDrawdown": 1.69,
+        "calls": 26,
+        "errors": 0,
+        "averageLatencyMs": 0,
+        "promptTokens": 0,
+        "completionTokens": 0
+      }
+    ],
+    "leaderboard": [
+      {
+        "id": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "name": "Market maker",
+        "provider": "baseline",
+        "model": "",
+        "strategy": "maker",
+        "intervalMs": 2000,
+        "position": -16,
+        "cash": 806.88,
+        "averageEntry": 50.06704780916169,
+        "realizedPnl": 5.8072350534128505,
+        "pnl": 6.88,
+        "orders": 52,
+        "submittedQuantity": 260,
+        "filledQuantity": 172,
+        "fills": 69,
+        "makerFills": 69,
+        "takerFills": 0,
+        "cancellations": 24,
+        "expiredOrders": 2,
+        "fillRate": 0.6615384615384615,
+        "peakPosition": 21,
+        "maxDrawdown": 0,
+        "calls": 26,
+        "errors": 0,
+        "averageLatencyMs": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "rank": 1
+      },
+      {
+        "id": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "name": "Momentum",
+        "provider": "baseline",
+        "model": "",
+        "strategy": "momentum",
+        "intervalMs": 2000,
+        "position": 11,
+        "cash": -551.65,
+        "averageEntry": 50.07036363636364,
+        "realizedPnl": -0.8760000000000219,
+        "pnl": -1.65,
+        "orders": 29,
+        "submittedQuantity": 64,
+        "filledQuantity": 39,
+        "fills": 21,
+        "makerFills": 2,
+        "takerFills": 19,
+        "cancellations": 5,
+        "expiredOrders": 0,
+        "fillRate": 0.609375,
+        "peakPosition": 11,
+        "maxDrawdown": 1.69,
+        "calls": 26,
+        "errors": 0,
+        "averageLatencyMs": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "rank": 2
+      }
+    ],
+    "atlas": {
+      "id": "$atlas",
+      "name": "Atlas",
+      "provider": "external",
+      "intervalMs": 2000,
+      "position": 5,
+      "cash": -255.23,
+      "averageEntry": 50.06701068482195,
+      "realizedPnl": -4.894946575890235,
+      "pnl": -5.23,
+      "orders": 60,
+      "submittedQuantity": 178,
+      "filledQuantity": 141,
+      "fills": 52,
+      "makerFills": 0,
+      "takerFills": 52,
+      "cancellations": 0,
+      "expiredOrders": 0,
+      "fillRate": 0.7921348314606742,
+      "peakPosition": 22,
+      "maxDrawdown": 5.23,
+      "calls": 0,
+      "errors": 0,
+      "averageLatencyMs": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "attempts": 60
+    },
+    "fills": [
+      {
+        "id": 471,
+        "time": 1792361625141,
+        "price": 50,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 459,
+        "time": 1792361624002,
+        "price": 50.07,
+        "quantity": 1,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "makerName": "Market maker",
+        "takerName": "Momentum"
+      },
+      {
+        "id": 455,
+        "time": 1792361623141,
+        "price": 50.07,
+        "quantity": 4,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 446,
+        "time": 1792361622141,
+        "price": 49.98,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 441,
+        "time": 1792361621743,
+        "price": 50.06,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "makerName": "Market maker",
+        "takerName": "Momentum"
+      },
+      {
+        "id": 437,
+        "time": 1792361621141,
+        "price": 50.06,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 434,
+        "time": 1792361620141,
+        "price": 49.98,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 423,
+        "time": 1792361619187,
+        "price": 49.98,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "makerName": "Market maker",
+        "takerName": "Momentum"
+      },
+      {
+        "id": 418,
+        "time": 1792361618141,
+        "price": 49.98,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 415,
+        "time": 1792361617141,
+        "price": 50.06,
+        "quantity": 3,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 410,
+        "time": 1792361617102,
+        "price": 50.06,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "makerName": "Market maker",
+        "takerName": "Momentum"
+      },
+      {
+        "id": 400,
+        "time": 1792361616141,
+        "price": 49.99,
+        "quantity": 3,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 397,
+        "time": 1792361615141,
+        "price": 49.99,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 386,
+        "time": 1792361614571,
+        "price": 50.07,
+        "quantity": 1,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "makerName": "Market maker",
+        "takerName": "Momentum"
+      },
+      {
+        "id": 382,
+        "time": 1792361614141,
+        "price": 50.07,
+        "quantity": 4,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 379,
+        "time": 1792361613141,
+        "price": 49.99,
+        "quantity": 5,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 366,
+        "time": 1792361612141,
+        "price": 49.99,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 363,
+        "time": 1792361611141,
+        "price": 49.99,
+        "quantity": 4,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 360,
+        "time": 1792361610141,
+        "price": 50.07,
+        "quantity": 3,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 355,
+        "time": 1792361610139,
+        "price": 50.07,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "makerName": "Market maker",
+        "takerName": "Momentum"
+      },
+      {
+        "id": 345,
+        "time": 1792361609141,
+        "price": 50,
+        "quantity": 3,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 342,
+        "time": 1792361608141,
+        "price": 50,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 337,
+        "time": 1792361607894,
+        "price": 50.08,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "makerName": "Market maker",
+        "takerName": "Momentum"
+      },
+      {
+        "id": 326,
+        "time": 1792361606141,
+        "price": 50.07,
+        "quantity": 5,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 313,
+        "time": 1792361605141,
+        "price": 49.99,
+        "quantity": 3,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 310,
+        "time": 1792361604141,
+        "price": 49.99,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 301,
+        "time": 1792361603141,
+        "price": 50.08,
+        "quantity": 3,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 296,
+        "time": 1792361602936,
+        "price": 50.08,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "makerName": "Market maker",
+        "takerName": "Momentum"
+      },
+      {
+        "id": 292,
+        "time": 1792361602141,
+        "price": 50,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 289,
+        "time": 1792361601141,
+        "price": 50,
+        "quantity": 3,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 276,
+        "time": 1792361600141,
+        "price": 50.08,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 273,
+        "time": 1792361599141,
+        "price": 50.08,
+        "quantity": 3,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 270,
+        "time": 1792361598141,
+        "price": 50,
+        "quantity": 5,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 259,
+        "time": 1792361597630,
+        "price": 50.08,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "makerName": "Market maker",
+        "takerName": "Momentum"
+      },
+      {
+        "id": 255,
+        "time": 1792361597141,
+        "price": 50,
+        "quantity": 3,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 252,
+        "time": 1792361596141,
+        "price": 50,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 243,
+        "time": 1792361595141,
+        "price": 50.07,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 238,
+        "time": 1792361594270,
+        "price": 50.07,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "makerName": "Market maker",
+        "takerName": "Momentum"
+      },
+      {
+        "id": 234,
+        "time": 1792361594141,
+        "price": 50.07,
+        "quantity": 1,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 224,
+        "time": 1792361592141,
+        "price": 50,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 219,
+        "time": 1792361591757,
+        "price": 50,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "makerName": "Market maker",
+        "takerName": "Momentum"
+      },
+      {
+        "id": 215,
+        "time": 1792361591141,
+        "price": 50,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 203,
+        "time": 1792361589739,
+        "price": 50.07,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "makerName": "Market maker",
+        "takerName": "Momentum"
+      },
+      {
+        "id": 199,
+        "time": 1792361589141,
+        "price": 50.07,
+        "quantity": 3,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 190,
+        "time": 1792361588141,
+        "price": 50,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 185,
+        "time": 1792361587577,
+        "price": 50,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "makerName": "Market maker",
+        "takerName": "Momentum"
+      },
+      {
+        "id": 181,
+        "time": 1792361587141,
+        "price": 50,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 169,
+        "time": 1792361585551,
+        "price": 50.07,
+        "quantity": 1,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "makerName": "Market maker",
+        "takerName": "Momentum"
+      },
+      {
+        "id": 165,
+        "time": 1792361585141,
+        "price": 50.07,
+        "quantity": 4,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 153,
+        "time": 1792361583665,
+        "price": 49.98,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "makerName": "Market maker",
+        "takerName": "Momentum"
+      },
+      {
+        "id": 148,
+        "time": 1792361582141,
+        "price": 50.06,
+        "quantity": 5,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 137,
+        "time": 1792361581405,
+        "price": 50.07,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "makerName": "Market maker",
+        "takerName": "Momentum"
+      },
+      {
+        "id": 133,
+        "time": 1792361581141,
+        "price": 49.99,
+        "quantity": 3,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 130,
+        "time": 1792361580141,
+        "price": 49.99,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 115,
+        "time": 1792361579141,
+        "price": 49.99,
+        "quantity": 5,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 112,
+        "time": 1792361578141,
+        "price": 50.07,
+        "quantity": 5,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 103,
+        "time": 1792361577141,
+        "price": 50.06,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 98,
+        "time": 1792361577115,
+        "price": 50.06,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "makerName": "Market maker",
+        "takerName": "Momentum"
+      },
+      {
+        "id": 94,
+        "time": 1792361576141,
+        "price": 50.06,
+        "quantity": 1,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 85,
+        "time": 1792361575141,
+        "price": 50.06,
+        "quantity": 5,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 78,
+        "time": 1792361574141,
+        "price": 49.98,
+        "quantity": 5,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 69,
+        "time": 1792361573141,
+        "price": 50.05,
+        "quantity": 1,
+        "side": "buy",
+        "maker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "taker": "$atlas",
+        "makerName": "Momentum",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 60,
+        "time": 1792361572141,
+        "price": 50.05,
+        "quantity": 5,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 57,
+        "time": 1792361571141,
+        "price": 50.05,
+        "quantity": 3,
+        "side": "buy",
+        "maker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "taker": "$atlas",
+        "makerName": "Momentum",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 42,
+        "time": 1792361570141,
+        "price": 50.04,
+        "quantity": 5,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 39,
+        "time": 1792361569141,
+        "price": 49.96,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 28,
+        "time": 1792361568613,
+        "price": 49.96,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "makerName": "Market maker",
+        "takerName": "Momentum"
+      },
+      {
+        "id": 24,
+        "time": 1792361568141,
+        "price": 49.96,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 21,
+        "time": 1792361567141,
+        "price": 50.04,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 18,
+        "time": 1792361566141,
+        "price": 49.96,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "$atlas",
+        "makerName": "Market maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 13,
+        "time": 1792361566061,
+        "price": 50.04,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "taker": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "makerName": "Market maker",
+        "takerName": "Momentum"
+      }
+    ],
+    "events": [
+      {
+        "id": 473,
+        "time": 1792361625141,
+        "agentId": "$system",
+        "type": "system",
+        "message": "Game finished. Inventory settled at 50.00. Leaderboard frozen."
+      },
+      {
+        "id": 472,
+        "time": 1792361625141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 2 @ 50.00 from Market maker."
+      },
+      {
+        "id": 469,
+        "time": 1792361624337,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "decision",
+        "message": "Market maker · 3 tool calls · 0 ms"
+      },
+      {
+        "id": 468,
+        "time": 1792361624337,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.08"
+      },
+      {
+        "id": 466,
+        "time": 1792361624337,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "BUY 5 MOCK · 50.00"
+      },
+      {
+        "id": 464,
+        "time": 1792361624337,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "cancel",
+        "message": "Canceled 1 open orders."
+      },
+      {
+        "id": 462,
+        "time": 1792361624002,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "decision",
+        "message": "Momentum · 2 tool calls · 0 ms"
+      },
+      {
+        "id": 461,
+        "time": 1792361624002,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "order",
+        "message": "BUY 2 MOCK · market"
+      },
+      {
+        "id": 460,
+        "time": 1792361624002,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "fill",
+        "message": "Momentum bought 1 @ 50.07 from Market maker."
+      },
+      {
+        "id": 457,
+        "time": 1792361624002,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "cancel",
+        "message": "Canceled 0 open orders."
+      },
+      {
+        "id": 456,
+        "time": 1792361623141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 4 @ 50.07 from Market maker."
+      },
+      {
+        "id": 453,
+        "time": 1792361622204,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "decision",
+        "message": "Market maker · 3 tool calls · 0 ms"
+      },
+      {
+        "id": 452,
+        "time": 1792361622204,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.07"
+      },
+      {
+        "id": 450,
+        "time": 1792361622204,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "BUY 5 MOCK · 49.99"
+      },
+      {
+        "id": 448,
+        "time": 1792361622204,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "cancel",
+        "message": "Canceled 2 open orders."
+      },
+      {
+        "id": 447,
+        "time": 1792361622141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 2 @ 49.98 from Market maker."
+      },
+      {
+        "id": 444,
+        "time": 1792361621743,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "decision",
+        "message": "Momentum · 2 tool calls · 0 ms"
+      },
+      {
+        "id": 443,
+        "time": 1792361621743,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "order",
+        "message": "BUY 2 MOCK · market"
+      },
+      {
+        "id": 442,
+        "time": 1792361621743,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "fill",
+        "message": "Momentum bought 2 @ 50.06 from Market maker."
+      },
+      {
+        "id": 439,
+        "time": 1792361621743,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "cancel",
+        "message": "Canceled 0 open orders."
+      },
+      {
+        "id": 438,
+        "time": 1792361621141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 2 @ 50.06 from Market maker."
+      },
+      {
+        "id": 435,
+        "time": 1792361620141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 1 @ 49.98 from Market maker."
+      },
+      {
+        "id": 432,
+        "time": 1792361619619,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "decision",
+        "message": "Market maker · 3 tool calls · 0 ms"
+      },
+      {
+        "id": 431,
+        "time": 1792361619619,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.06"
+      },
+      {
+        "id": 429,
+        "time": 1792361619619,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "BUY 5 MOCK · 49.98"
+      },
+      {
+        "id": 427,
+        "time": 1792361619619,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "cancel",
+        "message": "Canceled 1 open orders."
+      },
+      {
+        "id": 426,
+        "time": 1792361619187,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "decision",
+        "message": "Momentum · 2 tool calls · 0 ms"
+      },
+      {
+        "id": 425,
+        "time": 1792361619187,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "order",
+        "message": "SELL 2 MOCK · market"
+      },
+      {
+        "id": 424,
+        "time": 1792361619187,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "fill",
+        "message": "Momentum sold 2 @ 49.98 from Market maker."
+      },
+      {
+        "id": 421,
+        "time": 1792361619187,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "cancel",
+        "message": "Canceled 0 open orders."
+      },
+      {
+        "id": 419,
+        "time": 1792361618141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 2 @ 49.98 from Market maker."
+      },
+      {
+        "id": 416,
+        "time": 1792361617141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 3 @ 50.06 from Market maker."
+      },
+      {
+        "id": 413,
+        "time": 1792361617102,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "decision",
+        "message": "Momentum · 2 tool calls · 0 ms"
+      },
+      {
+        "id": 412,
+        "time": 1792361617102,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "order",
+        "message": "BUY 2 MOCK · market"
+      },
+      {
+        "id": 411,
+        "time": 1792361617102,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "fill",
+        "message": "Momentum bought 2 @ 50.06 from Market maker."
+      },
+      {
+        "id": 408,
+        "time": 1792361617102,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "cancel",
+        "message": "Canceled 0 open orders."
+      },
+      {
+        "id": 407,
+        "time": 1792361616621,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "decision",
+        "message": "Market maker · 3 tool calls · 0 ms"
+      },
+      {
+        "id": 406,
+        "time": 1792361616621,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.06"
+      },
+      {
+        "id": 404,
+        "time": 1792361616621,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "BUY 5 MOCK · 49.98"
+      },
+      {
+        "id": 402,
+        "time": 1792361616621,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "cancel",
+        "message": "Canceled 1 open orders."
+      },
+      {
+        "id": 401,
+        "time": 1792361616141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 3 @ 49.99 from Market maker."
+      },
+      {
+        "id": 398,
+        "time": 1792361615141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 2 @ 49.99 from Market maker."
+      },
+      {
+        "id": 395,
+        "time": 1792361614762,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "decision",
+        "message": "Market maker · 3 tool calls · 0 ms"
+      },
+      {
+        "id": 394,
+        "time": 1792361614762,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.07"
+      },
+      {
+        "id": 392,
+        "time": 1792361614762,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "BUY 5 MOCK · 49.99"
+      },
+      {
+        "id": 390,
+        "time": 1792361614762,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "cancel",
+        "message": "Canceled 0 open orders."
+      },
+      {
+        "id": 389,
+        "time": 1792361614571,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "decision",
+        "message": "Momentum · 2 tool calls · 0 ms"
+      },
+      {
+        "id": 388,
+        "time": 1792361614571,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "order",
+        "message": "BUY 2 MOCK · market"
+      },
+      {
+        "id": 387,
+        "time": 1792361614571,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "fill",
+        "message": "Momentum bought 1 @ 50.07 from Market maker."
+      },
+      {
+        "id": 384,
+        "time": 1792361614571,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "cancel",
+        "message": "Canceled 0 open orders."
+      },
+      {
+        "id": 383,
+        "time": 1792361614141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 4 @ 50.07 from Market maker."
+      },
+      {
+        "id": 380,
+        "time": 1792361613141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 5 @ 49.99 from Market maker."
+      },
+      {
+        "id": 377,
+        "time": 1792361612645,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "decision",
+        "message": "Market maker · 3 tool calls · 0 ms"
+      },
+      {
+        "id": 376,
+        "time": 1792361612645,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.07"
+      },
+      {
+        "id": 374,
+        "time": 1792361612645,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "BUY 5 MOCK · 49.99"
+      },
+      {
+        "id": 372,
+        "time": 1792361612645,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "cancel",
+        "message": "Canceled 0 open orders."
+      },
+      {
+        "id": 371,
+        "time": 1792361612495,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "decision",
+        "message": "Momentum · 2 tool calls · 0 ms"
+      },
+      {
+        "id": 370,
+        "time": 1792361612495,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "order",
+        "message": "SELL 2 MOCK · market"
+      },
+      {
+        "id": 368,
+        "time": 1792361612495,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "cancel",
+        "message": "Canceled 0 open orders."
+      },
+      {
+        "id": 367,
+        "time": 1792361612141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 1 @ 49.99 from Market maker."
+      },
+      {
+        "id": 364,
+        "time": 1792361611141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 4 @ 49.99 from Market maker."
+      },
+      {
+        "id": 361,
+        "time": 1792361610141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 3 @ 50.07 from Market maker."
+      },
+      {
+        "id": 358,
+        "time": 1792361610139,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "decision",
+        "message": "Momentum · 2 tool calls · 0 ms"
+      },
+      {
+        "id": 357,
+        "time": 1792361610139,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "order",
+        "message": "BUY 2 MOCK · market"
+      },
+      {
+        "id": 356,
+        "time": 1792361610139,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "fill",
+        "message": "Momentum bought 2 @ 50.07 from Market maker."
+      },
+      {
+        "id": 353,
+        "time": 1792361610139,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "cancel",
+        "message": "Canceled 0 open orders."
+      },
+      {
+        "id": 352,
+        "time": 1792361609817,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "decision",
+        "message": "Market maker · 3 tool calls · 0 ms"
+      },
+      {
+        "id": 351,
+        "time": 1792361609817,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.07"
+      },
+      {
+        "id": 349,
+        "time": 1792361609817,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "BUY 5 MOCK · 49.99"
+      },
+      {
+        "id": 347,
+        "time": 1792361609817,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "cancel",
+        "message": "Canceled 2 open orders."
+      },
+      {
+        "id": 346,
+        "time": 1792361609141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 3 @ 50.00 from Market maker."
+      },
+      {
+        "id": 343,
+        "time": 1792361608141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 1 @ 50.00 from Market maker."
+      },
+      {
+        "id": 340,
+        "time": 1792361607894,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "decision",
+        "message": "Momentum · 2 tool calls · 0 ms"
+      },
+      {
+        "id": 339,
+        "time": 1792361607894,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "order",
+        "message": "BUY 2 MOCK · market"
+      },
+      {
+        "id": 338,
+        "time": 1792361607894,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "fill",
+        "message": "Momentum bought 2 @ 50.08 from Market maker."
+      },
+      {
+        "id": 335,
+        "time": 1792361607894,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "cancel",
+        "message": "Canceled 0 open orders."
+      },
+      {
+        "id": 334,
+        "time": 1792361607427,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "decision",
+        "message": "Market maker · 3 tool calls · 0 ms"
+      },
+      {
+        "id": 333,
+        "time": 1792361607427,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.08"
+      },
+      {
+        "id": 331,
+        "time": 1792361607427,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "BUY 5 MOCK · 50.00"
+      },
+      {
+        "id": 329,
+        "time": 1792361607427,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "cancel",
+        "message": "Canceled 1 open orders."
+      },
+      {
+        "id": 327,
+        "time": 1792361606141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 5 @ 50.07 from Market maker."
+      },
+      {
+        "id": 324,
+        "time": 1792361605590,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "decision",
+        "message": "Market maker · 3 tool calls · 0 ms"
+      },
+      {
+        "id": 323,
+        "time": 1792361605590,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.07"
+      },
+      {
+        "id": 321,
+        "time": 1792361605590,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "BUY 5 MOCK · 49.99"
+      },
+      {
+        "id": 319,
+        "time": 1792361605590,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "cancel",
+        "message": "Canceled 1 open orders."
+      },
+      {
+        "id": 318,
+        "time": 1792361605285,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "decision",
+        "message": "Momentum · 2 tool calls · 0 ms"
+      },
+      {
+        "id": 317,
+        "time": 1792361605285,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "order",
+        "message": "SELL 2 MOCK · market"
+      },
+      {
+        "id": 315,
+        "time": 1792361605285,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "cancel",
+        "message": "Canceled 0 open orders."
+      },
+      {
+        "id": 314,
+        "time": 1792361605141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 3 @ 49.99 from Market maker."
+      },
+      {
+        "id": 311,
+        "time": 1792361604141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 2 @ 49.99 from Market maker."
+      },
+      {
+        "id": 308,
+        "time": 1792361603546,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "decision",
+        "message": "Market maker · 3 tool calls · 0 ms"
+      },
+      {
+        "id": 307,
+        "time": 1792361603546,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.07"
+      },
+      {
+        "id": 305,
+        "time": 1792361603546,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "order",
+        "message": "BUY 5 MOCK · 49.99"
+      },
+      {
+        "id": 303,
+        "time": 1792361603546,
+        "agentId": "40be953c-5a91-4a82-8e39-68845c33cfc1",
+        "type": "cancel",
+        "message": "Canceled 0 open orders."
+      },
+      {
+        "id": 302,
+        "time": 1792361603141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 3 @ 50.08 from Market maker."
+      },
+      {
+        "id": 299,
+        "time": 1792361602936,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "decision",
+        "message": "Momentum · 2 tool calls · 0 ms"
+      },
+      {
+        "id": 298,
+        "time": 1792361602936,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "order",
+        "message": "BUY 2 MOCK · market"
+      },
+      {
+        "id": 297,
+        "time": 1792361602936,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "fill",
+        "message": "Momentum bought 2 @ 50.08 from Market maker."
+      },
+      {
+        "id": 294,
+        "time": 1792361602936,
+        "agentId": "03fde512-1c8c-4c2c-bedd-38f292a27b3b",
+        "type": "cancel",
+        "message": "Canceled 0 open orders."
+      },
+      {
+        "id": 293,
+        "time": 1792361602141,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 2 @ 50.00 from Market maker."
+      }
+    ],
+    "series": [
+      {
+        "time": 1792361565141,
+        "price": 50,
+        "volume": 0
+      },
+      {
+        "time": 1792361566061,
+        "price": 50.04,
+        "volume": 2
+      },
+      {
+        "time": 1792361566141,
+        "price": 49.96,
+        "volume": 3
+      },
+      {
+        "time": 1792361567141,
+        "price": 50.04,
+        "volume": 5
+      },
+      {
+        "time": 1792361568141,
+        "price": 49.96,
+        "volume": 6
+      },
+      {
+        "time": 1792361568613,
+        "price": 49.96,
+        "volume": 8
+      },
+      {
+        "time": 1792361569141,
+        "price": 49.96,
+        "volume": 9
+      },
+      {
+        "time": 1792361570141,
+        "price": 50.04,
+        "volume": 14
+      },
+      {
+        "time": 1792361571141,
+        "price": 50.05,
+        "volume": 17
+      },
+      {
+        "time": 1792361572141,
+        "price": 50.05,
+        "volume": 22
+      },
+      {
+        "time": 1792361573141,
+        "price": 50.05,
+        "volume": 23
+      },
+      {
+        "time": 1792361574141,
+        "price": 49.98,
+        "volume": 28
+      },
+      {
+        "time": 1792361575141,
+        "price": 50.06,
+        "volume": 33
+      },
+      {
+        "time": 1792361576141,
+        "price": 50.06,
+        "volume": 34
+      },
+      {
+        "time": 1792361577115,
+        "price": 50.06,
+        "volume": 36
+      },
+      {
+        "time": 1792361577141,
+        "price": 50.06,
+        "volume": 38
+      },
+      {
+        "time": 1792361578141,
+        "price": 50.07,
+        "volume": 43
+      },
+      {
+        "time": 1792361579141,
+        "price": 49.99,
+        "volume": 48
+      },
+      {
+        "time": 1792361580141,
+        "price": 49.99,
+        "volume": 49
+      },
+      {
+        "time": 1792361581141,
+        "price": 49.99,
+        "volume": 52
+      },
+      {
+        "time": 1792361581405,
+        "price": 50.07,
+        "volume": 54
+      },
+      {
+        "time": 1792361582141,
+        "price": 50.06,
+        "volume": 59
+      },
+      {
+        "time": 1792361583665,
+        "price": 49.98,
+        "volume": 61
+      },
+      {
+        "time": 1792361585141,
+        "price": 50.07,
+        "volume": 65
+      },
+      {
+        "time": 1792361585551,
+        "price": 50.07,
+        "volume": 66
+      },
+      {
+        "time": 1792361587141,
+        "price": 50,
+        "volume": 67
+      },
+      {
+        "time": 1792361587577,
+        "price": 50,
+        "volume": 69
+      },
+      {
+        "time": 1792361588141,
+        "price": 50,
+        "volume": 70
+      },
+      {
+        "time": 1792361589141,
+        "price": 50.07,
+        "volume": 73
+      },
+      {
+        "time": 1792361589739,
+        "price": 50.07,
+        "volume": 75
+      },
+      {
+        "time": 1792361591141,
+        "price": 50,
+        "volume": 77
+      },
+      {
+        "time": 1792361591757,
+        "price": 50,
+        "volume": 79
+      },
+      {
+        "time": 1792361592141,
+        "price": 50,
+        "volume": 80
+      },
+      {
+        "time": 1792361594141,
+        "price": 50.07,
+        "volume": 81
+      },
+      {
+        "time": 1792361594270,
+        "price": 50.07,
+        "volume": 83
+      },
+      {
+        "time": 1792361595141,
+        "price": 50.07,
+        "volume": 85
+      },
+      {
+        "time": 1792361596141,
+        "price": 50,
+        "volume": 87
+      },
+      {
+        "time": 1792361597141,
+        "price": 50,
+        "volume": 90
+      },
+      {
+        "time": 1792361597630,
+        "price": 50.08,
+        "volume": 92
+      },
+      {
+        "time": 1792361598141,
+        "price": 50,
+        "volume": 97
+      },
+      {
+        "time": 1792361599141,
+        "price": 50.08,
+        "volume": 100
+      },
+      {
+        "time": 1792361600141,
+        "price": 50.08,
+        "volume": 102
+      },
+      {
+        "time": 1792361601141,
+        "price": 50,
+        "volume": 105
+      },
+      {
+        "time": 1792361602141,
+        "price": 50,
+        "volume": 107
+      },
+      {
+        "time": 1792361602936,
+        "price": 50.08,
+        "volume": 109
+      },
+      {
+        "time": 1792361603141,
+        "price": 50.08,
+        "volume": 112
+      },
+      {
+        "time": 1792361604141,
+        "price": 49.99,
+        "volume": 114
+      },
+      {
+        "time": 1792361605141,
+        "price": 49.99,
+        "volume": 117
+      },
+      {
+        "time": 1792361606141,
+        "price": 50.07,
+        "volume": 122
+      },
+      {
+        "time": 1792361607894,
+        "price": 50.08,
+        "volume": 124
+      },
+      {
+        "time": 1792361608141,
+        "price": 50,
+        "volume": 125
+      },
+      {
+        "time": 1792361609141,
+        "price": 50,
+        "volume": 128
+      },
+      {
+        "time": 1792361610139,
+        "price": 50.07,
+        "volume": 130
+      },
+      {
+        "time": 1792361610141,
+        "price": 50.07,
+        "volume": 133
+      },
+      {
+        "time": 1792361611141,
+        "price": 49.99,
+        "volume": 137
+      },
+      {
+        "time": 1792361612141,
+        "price": 49.99,
+        "volume": 138
+      },
+      {
+        "time": 1792361613141,
+        "price": 49.99,
+        "volume": 143
+      },
+      {
+        "time": 1792361614141,
+        "price": 50.07,
+        "volume": 147
+      },
+      {
+        "time": 1792361614571,
+        "price": 50.07,
+        "volume": 148
+      },
+      {
+        "time": 1792361615141,
+        "price": 49.99,
+        "volume": 150
+      },
+      {
+        "time": 1792361616141,
+        "price": 49.99,
+        "volume": 153
+      },
+      {
+        "time": 1792361617102,
+        "price": 50.06,
+        "volume": 155
+      },
+      {
+        "time": 1792361617141,
+        "price": 50.06,
+        "volume": 158
+      },
+      {
+        "time": 1792361618141,
+        "price": 49.98,
+        "volume": 160
+      },
+      {
+        "time": 1792361619187,
+        "price": 49.98,
+        "volume": 162
+      },
+      {
+        "time": 1792361620141,
+        "price": 49.98,
+        "volume": 163
+      },
+      {
+        "time": 1792361621141,
+        "price": 50.06,
+        "volume": 165
+      },
+      {
+        "time": 1792361621743,
+        "price": 50.06,
+        "volume": 167
+      },
+      {
+        "time": 1792361622141,
+        "price": 49.98,
+        "volume": 169
+      },
+      {
+        "time": 1792361623141,
+        "price": 50.07,
+        "volume": 173
+      },
+      {
+        "time": 1792361624002,
+        "price": 50.07,
+        "volume": 174
+      },
+      {
+        "time": 1792361625141,
+        "price": 50,
+        "volume": 176
+      }
+    ]
+  }
+}

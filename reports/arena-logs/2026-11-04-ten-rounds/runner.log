@@ -1,0 +1,111 @@
+ROUND 02 START seed=110402 game=game_40f4ebe1-5541-4ac5-8b02-e8e993de778c
+ROUND 01 START seed=110401 game=game_80b159d6-354c-4eb6-ba94-8f24c3b51528
+ROUND 02 PROGRESS elapsed=2.8 calls=6 volume=0
+ROUND 01 PROGRESS elapsed=2.9 calls=6 volume=0
+ROUND 02 PROGRESS elapsed=22.8 calls=21 volume=17
+ROUND 01 PROGRESS elapsed=25.5 calls=28 volume=5
+ROUND 02 PROGRESS elapsed=46.0 calls=36 volume=41
+ROUND 01 PROGRESS elapsed=48.0 calls=49 volume=17
+ROUND 02 PROGRESS elapsed=67.4 calls=50 volume=75
+ROUND 01 PROGRESS elapsed=68.3 calls=65 volume=33
+ROUND 02 PROGRESS elapsed=87.7 calls=64 volume=92
+ROUND 01 PROGRESS elapsed=88.7 calls=79 volume=59
+ROUND 02 PROGRESS elapsed=107.7 calls=75 volume=111
+ROUND 01 PROGRESS elapsed=111.1 calls=92 volume=59
+ROUND 02 PROGRESS elapsed=128.3 calls=86 volume=124
+ROUND 01 PROGRESS elapsed=131.9 calls=105 volume=59
+ROUND 02 PROGRESS elapsed=149.2 calls=101 volume=124
+ROUND 01 PROGRESS elapsed=154.4 calls=119 volume=59
+ROUND 02 PROGRESS elapsed=172.1 calls=109 volume=137
+ROUND 01 PROGRESS elapsed=174.9 calls=130 volume=104
+ROUND 02 FINISH C=66.67 calls=114 volume=168
+ROUND 01 FINISH C=39.85 calls=133 volume=107
+ROUND 04 START seed=110404 game=game_64f3daed-3551-45ac-b395-64c4636e1fea
+ROUND 03 START seed=110403 game=game_a6abde90-ac4f-462f-ad32-42d5fc044c16
+ROUND 03 PROGRESS elapsed=2.8 calls=6 volume=0
+ROUND 04 PROGRESS elapsed=2.9 calls=6 volume=0
+ROUND 04 PROGRESS elapsed=23.2 calls=20 volume=5
+ROUND 03 PROGRESS elapsed=25.7 calls=23 volume=12
+ROUND 04 PROGRESS elapsed=46.2 calls=35 volume=60
+ROUND 03 PROGRESS elapsed=48.2 calls=44 volume=51
+ROUND 04 PROGRESS elapsed=66.3 calls=53 volume=91
+ROUND 03 PROGRESS elapsed=69.1 calls=55 volume=73
+ROUND 04 PROGRESS elapsed=88.7 calls=69 volume=126
+ROUND 03 PROGRESS elapsed=89.4 calls=66 volume=75
+ROUND 03 PROGRESS elapsed=109.3 calls=86 volume=75
+ROUND 04 PROGRESS elapsed=111.0 calls=82 volume=145
+ROUND 03 PROGRESS elapsed=132.0 calls=105 volume=83
+ROUND 04 PROGRESS elapsed=134.0 calls=102 volume=195
+ROUND 03 PROGRESS elapsed=154.7 calls=122 volume=87
+ROUND 04 PROGRESS elapsed=156.8 calls=119 volume=256
+ROUND 03 PROGRESS elapsed=175.1 calls=138 volume=117
+ROUND 04 PROGRESS elapsed=178.9 calls=136 volume=294
+ROUND 04 FINISH C=35.28 calls=137 volume=294
+ROUND 03 FINISH C=67.83 calls=141 volume=118
+ROUND 05 START seed=110405 game=game_17028749-1c86-43ee-8880-890e516e1971
+ROUND 06 START seed=110406 game=game_82413aaa-dbf6-4bfc-85fb-ad6228176d7a
+ROUND 05 PROGRESS elapsed=2.8 calls=6 volume=0
+ROUND 06 PROGRESS elapsed=2.8 calls=6 volume=0
+ROUND 06 PROGRESS elapsed=22.9 calls=24 volume=14
+ROUND 05 PROGRESS elapsed=25.1 calls=22 volume=21
+ROUND 06 PROGRESS elapsed=45.0 calls=46 volume=36
+ROUND 05 PROGRESS elapsed=47.8 calls=40 volume=54
+ROUND 06 PROGRESS elapsed=66.0 calls=70 volume=78
+ROUND 05 PROGRESS elapsed=69.8 calls=60 volume=63
+ROUND 06 PROGRESS elapsed=88.7 calls=96 volume=96
+ROUND 05 PROGRESS elapsed=92.6 calls=77 volume=90
+ROUND 06 PROGRESS elapsed=109.7 calls=118 volume=122
+ROUND 05 PROGRESS elapsed=112.6 calls=94 volume=110
+ROUND 05 PROGRESS elapsed=133.1 calls=109 volume=129
+ROUND 06 PROGRESS elapsed=132.3 calls=138 volume=136
+ROUND 05 PROGRESS elapsed=155.6 calls=128 volume=157
+ROUND 06 PROGRESS elapsed=155.2 calls=157 volume=151
+ROUND 05 PROGRESS elapsed=175.6 calls=144 volume=171
+ROUND 06 PROGRESS elapsed=176.3 calls=178 volume=177
+ROUND 05 FINISH C=76.04 calls=147 volume=181
+ROUND 06 FINISH C=51.97 calls=180 volume=178
+ROUND 07 START seed=110407 game=game_910c7271-6555-4e76-be70-462aa72a5a12
+ROUND 08 START seed=110408 game=game_aaf39fd5-f788-44c8-967e-ec8792bf6ac6
+ROUND 07 PROGRESS elapsed=2.8 calls=6 volume=0
+ROUND 08 PROGRESS elapsed=2.8 calls=6 volume=0
+ROUND 08 PROGRESS elapsed=25.2 calls=30 volume=5
+ROUND 07 PROGRESS elapsed=25.6 calls=25 volume=30
+ROUND 08 PROGRESS elapsed=45.1 calls=53 volume=21
+ROUND 07 PROGRESS elapsed=48.1 calls=44 volume=57
+ROUND 08 PROGRESS elapsed=67.7 calls=72 volume=38
+ROUND 07 PROGRESS elapsed=70.6 calls=66 volume=103
+ROUND 08 PROGRESS elapsed=90.1 calls=91 volume=62
+ROUND 07 PROGRESS elapsed=93.2 calls=86 volume=138
+ROUND 08 PROGRESS elapsed=110.4 calls=110 volume=74
+ROUND 07 PROGRESS elapsed=115.8 calls=110 volume=175
+ROUND 08 PROGRESS elapsed=133.0 calls=127 volume=116
+ROUND 07 PROGRESS elapsed=138.4 calls=134 volume=240
+ROUND 08 PROGRESS elapsed=155.6 calls=148 volume=179
+ROUND 07 PROGRESS elapsed=160.8 calls=153 volume=286
+ROUND 08 PROGRESS elapsed=176.1 calls=165 volume=197
+ROUND 07 PROGRESS elapsed=181.5 calls=172 volume=299
+ROUND 08 FINISH C=45.28 calls=170 volume=213
+ROUND 07 FINISH C=58.05 calls=172 volume=299
+ROUND 09 START seed=110409 game=game_76926ea6-6175-471f-b52a-0dd21cdfefa3
+ROUND 10 START seed=110410 game=game_078691f2-4d09-4686-ab04-123b1a82539a
+ROUND 10 PROGRESS elapsed=2.8 calls=6 volume=0
+ROUND 09 PROGRESS elapsed=2.8 calls=6 volume=0
+ROUND 10 PROGRESS elapsed=23.2 calls=24 volume=13
+ROUND 09 PROGRESS elapsed=25.3 calls=31 volume=29
+ROUND 10 PROGRESS elapsed=45.7 calls=49 volume=26
+ROUND 09 PROGRESS elapsed=47.5 calls=56 volume=48
+ROUND 10 PROGRESS elapsed=69.3 calls=71 volume=85
+ROUND 09 PROGRESS elapsed=70.1 calls=78 volume=75
+ROUND 10 PROGRESS elapsed=89.8 calls=96 volume=113
+ROUND 09 PROGRESS elapsed=92.5 calls=97 volume=114
+ROUND 10 PROGRESS elapsed=110.4 calls=117 volume=138
+ROUND 09 PROGRESS elapsed=113.2 calls=117 volume=149
+ROUND 10 PROGRESS elapsed=133.1 calls=142 volume=138
+ROUND 09 PROGRESS elapsed=135.9 calls=140 volume=175
+ROUND 10 PROGRESS elapsed=155.6 calls=166 volume=138
+ROUND 09 PROGRESS elapsed=158.5 calls=162 volume=194
+ROUND 10 PROGRESS elapsed=177.1 calls=190 volume=138
+ROUND 09 PROGRESS elapsed=179.4 calls=185 volume=242
+ROUND 09 FINISH C=56.41 calls=185 volume=242
+ROUND 10 FINISH C=30.91 calls=194 volume=138
+STUDY COMPLETE 10 rounds

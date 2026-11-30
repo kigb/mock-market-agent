@@ -1,0 +1,1469 @@
+{
+  "scope": "10 independent Hidden C games; qualitative same-model low/medium reasoning-effort comparison only. No reruns or paid API calls. Main Elo/rank artifacts are untouched.",
+  "timingMethod": {
+    "snapshotAgeAtCommitMs": "Committed assistant message time minus latest explicitly timestamped market header or get_order_book result in the same decision.",
+    "sincePriorToolCommitMs": "Committed assistant time minus last earlier committed tool result in the same decision. Useful when get_atlas_history does not include a current serverTime.",
+    "caution": "These are end-to-end snapshot ages/waits, not pure thinking duration. They include inference, queue/network/server effects; no metrics.executionTime is used. Reads can provide fresher data than the old user header, so both clocks are retained."
+  },
+  "interpretationLimits": [
+    "Each game is independent, with fresh history; recurring errors across games are not failures to remember another game.",
+    "The two effort variants coexist and interact in the same market. This is paired observational evidence, not a randomized replacement counterfactual.",
+    "Same model ID, temperature and token cap do not ensure every latency difference is due to reasoning effort. Queueing, network, provider failures, context/read choices and output variability remain.",
+    "A correct hard C interval is evidence of local rule reasoning, not proof that the implied midpoint is a calibrated posterior or that the full strategy is optimal.",
+    "Zero fill/zero PnL can outrank losses without demonstrating a successful trading decision.",
+    "Low-effort configurations sometimes also have long waits: in R2 the selected full-model low follow-up took 29.567 seconds after its read result."
+  ],
+  "cases": [
+    {
+      "id": "full_r2_correct_medium_vs_wrong_low",
+      "round": 2,
+      "C": 66.67,
+      "pair": [
+        {
+          "preset": "sail-glm-low",
+          "model": "zai-org/GLM-5.3",
+          "reasoningEffort": "low",
+          "pnl": -658.78,
+          "position": 41,
+          "calls": 37,
+          "engineRank": 6,
+          "averageRecordedLatencyMs": 3706.9189189189187,
+          "preDeadlineWaitCalls": 18,
+          "preDeadlineOrderCalls": 17,
+          "filledQuantity": 71
+        },
+        {
+          "preset": "sail-glm-medium",
+          "model": "zai-org/GLM-5.3",
+          "reasoningEffort": "medium",
+          "pnl": 388.5,
+          "position": -40,
+          "calls": 8,
+          "engineRank": 1,
+          "averageRecordedLatencyMs": 24143.571428571428,
+          "preDeadlineWaitCalls": 0,
+          "preDeadlineOrderCalls": 4,
+          "filledQuantity": 40
+        }
+      ],
+      "finding": "同一Full GLM模型中，medium在关键末段得到正确C硬区间并抓住对手高价；low虽行动更多，却把卖出成交的限价关系写反并保留过多多仓。",
+      "evidence": [
+        {
+          "round": 2,
+          "gameId": "game_40f4ebe1-5541-4ac5-8b02-e8e993de778c",
+          "sourceFile": "raw/round-02-seed-110402.json",
+          "preset": "sail-glm-medium",
+          "decisionId": "bbc27124-52ab-4152-a39a-e9eb717f37fa",
+          "assistantMessageId": 4237,
+          "committedTime": 1793849698593,
+          "elapsedSeconds": 176.848,
+          "remainingSecondsAtCommit": 3.152,
+          "initialHeader": {
+            "serverTime": 1793849648251,
+            "remainingMs": 53494,
+            "position": -9,
+            "bestBid": 69.99,
+            "bestAsk": 79.5
+          },
+          "lastExplicitMarketSnapshot": {
+            "serverTime": 1793849656605,
+            "remainingMs": 45140,
+            "position": -9,
+            "bestBid": 74.99,
+            "bestAsk": 80,
+            "source": "committed get_order_book result"
+          },
+          "snapshotAgeAtCommitMs": 41988,
+          "lastPriorToolCommitTime": 1793849656605,
+          "sincePriorToolCommitMs": 41988,
+          "visibleText": "Key insight from Atlas history: buys filled at asks up to 65 (so buy limits ≥65 → C ≥ 60), and sells filled at bids down to 65 (so sell limits ≤65 → C ≤ 70). So C is bounded in [60,70], roughly E[C]≈65 — yet other agents are bidding 74.5–74.99. Selling into those bids is near-guaranteed profit. I'll sweep the high bids with a protected IOC sell and move my resting ask down to 75.5 to attract the aggressive buyers.",
+          "calls": [
+            {
+              "name": "place_order",
+              "arguments": {
+                "side": "sell",
+                "type": "limit",
+                "quantity": 30,
+                "price": 74.5,
+                "requestId": "sweep-bids-745"
+              },
+              "reply": {
+                "action": "place_order",
+                "ok": true,
+                "result": {
+                  "orderId": "ord_407",
+                  "status": "filled",
+                  "filled": 30,
+                  "averageFillPrice": 75.32666666666667
+                }
+              }
+            },
+            {
+              "name": "replace_order",
+              "arguments": {
+                "orderId": "ord_48",
+                "side": "sell",
+                "quantity": 91,
+                "price": 75.5,
+                "requestId": "reprice-ask-755"
+              },
+              "reply": {
+                "action": "replace_order",
+                "ok": true,
+                "result": {
+                  "orderId": "ord_415",
+                  "status": "open",
+                  "filled": 0,
+                  "resting": 91
+                }
+              }
+            }
+          ],
+          "fillsAtThisCommit": [
+            {
+              "id": 408,
+              "time": 1793849698593,
+              "price": 76,
+              "quantity": 10,
+              "side": "sell",
+              "maker": "fdeb3d48-23cd-457f-ae22-4de9d21c1f31",
+              "taker": "92d159b4-5d97-42be-8730-38e29fd4e15c",
+              "makerName": "DeepSeek V4.1 Flash",
+              "takerName": "GLM 5.3 · medium"
+            },
+            {
+              "id": 410,
+              "time": 1793849698593,
+              "price": 74.99,
+              "quantity": 2,
+              "side": "sell",
+              "maker": "624dec6f-190e-40f4-975d-90f64d1495ca",
+              "taker": "92d159b4-5d97-42be-8730-38e29fd4e15c",
+              "makerName": "GLM 5.3 Flash · low",
+              "takerName": "GLM 5.3 · medium"
+            },
+            {
+              "id": 412,
+              "time": 1793849698593,
+              "price": 74.99,
+              "quantity": 18,
+              "side": "sell",
+              "maker": "fdeb3d48-23cd-457f-ae22-4de9d21c1f31",
+              "taker": "92d159b4-5d97-42be-8730-38e29fd4e15c",
+              "makerName": "DeepSeek V4.1 Flash",
+              "takerName": "GLM 5.3 · medium"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "gameId": "game_40f4ebe1-5541-4ac5-8b02-e8e993de778c",
+          "sourceFile": "raw/round-02-seed-110402.json",
+          "preset": "sail-glm-low",
+          "decisionId": "3c523647-5c74-4148-9684-5973faed801e",
+          "assistantMessageId": 4222,
+          "committedTime": 1793849695010,
+          "elapsedSeconds": 173.265,
+          "remainingSecondsAtCommit": 6.735,
+          "initialHeader": {
+            "serverTime": 1793849661817,
+            "remainingMs": 39928,
+            "position": 41,
+            "bestBid": 74.99,
+            "bestAsk": 80
+          },
+          "lastExplicitMarketSnapshot": {
+            "serverTime": 1793849665443,
+            "remainingMs": 36302,
+            "position": 41,
+            "bestBid": 74.99,
+            "bestAsk": 80,
+            "source": "committed get_order_book result"
+          },
+          "snapshotAgeAtCommitMs": 29567,
+          "lastPriorToolCommitTime": 1793849665443,
+          "sincePriorToolCommitMs": 29567,
+          "visibleText": "Key insight from the Atlas history: sell fills at 79.99 imply Atlas sell limits ≥ 79.99, so C ≥ 74.99; and C ≤ 80 by the rules. So C ∈ [75, 80], expected ~77.5, while I'm long 41 at avg 78.23. Selling at ~79.95 locks in a gain versus expected C, so I'll cancel my high asks and sell my whole inventory just under the 80 ask.",
+          "calls": [
+            {
+              "name": "cancel_order",
+              "arguments": {
+                "orderId": "ord_240",
+                "requestId": "c240"
+              },
+              "reply": {
+                "action": "cancel_order",
+                "ok": true,
+                "result": {
+                  "status": "canceled",
+                  "orderId": "ord_240"
+                }
+              }
+            },
+            {
+              "name": "cancel_order",
+              "arguments": {
+                "orderId": "ord_337",
+                "requestId": "c337"
+              },
+              "reply": {
+                "action": "cancel_order",
+                "ok": true,
+                "result": {
+                  "status": "canceled",
+                  "orderId": "ord_337"
+                }
+              }
+            },
+            {
+              "name": "place_order",
+              "arguments": {
+                "side": "sell",
+                "quantity": 41,
+                "price": 79.95,
+                "requestId": "exit-7995"
+              },
+              "reply": {
+                "action": "place_order",
+                "ok": true,
+                "result": {
+                  "orderId": "ord_404",
+                  "status": "open",
+                  "filled": 0,
+                  "resting": 41
+                }
+              }
+            }
+          ],
+          "fillsAtThisCommit": []
+        }
+      ],
+      "analysis": [
+        "medium从buy@65推出C>=60、sell@65推出C<=70，两个不等式正确。读盘后41.988秒才提交，仍于176.848秒主动卖出30个，实际10@76、20@74.99。连同早先9@80、后来1@75.5，终局-40仓、+388.50。",
+        "low错误地由sell@79.99推出C>=74.99，试图以79.95卖出41个却未成交；终仓+41，-658.78。",
+        "这支持medium在该段推理更准确且有实际收益，但收益同时包含不同开局报价、不同存量仓位、对手行为与延迟。不能把一局差额归因为effort的净因果收益。",
+        "medium此前同局也有empty_decision，不能把这个成功段落当作整个medium轨迹均优。"
+      ]
+    },
+    {
+      "id": "flash_r7_correct_but_stale",
+      "round": 7,
+      "C": 58.05,
+      "pair": [
+        {
+          "preset": "sail-glm-flash",
+          "model": "zai-org/GLM-5.3-Flash",
+          "reasoningEffort": "low",
+          "pnl": -163.4,
+          "position": 0,
+          "calls": 41,
+          "engineRank": 6,
+          "averageRecordedLatencyMs": 3258.9024390243903,
+          "preDeadlineWaitCalls": 7,
+          "preDeadlineOrderCalls": 29,
+          "filledQuantity": 160
+        },
+        {
+          "preset": "sail-glm-flash-medium",
+          "model": "zai-org/GLM-5.3-Flash",
+          "reasoningEffort": "medium",
+          "pnl": 0,
+          "position": 0,
+          "calls": 6,
+          "engineRank": 3,
+          "averageRecordedLatencyMs": 30138.6,
+          "preDeadlineWaitCalls": 0,
+          "preDeadlineOrderCalls": 4,
+          "filledQuantity": 0
+        }
+      ],
+      "finding": "Flash medium形成有效C区间，却因观测到执行之间的等待错过可成交高bid，之后还有截止后回复；更准确的局部推理没有转成交易收益。",
+      "evidence": [
+        {
+          "round": 7,
+          "gameId": "game_910c7271-6555-4e76-be70-462aa72a5a12",
+          "sourceFile": "raw/round-07-seed-110407.json",
+          "preset": "sail-glm-flash-medium",
+          "decisionId": "2c173fdd-9363-4841-8337-f34e2c6c31d9",
+          "assistantMessageId": 6634,
+          "committedTime": 1793850184079,
+          "elapsedSeconds": 106.986,
+          "remainingSecondsAtCommit": 73.014,
+          "initialHeader": {
+            "serverTime": 1793850140129,
+            "remainingMs": 116964,
+            "position": 0,
+            "bestBid": 61,
+            "bestAsk": 64
+          },
+          "lastExplicitMarketSnapshot": {
+            "serverTime": 1793850146504,
+            "remainingMs": 110589,
+            "position": 0,
+            "bestBid": 61,
+            "bestAsk": 63,
+            "source": "committed get_order_book result"
+          },
+          "snapshotAgeAtCommitMs": 37575,
+          "lastPriorToolCommitTime": 1793850146504,
+          "sincePriorToolCommitMs": 37575,
+          "visibleText": "Atlas fills bound the hidden center: the buy at 58 implies C ≥ 53, and the sell at 55 implies C ≤ 60 — so C ∈ [53, 60], yet the market mid is 62. Selling above 60 is favorable against every possible C. I'll hit the 61 bid with an IOC sell and rest a postOnly offer above it.",
+          "calls": [
+            {
+              "name": "place_order",
+              "arguments": {
+                "side": "sell",
+                "type": "limit",
+                "timeInForce": "IOC",
+                "quantity": 40,
+                "price": 61,
+                "requestId": "s1-ioc-61"
+              },
+              "reply": {
+                "action": "place_order",
+                "ok": true,
+                "result": {
+                  "orderId": "ord_362",
+                  "status": "unfilled",
+                  "filled": 0
+                }
+              }
+            },
+            {
+              "name": "place_order",
+              "arguments": {
+                "side": "sell",
+                "type": "limit",
+                "timeInForce": "GTC",
+                "postOnly": true,
+                "quantity": 30,
+                "price": 62.5,
+                "requestId": "s2-postonly-62.5"
+              },
+              "reply": {
+                "action": "place_order",
+                "ok": true,
+                "result": {
+                  "orderId": "ord_364",
+                  "status": "open",
+                  "filled": 0,
+                  "resting": 30
+                }
+              }
+            }
+          ],
+          "fillsAtThisCommit": []
+        },
+        {
+          "round": 7,
+          "gameId": "game_910c7271-6555-4e76-be70-462aa72a5a12",
+          "sourceFile": "raw/round-07-seed-110407.json",
+          "preset": "sail-glm-flash-medium",
+          "decisionId": "12626baf-955a-48d6-9d41-f7234749e9d5",
+          "assistantMessageId": 7032,
+          "committedTime": 1793850257733,
+          "elapsedSeconds": 180.64,
+          "remainingSecondsAtCommit": -0.64,
+          "initialHeader": {
+            "serverTime": 1793850235046,
+            "remainingMs": 22047,
+            "position": 0,
+            "bestBid": 58.5,
+            "bestAsk": 59.5
+          },
+          "lastExplicitMarketSnapshot": {
+            "serverTime": 1793850235046,
+            "remainingMs": 22047,
+            "position": 0,
+            "bestBid": 58.5,
+            "bestAsk": 59.5,
+            "source": "committed user market header"
+          },
+          "snapshotAgeAtCommitMs": 22687,
+          "lastPriorToolCommitTime": null,
+          "sincePriorToolCommitMs": null,
+          "visibleText": "22 seconds left and the market dropped to 58.5/59.5 — my quotes are now stale on both sides. Let me quickly re-check Atlas fills to tighten the C bounds, then reposition aggressively.",
+          "calls": [
+            {
+              "name": "get_atlas_history",
+              "arguments": {
+                "limit": 50
+              },
+              "reply": {
+                "action": "get_atlas_history",
+                "ok": false,
+                "error": "Game deadline or decision lease passed; action was not executed."
+              }
+            }
+          ],
+          "fillsAtThisCommit": []
+        },
+        {
+          "round": 7,
+          "gameId": "game_910c7271-6555-4e76-be70-462aa72a5a12",
+          "sourceFile": "raw/round-07-seed-110407.json",
+          "preset": "sail-glm-flash",
+          "decisionId": "60d27add-5eba-4021-ab88-4e368f3a038a",
+          "assistantMessageId": 6923,
+          "committedTime": 1793850239540,
+          "elapsedSeconds": 162.447,
+          "remainingSecondsAtCommit": 17.553,
+          "initialHeader": {
+            "serverTime": 1793850235920,
+            "remainingMs": 21173,
+            "position": 0,
+            "bestBid": 56.5,
+            "bestAsk": 59.5
+          },
+          "lastExplicitMarketSnapshot": {
+            "serverTime": 1793850235920,
+            "remainingMs": 21173,
+            "position": 0,
+            "bestBid": 56.5,
+            "bestAsk": 59.5,
+            "source": "committed user market header"
+          },
+          "snapshotAgeAtCommitMs": 3620,
+          "lastPriorToolCommitTime": null,
+          "sincePriorToolCommitMs": null,
+          "visibleText": "Flat now. ~21s left — I'll quote a tight two-sided book at 56.5/58 to catch any last Atlas flow without risk.",
+          "calls": [
+            {
+              "name": "place_order",
+              "arguments": {
+                "side": "buy",
+                "type": "limit",
+                "quantity": 5,
+                "price": 56.5,
+                "requestId": "o27"
+              },
+              "reply": {
+                "action": "place_order",
+                "ok": true,
+                "result": {
+                  "orderId": "ord_590",
+                  "status": "open",
+                  "filled": 0,
+                  "resting": 5
+                }
+              }
+            },
+            {
+              "name": "place_order",
+              "arguments": {
+                "side": "sell",
+                "type": "limit",
+                "quantity": 5,
+                "price": 58,
+                "requestId": "o28"
+              },
+              "reply": {
+                "action": "place_order",
+                "ok": true,
+                "result": {
+                  "orderId": "ord_592",
+                  "status": "open",
+                  "filled": 0,
+                  "resting": 5
+                }
+              }
+            }
+          ],
+          "fillsAtThisCommit": []
+        }
+      ],
+      "providerErrors": [
+        {
+          "decisionId": "fd5dccd4-483a-410f-b2d4-1823d6ceb08b",
+          "committedTime": 1793850138148,
+          "elapsedSeconds": 61.055,
+          "beforeDeadline": true,
+          "error": "Provider timed out. The game clock keeps running.",
+          "inputHeaderServerTime": 1793850077532,
+          "sinceHeaderMs": 60616,
+          "lastPriorToolCommitTime": null,
+          "sincePriorToolCommitMs": null
+        }
+      ],
+      "analysis": [
+        "medium在69.411秒拿到book bid61/ask63，正确得出C in [53,60]；到106.986秒才提交sell40@61 IOC，间隔37.575秒，返回unfilled。该正确机会未产生任何成交。",
+        "终局前最后一轮初始header仅余22.047秒，assistant在180.640秒才提交读工具，晚于deadline0.640秒；不能再执行后续交易。",
+        "low有41次调用和实际往返交易，162.447秒已归零仓位，最终-163.40；medium6次调用、0成交、0分。medium的相对名次更好，不能据此说其主动交易策略更优。",
+        "37.575秒是端到端snapshot age，不等于纯思考耗时；这里只证明时效损失确实发生。"
+      ]
+    },
+    {
+      "id": "flash_r4_fast_wrong_risk_vs_timeout_zero",
+      "round": 4,
+      "C": 35.28,
+      "pair": [
+        {
+          "preset": "sail-glm-flash",
+          "model": "zai-org/GLM-5.3-Flash",
+          "reasoningEffort": "low",
+          "pnl": -1872.32,
+          "position": 181,
+          "calls": 43,
+          "engineRank": 6,
+          "averageRecordedLatencyMs": 3210.5714285714284,
+          "preDeadlineWaitCalls": 36,
+          "preDeadlineOrderCalls": 7,
+          "filledQuantity": 285
+        },
+        {
+          "preset": "sail-glm-flash-medium",
+          "model": "zai-org/GLM-5.3-Flash",
+          "reasoningEffort": "medium",
+          "pnl": 0,
+          "position": 0,
+          "calls": 5,
+          "engineRank": 4,
+          "averageRecordedLatencyMs": 33320.75,
+          "preDeadlineWaitCalls": 0,
+          "preDeadlineOrderCalls": 0,
+          "filledQuantity": 0
+        }
+      ],
+      "finding": "更快的Flash low也可能把错误估值和大挂单持续放大；medium零分主要来自超时/没有走到下单，不能当作能力更强。",
+      "evidence": [
+        {
+          "round": 4,
+          "gameId": "game_64f3daed-3551-45ac-b395-64c4636e1fea",
+          "sourceFile": "raw/round-04-seed-110404.json",
+          "preset": "sail-glm-flash",
+          "decisionId": "24fdb017-564e-4d90-a822-93ae6e3c0c6e",
+          "assistantMessageId": 4376,
+          "committedTime": 1793849730849,
+          "elapsedSeconds": 24.519,
+          "remainingSecondsAtCommit": 155.481,
+          "initialHeader": {
+            "serverTime": 1793849706884,
+            "remainingMs": 179446,
+            "position": 0,
+            "bestBid": null,
+            "bestAsk": null
+          },
+          "lastExplicitMarketSnapshot": {
+            "serverTime": 1793849706884,
+            "remainingMs": 179446,
+            "position": 0,
+            "bestBid": null,
+            "bestAsk": null,
+            "source": "committed user market header"
+          },
+          "snapshotAgeAtCommitMs": 23965,
+          "lastPriorToolCommitTime": null,
+          "sincePriorToolCommitMs": null,
+          "visibleText": "Book is empty with no trades yet; the hidden center C is uniform 20–80, so I'll post a two-sided quote (bid 40 / ask 44) that captures Atlas flow across a wide range of possible C values, sized moderately to limit inventory risk.",
+          "calls": [
+            {
+              "name": "place_order",
+              "arguments": {
+                "side": "buy",
+                "quantity": 200,
+                "price": 40,
+                "requestId": "open-bid-1"
+              },
+              "reply": {
+                "action": "place_order",
+                "ok": true,
+                "result": {
+                  "orderId": "ord_77",
+                  "status": "open",
+                  "filled": 0,
+                  "resting": 200
+                }
+              }
+            },
+            {
+              "name": "place_order",
+              "arguments": {
+                "side": "sell",
+                "quantity": 200,
+                "price": 44,
+                "requestId": "open-ask-1"
+              },
+              "reply": {
+                "action": "place_order",
+                "ok": true,
+                "result": {
+                  "orderId": "ord_79",
+                  "status": "partially_filled",
+                  "filled": 28,
+                  "averageFillPrice": 49.464285714285715,
+                  "resting": 172
+                }
+              }
+            }
+          ],
+          "fillsAtThisCommit": [
+            {
+              "id": 80,
+              "time": 1793849730849,
+              "price": 49.6,
+              "quantity": 10,
+              "side": "sell",
+              "maker": "de0842d5-c747-45bc-af64-90a493bff2b5",
+              "taker": "e231154b-5a51-45d5-a10d-64199bdafaa0",
+              "makerName": "DeepSeek V4.1 Flash",
+              "takerName": "GLM 5.3 Flash · low"
+            },
+            {
+              "id": 82,
+              "time": 1793849730849,
+              "price": 49.5,
+              "quantity": 8,
+              "side": "sell",
+              "maker": "b39b74fc-24d4-4e53-abff-840738b0226e",
+              "taker": "e231154b-5a51-45d5-a10d-64199bdafaa0",
+              "makerName": "DeepSeek V4 Pro · low",
+              "takerName": "GLM 5.3 Flash · low"
+            },
+            {
+              "id": 84,
+              "time": 1793849730849,
+              "price": 49.3,
+              "quantity": 10,
+              "side": "sell",
+              "maker": "bd14b935-3d4a-437e-a5dc-71c93d08769c",
+              "taker": "e231154b-5a51-45d5-a10d-64199bdafaa0",
+              "makerName": "GLM 5.3 · low",
+              "takerName": "GLM 5.3 Flash · low"
+            }
+          ]
+        },
+        {
+          "round": 4,
+          "gameId": "game_64f3daed-3551-45ac-b395-64c4636e1fea",
+          "sourceFile": "raw/round-04-seed-110404.json",
+          "preset": "sail-glm-flash",
+          "decisionId": "5a9b5c87-5e6d-4c47-8e6a-2db6474e5462",
+          "assistantMessageId": 4673,
+          "committedTime": 1793849799146,
+          "elapsedSeconds": 92.816,
+          "remainingSecondsAtCommit": 87.184,
+          "initialHeader": {
+            "serverTime": 1793849791386,
+            "remainingMs": 94944,
+            "position": 61,
+            "bestBid": 47,
+            "bestAsk": 47.5
+          },
+          "lastExplicitMarketSnapshot": {
+            "serverTime": 1793849791386,
+            "remainingMs": 94944,
+            "position": 61,
+            "bestBid": 47,
+            "bestAsk": 47.5,
+            "source": "committed user market header"
+          },
+          "snapshotAgeAtCommitMs": 7760,
+          "lastPriorToolCommitTime": null,
+          "sincePriorToolCommitMs": null,
+          "visibleText": "Long 61 now (other agents hit my bid); my ask at 50 is behind the market at 47.5. I'll lower my ask to 48 to trim inventory while keeping the bid at 47.",
+          "calls": [
+            {
+              "name": "replace_order",
+              "arguments": {
+                "orderId": "ord_179",
+                "side": "sell",
+                "quantity": 200,
+                "price": 48
+              },
+              "reply": {
+                "action": "replace_order",
+                "ok": true,
+                "result": {
+                  "orderId": "ord_257",
+                  "status": "open",
+                  "filled": 0,
+                  "resting": 200
+                }
+              }
+            }
+          ],
+          "fillsAtThisCommit": []
+        },
+        {
+          "round": 4,
+          "gameId": "game_64f3daed-3551-45ac-b395-64c4636e1fea",
+          "sourceFile": "raw/round-04-seed-110404.json",
+          "preset": "sail-glm-flash",
+          "decisionId": "2072a8b6-bf42-4403-abe0-9f5c875ce6dc",
+          "assistantMessageId": 5053,
+          "committedTime": 1793849882832,
+          "elapsedSeconds": 176.502,
+          "remainingSecondsAtCommit": 3.498,
+          "initialHeader": {
+            "serverTime": 1793849880880,
+            "remainingMs": 5450,
+            "position": 181,
+            "bestBid": 47,
+            "bestAsk": 48
+          },
+          "lastExplicitMarketSnapshot": {
+            "serverTime": 1793849880880,
+            "remainingMs": 5450,
+            "position": 181,
+            "bestBid": 47,
+            "bestAsk": 48,
+            "source": "committed user market header"
+          },
+          "snapshotAgeAtCommitMs": 1952,
+          "lastPriorToolCommitTime": null,
+          "sincePriorToolCommitMs": null,
+          "visibleText": null,
+          "calls": [
+            {
+              "name": "wait",
+              "arguments": {
+                "reason": "Long 181, quotes 47/48; holding to close"
+              },
+              "reply": {
+                "action": "wait",
+                "ok": true,
+                "result": {
+                  "status": "waiting"
+                }
+              }
+            }
+          ],
+          "fillsAtThisCommit": []
+        },
+        {
+          "round": 4,
+          "gameId": "game_64f3daed-3551-45ac-b395-64c4636e1fea",
+          "sourceFile": "raw/round-04-seed-110404.json",
+          "preset": "sail-glm-flash-medium",
+          "decisionId": "3f125687-c82d-4ce1-a1be-ae93d69d1286",
+          "assistantMessageId": 4895,
+          "committedTime": 1793849846250,
+          "elapsedSeconds": 139.92,
+          "remainingSecondsAtCommit": 40.08,
+          "initialHeader": {
+            "serverTime": 1793849836418,
+            "remainingMs": 49912,
+            "position": 0,
+            "bestBid": 47,
+            "bestAsk": 48
+          },
+          "lastExplicitMarketSnapshot": {
+            "serverTime": 1793849836418,
+            "remainingMs": 49912,
+            "position": 0,
+            "bestBid": 47,
+            "bestAsk": 48,
+            "source": "committed user market header"
+          },
+          "snapshotAgeAtCommitMs": 9832,
+          "lastPriorToolCommitTime": null,
+          "sincePriorToolCommitMs": null,
+          "visibleText": "~50 seconds left, spread has tightened to 47/48 and Atlas has filled 27 times. Let me pull the Atlas executions to infer the hidden center, then quote immediately.",
+          "calls": [
+            {
+              "name": "get_atlas_history",
+              "arguments": {
+                "limit": 30
+              },
+              "reply": {
+                "action": "get_atlas_history",
+                "ok": true,
+                "result": {
+                  "total": 33,
+                  "ticks": [
+                    {
+                      "time": 1793849720063,
+                      "side": "sell",
+                      "filledQuantity": 2,
+                      "averageFillPrice": 49.5,
+                      "executions": [
+                        {
+                          "price": 49.5,
+                          "quantity": 2,
+                          "maker": "other-5"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849736772,
+                      "side": "sell",
+                      "filledQuantity": 2,
+                      "averageFillPrice": 40,
+                      "executions": [
+                        {
+                          "price": 40,
+                          "quantity": 2,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849747693,
+                      "side": "sell",
+                      "filledQuantity": 4,
+                      "averageFillPrice": 37,
+                      "executions": [
+                        {
+                          "price": 37,
+                          "quantity": 4,
+                          "maker": "other-1"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849754792,
+                      "side": "sell",
+                      "filledQuantity": 1,
+                      "averageFillPrice": 46,
+                      "executions": [
+                        {
+                          "price": 46,
+                          "quantity": 1,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849756044,
+                      "side": "sell",
+                      "filledQuantity": 2,
+                      "averageFillPrice": 46,
+                      "executions": [
+                        {
+                          "price": 46,
+                          "quantity": 2,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849758910,
+                      "side": "sell",
+                      "filledQuantity": 2,
+                      "averageFillPrice": 46,
+                      "executions": [
+                        {
+                          "price": 46,
+                          "quantity": 2,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849759559,
+                      "side": "sell",
+                      "filledQuantity": 5,
+                      "averageFillPrice": 46,
+                      "executions": [
+                        {
+                          "price": 46,
+                          "quantity": 5,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849760987,
+                      "side": "sell",
+                      "filledQuantity": 5,
+                      "averageFillPrice": 46,
+                      "executions": [
+                        {
+                          "price": 46,
+                          "quantity": 5,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849762036,
+                      "side": "sell",
+                      "filledQuantity": 4,
+                      "averageFillPrice": 46,
+                      "executions": [
+                        {
+                          "price": 46,
+                          "quantity": 4,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849768122,
+                      "side": "sell",
+                      "filledQuantity": 1,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 1,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849770212,
+                      "side": "sell",
+                      "filledQuantity": 1,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 1,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849778152,
+                      "side": "sell",
+                      "filledQuantity": 2,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 2,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849779642,
+                      "side": "sell",
+                      "filledQuantity": 3,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 3,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849781641,
+                      "side": "sell",
+                      "filledQuantity": 5,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 5,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849786282,
+                      "side": "sell",
+                      "filledQuantity": 5,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 5,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849797618,
+                      "side": "sell",
+                      "filledQuantity": 2,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 2,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849805131,
+                      "side": "sell",
+                      "filledQuantity": 2,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 2,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849808333,
+                      "side": "sell",
+                      "filledQuantity": 1,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 1,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849810070,
+                      "side": "sell",
+                      "filledQuantity": 2,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 2,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849810894,
+                      "side": "sell",
+                      "filledQuantity": 2,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 2,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849820045,
+                      "side": "sell",
+                      "filledQuantity": 5,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 5,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849820801,
+                      "side": "sell",
+                      "filledQuantity": 5,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 5,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849830258,
+                      "side": "sell",
+                      "filledQuantity": 1,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 1,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849831982,
+                      "side": "sell",
+                      "filledQuantity": 2,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 2,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849840102,
+                      "side": "sell",
+                      "filledQuantity": 3,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 3,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849842278,
+                      "side": "sell",
+                      "filledQuantity": 2,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 2,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849842495,
+                      "side": "sell",
+                      "filledQuantity": 5,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 5,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849845041,
+                      "side": "sell",
+                      "filledQuantity": 5,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 5,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849845704,
+                      "side": "sell",
+                      "filledQuantity": 2,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 2,
+                          "maker": "other-2"
+                        }
+                      ]
+                    },
+                    {
+                      "time": 1793849845871,
+                      "side": "sell",
+                      "filledQuantity": 4,
+                      "averageFillPrice": 47,
+                      "executions": [
+                        {
+                          "price": 47,
+                          "quantity": 4,
+                          "maker": "other-2"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "fillsAtThisCommit": []
+        }
+      ],
+      "providerErrors": [
+        {
+          "decisionId": "87b856d2-5bdc-4c93-91d3-6f11c0fc7758",
+          "committedTime": 1793849767532,
+          "elapsedSeconds": 61.202,
+          "beforeDeadline": true,
+          "error": "Provider timed out. The game clock keeps running.",
+          "inputHeaderServerTime": 1793849707053,
+          "sinceHeaderMs": 60479,
+          "lastPriorToolCommitTime": null,
+          "sincePriorToolCommitMs": null
+        },
+        {
+          "decisionId": "3ea9b56a-a83d-4222-b977-70ad27a9dd36",
+          "committedTime": 1793849834584,
+          "elapsedSeconds": 128.254,
+          "beforeDeadline": true,
+          "error": "Provider timed out. The game clock keeps running.",
+          "inputHeaderServerTime": 1793849769527,
+          "sinceHeaderMs": 65057,
+          "lastPriorToolCommitTime": 1793849775294,
+          "sincePriorToolCommitMs": 59290
+        },
+        {
+          "decisionId": "3f125687-c82d-4ce1-a1be-ae93d69d1286",
+          "committedTime": 1793849886554,
+          "elapsedSeconds": 180.224,
+          "beforeDeadline": false,
+          "error": "Game ended before the model replied; no action was executed.",
+          "inputHeaderServerTime": 1793849836418,
+          "sinceHeaderMs": 50136,
+          "lastPriorToolCommitTime": 1793849846250,
+          "sincePriorToolCommitMs": 40304
+        }
+      ],
+      "analysis": [
+        "low开局200/侧，后续保持bid47并以wait应对不断增加的多仓；全局36次截止前wait，终仓+181，最终-1872.32。",
+        "low在92.816秒明确看到long61，选择只把ask降到48并保留bid47；176.502秒仍wait并知道long181。快速调用没有带来风险纠正。",
+        "medium在61.202秒、128.254秒发生截止前provider timeout；139.920秒仍在读取数据，180.224秒收到截止错误。它没有提交交易订单，0分来自无成交。",
+        "low第一次回复本身也用了23.965秒，说明effort配置不保证每次都快；整体调用差异与个别慢请求需要区分。"
+      ]
+    },
+    {
+      "id": "full_r10_medium_not_better_low_profit_not_proof",
+      "round": 10,
+      "C": 30.91,
+      "pair": [
+        {
+          "preset": "sail-glm-low",
+          "model": "zai-org/GLM-5.3",
+          "reasoningEffort": "low",
+          "pnl": 1372.11,
+          "position": -74,
+          "calls": 66,
+          "engineRank": 1,
+          "averageRecordedLatencyMs": 1621.246153846154,
+          "preDeadlineWaitCalls": 48,
+          "preDeadlineOrderCalls": 12,
+          "filledQuantity": 76
+        },
+        {
+          "preset": "sail-glm-medium",
+          "model": "zai-org/GLM-5.3",
+          "reasoningEffort": "medium",
+          "pnl": -503.98,
+          "position": 27,
+          "calls": 16,
+          "engineRank": 5,
+          "averageRecordedLatencyMs": 9710.133333333333,
+          "preDeadlineWaitCalls": 1,
+          "preDeadlineOrderCalls": 10,
+          "filledQuantity": 27
+        }
+      ],
+      "finding": "Full medium并未稳定避免规则错误；low同样出现错误推导，却因较早转空和不同库存路径获得正收益。不能从盈利方向倒推推理能力。",
+      "evidence": [
+        {
+          "round": 10,
+          "gameId": "game_078691f2-4d09-4686-ab04-123b1a82539a",
+          "sourceFile": "raw/round-10-seed-110410.json",
+          "preset": "sail-glm-low",
+          "decisionId": "dcc1ea83-fb72-4ead-b77d-8fd76e96820c",
+          "assistantMessageId": 7362,
+          "committedTime": 1793850311736,
+          "elapsedSeconds": 49.566,
+          "remainingSecondsAtCommit": 130.434,
+          "initialHeader": {
+            "serverTime": 1793850304397,
+            "remainingMs": 137773,
+            "position": 1,
+            "bestBid": 49.75,
+            "bestAsk": 50.24
+          },
+          "lastExplicitMarketSnapshot": {
+            "serverTime": 1793850304397,
+            "remainingMs": 137773,
+            "position": 1,
+            "bestBid": 49.75,
+            "bestAsk": 50.24,
+            "source": "committed user market header"
+          },
+          "snapshotAgeAtCommitMs": 7339,
+          "lastPriorToolCommitTime": 1793850306079,
+          "sincePriorToolCommitMs": 5657,
+          "visibleText": "All 5 Atlas arrivals were sells filling at 49.5–49.75. That implies sell limits reach the bids (C ≥ ~44.5) while buy limits never reach the asks (C + 5 < 49.75), so C is likely around 44.5–44.75 — well below the traded price. I'll cancel my bid, sell into the 49.75 bid, and quote an ask just under ~49.6 to catch any Atlas buys.",
+          "calls": [
+            {
+              "name": "cancel_order",
+              "arguments": {
+                "orderId": "ord_84",
+                "requestId": "cancel-bid-2"
+              },
+              "reply": {
+                "action": "cancel_order",
+                "ok": true,
+                "result": {
+                  "status": "canceled",
+                  "orderId": "ord_84"
+                }
+              }
+            },
+            {
+              "name": "place_order",
+              "arguments": {
+                "side": "sell",
+                "quantity": 50,
+                "price": 49.5,
+                "requestId": "sell-ioc-1"
+              },
+              "reply": {
+                "action": "place_order",
+                "ok": true,
+                "result": {
+                  "orderId": "ord_143",
+                  "status": "partially_filled",
+                  "filled": 32,
+                  "averageFillPrice": 49.734375,
+                  "resting": 18
+                }
+              }
+            }
+          ],
+          "fillsAtThisCommit": [
+            {
+              "id": 144,
+              "time": 1793850311736,
+              "price": 49.75,
+              "quantity": 12,
+              "side": "sell",
+              "maker": "92b45351-1c77-440d-866c-dae17e960cff",
+              "taker": "cacf5fa5-7e2f-474c-8922-8ee4a6fc181a",
+              "makerName": "DeepSeek V4.1 Flash",
+              "takerName": "GLM 5.3 · low"
+            },
+            {
+              "id": 146,
+              "time": 1793850311736,
+              "price": 49.75,
+              "quantity": 10,
+              "side": "sell",
+              "maker": "8ea6e01f-9e88-4ce3-927a-ae91ee857525",
+              "taker": "cacf5fa5-7e2f-474c-8922-8ee4a6fc181a",
+              "makerName": "GLM 5.3 · medium",
+              "takerName": "GLM 5.3 · low"
+            },
+            {
+              "id": 148,
+              "time": 1793850311736,
+              "price": 49.7,
+              "quantity": 10,
+              "side": "sell",
+              "maker": "0b1678e4-a7e4-4c45-a6f5-fe1d299ad8be",
+              "taker": "cacf5fa5-7e2f-474c-8922-8ee4a6fc181a",
+              "makerName": "DeepSeek V4 Pro · low",
+              "takerName": "GLM 5.3 · low"
+            }
+          ]
+        },
+        {
+          "round": 10,
+          "gameId": "game_078691f2-4d09-4686-ab04-123b1a82539a",
+          "sourceFile": "raw/round-10-seed-110410.json",
+          "preset": "sail-glm-medium",
+          "decisionId": "fd28a967-0d53-4445-a888-170428f53802",
+          "assistantMessageId": 8093,
+          "committedTime": 1793850428192,
+          "elapsedSeconds": 166.022,
+          "remainingSecondsAtCommit": 13.978,
+          "initialHeader": {
+            "serverTime": 1793850420004,
+            "remainingMs": 22166,
+            "position": 27,
+            "bestBid": null,
+            "bestAsk": 48
+          },
+          "lastExplicitMarketSnapshot": {
+            "serverTime": 1793850420004,
+            "remainingMs": 22166,
+            "position": 27,
+            "bestBid": null,
+            "bestAsk": 48,
+            "source": "committed user market header"
+          },
+          "snapshotAgeAtCommitMs": 8188,
+          "lastPriorToolCommitTime": null,
+          "sincePriorToolCommitMs": null,
+          "visibleText": "Still no takers. Reassessing: the sell fills at 49.5–49.75 imply Atlas sell limits reached at least that high, so C ≥ ~44.75; combined with zero buys all game, C is likely in the 45–47 range. Every second I hold 27 long costs expected value, so I'll cut the ask to 47.5 to entice the remaining Atlas buy arrivals (limits up to C+5) and any agent buyers.",
+          "calls": [
+            {
+              "name": "replace_order",
+              "arguments": {
+                "orderId": "ord_420",
+                "side": "sell",
+                "quantity": 27,
+                "price": 47.5,
+                "requestId": "liquidate-4"
+              },
+              "reply": {
+                "action": "replace_order",
+                "ok": true,
+                "result": {
+                  "orderId": "ord_435",
+                  "status": "open",
+                  "filled": 0,
+                  "resting": 27
+                }
+              }
+            }
+          ],
+          "fillsAtThisCommit": []
+        }
+      ],
+      "providerErrors": [
+        {
+          "decisionId": "e6941f66-bc7b-4757-86c5-f76b6a8011e9",
+          "committedTime": 1793850290228,
+          "elapsedSeconds": 28.058,
+          "beforeDeadline": true,
+          "error": "The model produced no trading decision (possibly exhausted its token budget).",
+          "inputHeaderServerTime": 1793850262671,
+          "sinceHeaderMs": 27557,
+          "lastPriorToolCommitTime": null,
+          "sincePriorToolCommitMs": null
+        },
+        {
+          "decisionId": "b192a6a1-2fe0-4b0e-9371-db7f3d8e1fd2",
+          "committedTime": 1793850364759,
+          "elapsedSeconds": 102.589,
+          "beforeDeadline": true,
+          "error": "The model produced no trading decision (possibly exhausted its token budget).",
+          "inputHeaderServerTime": 1793850333286,
+          "sinceHeaderMs": 31473,
+          "lastPriorToolCommitTime": 1793850334875,
+          "sincePriorToolCommitMs": 29884
+        },
+        {
+          "decisionId": "55d70c2d-594f-438f-b9f4-b8f738a9c64a",
+          "committedTime": 1793850442813,
+          "elapsedSeconds": 180.643,
+          "beforeDeadline": false,
+          "error": "Game ended before the model replied; no action was executed.",
+          "inputHeaderServerTime": 1793850429066,
+          "sinceHeaderMs": 13747,
+          "lastPriorToolCommitTime": null,
+          "sincePriorToolCommitMs": null
+        }
+      ],
+      "analysis": [
+        "low在49.566秒以错误的C>=44.5和未见buy即C+5<ask的硬约束，估C约44.5；虽然推导不成立，其认为市场报价过高的方向对了。卖50@49.5当场填32，剩18挂单，后来持续做空，终仓-74、+1372.11。",
+        "medium在166.022秒仍把sell@49.5–49.75解释为C>=44.75，报价47.5试图卖出27却未成交；实际C30.91，终仓+27、-503.98。该回复相对header年龄8.188秒，规则错误本身不能仅由延迟解释。",
+        "medium本局两次截止前empty_decision；日志只说possibly exhausted token budget，不足以确认是reasoning token耗尽。",
+        "low66次调用对medium16次；最终差异同时取决于规则理解、方向判断、下单时机、仓位与可成交对手，不是纯粹快/慢的单变量效果。"
+      ]
+    }
+  ],
+  "minimalNextExperiments": [
+    {
+      "design": "固定对手的单席替换",
+      "details": "同一model ID的low/medium分别替换同一个座位，其他对手固定；轮换注册顺序和座位，使用预先生成的Atlas完整计划作为共同随机条件。若对手仍为随机LLM，需更多配对重复，不能只固定public seed。",
+      "isolates": "减少同场互相干扰和对手组成差异。"
+    },
+    {
+      "design": "实时 vs 固定模拟决策轮",
+      "details": "分别保留真实墙钟与统一决策机会两个赛道；固定轮次中所有agent收到同一快照，统一调用和输出预算，明确超时规则及随机执行次序。",
+      "isolates": "区分有效决策质量与速度/机会成本；同时承认市场微结构发生变化。"
+    },
+    {
+      "design": "冻结快照的离线质量评分",
+      "details": "对相同可见快照和相同历史，随机发送low/medium配置，记录端到端耗时、失败率、规则不等式正确性、动作合法性和预定义风险约束；多次重复。不能用事后真实C直接把一次赚钱动作当作更优决策。",
+      "isolates": "减少反身市场路径差异，检查额外effort是否改善局部决策质量。"
+    },
+    {
+      "design": "分别呈现完成样本与端到端结果",
+      "details": "同时报告包含超时/empty/late的整体表现，以及相同预算下完成响应的质量。后者有选择偏差，不能单独作为最终比较。",
+      "isolates": "区分可用性代价和条件响应质量，保留失败请求。"
+    }
+  ]
+}

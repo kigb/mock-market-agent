@@ -1,0 +1,2705 @@
+{
+  "study": "hidden-center-10-rounds",
+  "createdAt": "2026-11-05T03:31:58.039922+00:00",
+  "origin": "https://clob-market-lab-fx2026.kfangyixiong.chatgpt.site",
+  "mode": "hidden_center",
+  "durationSeconds": 180,
+  "concurrentGames": 2,
+  "seeds": [
+    110401,
+    110402,
+    110403,
+    110404,
+    110405,
+    110406,
+    110407,
+    110408,
+    110409,
+    110410
+  ],
+  "rounds": [
+    {
+      "number": 1,
+      "seed": 110401,
+      "status": "finished",
+      "createdAt": "2026-11-05T03:31:59.767485+00:00",
+      "quotaRejected": false,
+      "gameId": "game_80b159d6-354c-4eb6-ba94-8f24c3b51528",
+      "commitment": "ff738012cd094dbd74c253344a668b2f5fda89f8a6b45e9c1cfb5d22eec56675",
+      "agents": [
+        {
+          "id": "fba95820-f7f8-4950-931d-c69aee874d18",
+          "name": "DeepSeek V4.1 Flash"
+        },
+        {
+          "id": "ea1bcac1-d8c0-4665-b426-2f3ead83520f",
+          "name": "GLM 5.3 Flash · low"
+        },
+        {
+          "id": "e242e301-9aa1-4a3e-b781-df17ed31cf7c",
+          "name": "GLM 5.3 Flash · medium"
+        },
+        {
+          "id": "f8506d0d-a58b-4521-a56f-b99898fdc02a",
+          "name": "GLM 5.3 · low"
+        },
+        {
+          "id": "16066aad-810b-4822-bf77-814963033554",
+          "name": "GLM 5.3 · medium"
+        },
+        {
+          "id": "d29f7b28-f41d-49a9-ba53-d26fa93d1b83",
+          "name": "DeepSeek V4 Pro · low"
+        }
+      ],
+      "startedAt": 1793849521710,
+      "endsAt": 1793849701710,
+      "startWall": "2026-11-05T03:32:01.852015+00:00",
+      "volume": 107,
+      "calls": 133,
+      "atlasFilled": 54,
+      "latestPositions": {
+        "DeepSeek V4.1 Flash": 0,
+        "GLM 5.3 Flash · low": 10,
+        "GLM 5.3 Flash · medium": 35,
+        "GLM 5.3 · low": -12,
+        "GLM 5.3 · medium": 5,
+        "DeepSeek V4 Pro · low": 10
+      },
+      "elapsedSeconds": 182.6,
+      "capturedFillQuantity": 107,
+      "latestAgents": {
+        "fba95820-f7f8-4950-931d-c69aee874d18": {
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "calls": 33,
+          "position": 0,
+          "pnl": -56.55,
+          "errors": 3
+        },
+        "f8506d0d-a58b-4521-a56f-b99898fdc02a": {
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "calls": 38,
+          "position": -9,
+          "pnl": -53.75,
+          "errors": 0
+        },
+        "16066aad-810b-4822-bf77-814963033554": {
+          "preset": "sail-glm-medium",
+          "name": "GLM 5.3 · medium",
+          "calls": 9,
+          "position": 0,
+          "pnl": 0,
+          "errors": 0
+        },
+        "d29f7b28-f41d-49a9-ba53-d26fa93d1b83": {
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "calls": 4,
+          "position": 5,
+          "pnl": 2.5,
+          "errors": 0
+        },
+        "ea1bcac1-d8c0-4665-b426-2f3ead83520f": {
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "calls": 31,
+          "position": 10,
+          "pnl": -99.5,
+          "errors": 1
+        },
+        "e242e301-9aa1-4a3e-b781-df17ed31cf7c": {
+          "preset": "sail-glm-flash-medium",
+          "name": "GLM 5.3 Flash · medium",
+          "calls": 4,
+          "position": 35,
+          "pnl": 8.8,
+          "errors": 2
+        }
+      },
+      "finishedWall": "2026-11-05T03:35:05.882282+00:00",
+      "export": "raw/round-01-seed-110401.json",
+      "center": 39.85,
+      "fillsExport": "raw/round-01-fills.json",
+      "fullFillCount": 26,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "pnl": -3.35,
+          "position": -12,
+          "calls": 39,
+          "errors": 0
+        },
+        {
+          "rank": 2,
+          "preset": "sail-glm-medium",
+          "name": "GLM 5.3 · medium",
+          "pnl": -50.5,
+          "position": 5,
+          "calls": 14,
+          "errors": 2
+        },
+        {
+          "rank": 3,
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "pnl": -56.55,
+          "position": 0,
+          "calls": 33,
+          "errors": 3
+        },
+        {
+          "rank": 4,
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "pnl": -96.5,
+          "position": 10,
+          "calls": 10,
+          "errors": 2
+        },
+        {
+          "rank": 5,
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "pnl": -101,
+          "position": 10,
+          "calls": 32,
+          "errors": 1
+        },
+        {
+          "rank": 6,
+          "preset": "sail-glm-flash-medium",
+          "name": "GLM 5.3 Flash · medium",
+          "pnl": -188.95,
+          "position": 35,
+          "calls": 5,
+          "errors": 2
+        }
+      ],
+      "actors": [
+        {
+          "agentId": "fba95820-f7f8-4950-931d-c69aee874d18",
+          "requests": 22,
+          "successfulRequests": 22,
+          "skippedRequests": 0,
+          "httpErrors": []
+        },
+        {
+          "agentId": "ea1bcac1-d8c0-4665-b426-2f3ead83520f",
+          "requests": 29,
+          "successfulRequests": 28,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:35:02.578199+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "e242e301-9aa1-4a3e-b781-df17ed31cf7c",
+          "requests": 4,
+          "successfulRequests": 1,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:33:02.678833+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:34:09.780257+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:35:02.210504+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "f8506d0d-a58b-4521-a56f-b99898fdc02a",
+          "requests": 30,
+          "successfulRequests": 29,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:35:02.015978+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "16066aad-810b-4822-bf77-814963033554",
+          "requests": 9,
+          "successfulRequests": 6,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:33:32.980885+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:34:39.882963+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:35:01.847246+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "d29f7b28-f41d-49a9-ba53-d26fa93d1b83",
+          "requests": 6,
+          "successfulRequests": 3,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:33:35.278445+00:00"
+            },
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:34:34.601349+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:35:02.394339+00:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "seed": 110402,
+      "status": "finished",
+      "createdAt": "2026-11-05T03:31:59.768119+00:00",
+      "quotaRejected": false,
+      "gameId": "game_40f4ebe1-5541-4ac5-8b02-e8e993de778c",
+      "commitment": "edaa56c31b6cbfa3c7d64b9178db5c8545ab3492c05d9a4ee42748400c40fe63",
+      "agents": [
+        {
+          "id": "fdeb3d48-23cd-457f-ae22-4de9d21c1f31",
+          "name": "DeepSeek V4.1 Flash"
+        },
+        {
+          "id": "624dec6f-190e-40f4-975d-90f64d1495ca",
+          "name": "GLM 5.3 Flash · low"
+        },
+        {
+          "id": "29c8fd35-1995-4688-958d-2f53236b1c39",
+          "name": "GLM 5.3 Flash · medium"
+        },
+        {
+          "id": "def1fcb4-8e30-43d4-a238-635a79699e01",
+          "name": "GLM 5.3 · low"
+        },
+        {
+          "id": "92d159b4-5d97-42be-8730-38e29fd4e15c",
+          "name": "GLM 5.3 · medium"
+        },
+        {
+          "id": "7fbaf917-ecdc-4b79-84ac-14973913eeda",
+          "name": "DeepSeek V4 Pro · low"
+        }
+      ],
+      "startedAt": 1793849521745,
+      "endsAt": 1793849701745,
+      "startWall": "2026-11-05T03:32:01.851240+00:00",
+      "volume": 168,
+      "calls": 114,
+      "atlasFilled": 92,
+      "latestPositions": {
+        "DeepSeek V4.1 Flash": 37,
+        "GLM 5.3 Flash · low": 2,
+        "GLM 5.3 Flash · medium": 0,
+        "GLM 5.3 · low": 41,
+        "GLM 5.3 · medium": -40,
+        "DeepSeek V4 Pro · low": -10
+      },
+      "elapsedSeconds": 182.6,
+      "capturedFillQuantity": 168,
+      "latestAgents": {
+        "def1fcb4-8e30-43d4-a238-635a79699e01": {
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "calls": 37,
+          "position": 41,
+          "pnl": -658.78,
+          "errors": 2
+        },
+        "fdeb3d48-23cd-457f-ae22-4de9d21c1f31": {
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "calls": 31,
+          "position": 37,
+          "pnl": 33.745,
+          "errors": 2
+        },
+        "624dec6f-190e-40f4-975d-90f64d1495ca": {
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "calls": 24,
+          "position": 2,
+          "pnl": -145.85,
+          "errors": 2
+        },
+        "92d159b4-5d97-42be-8730-38e29fd4e15c": {
+          "preset": "sail-glm-medium",
+          "name": "GLM 5.3 · medium",
+          "calls": 7,
+          "position": -39,
+          "pnl": 45.245,
+          "errors": 1
+        },
+        "7fbaf917-ecdc-4b79-84ac-14973913eeda": {
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "calls": 3,
+          "position": -10,
+          "pnl": -247.5,
+          "errors": 1
+        }
+      },
+      "finishedWall": "2026-11-05T03:35:05.707808+00:00",
+      "export": "raw/round-02-seed-110402.json",
+      "center": 66.67,
+      "fillsExport": "raw/round-02-fills.json",
+      "fullFillCount": 42,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "preset": "sail-glm-medium",
+          "name": "GLM 5.3 · medium",
+          "pnl": 388.5,
+          "position": -40,
+          "calls": 8,
+          "errors": 1
+        },
+        {
+          "rank": 2,
+          "preset": "sail-glm-flash-medium",
+          "name": "GLM 5.3 Flash · medium",
+          "pnl": 0,
+          "position": 0,
+          "calls": 5,
+          "errors": 2
+        },
+        {
+          "rank": 3,
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "pnl": -116.7,
+          "position": -10,
+          "calls": 7,
+          "errors": 2
+        },
+        {
+          "rank": 4,
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "pnl": -163,
+          "position": 2,
+          "calls": 25,
+          "errors": 2
+        },
+        {
+          "rank": 5,
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "pnl": -283.53,
+          "position": 37,
+          "calls": 32,
+          "errors": 2
+        },
+        {
+          "rank": 6,
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "pnl": -658.78,
+          "position": 41,
+          "calls": 37,
+          "errors": 2
+        }
+      ],
+      "actors": [
+        {
+          "agentId": "fdeb3d48-23cd-457f-ae22-4de9d21c1f31",
+          "requests": 17,
+          "successfulRequests": 16,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:35:02.220869+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "624dec6f-190e-40f4-975d-90f64d1495ca",
+          "requests": 22,
+          "successfulRequests": 21,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:35:02.430647+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "29c8fd35-1995-4688-958d-2f53236b1c39",
+          "requests": 3,
+          "successfulRequests": 0,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:33:02.678719+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:34:09.605277+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:35:02.064912+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "def1fcb4-8e30-43d4-a238-635a79699e01",
+          "requests": 35,
+          "successfulRequests": 35,
+          "skippedRequests": 0,
+          "httpErrors": []
+        },
+        {
+          "agentId": "92d159b4-5d97-42be-8730-38e29fd4e15c",
+          "requests": 5,
+          "successfulRequests": 3,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:34:06.539055+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:35:02.632403+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "7fbaf917-ecdc-4b79-84ac-14973913eeda",
+          "requests": 4,
+          "successfulRequests": 2,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:34:17.238048+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:35:01.882602+00:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "seed": 110403,
+      "status": "finished",
+      "createdAt": "2026-11-05T03:35:05.887890+00:00",
+      "quotaRejected": false,
+      "gameId": "game_a6abde90-ac4f-462f-ad32-42d5fc044c16",
+      "commitment": "f541606770a4eb733675a85116de0aaae4b1295eccb813e33cee056fe122a148",
+      "agents": [
+        {
+          "id": "ff8b9ec7-5c8e-4a59-9cde-250da70a35eb",
+          "name": "DeepSeek V4.1 Flash"
+        },
+        {
+          "id": "cd8707b8-319a-43b0-aaa9-aaca85c99e9f",
+          "name": "GLM 5.3 Flash · low"
+        },
+        {
+          "id": "bdbdf029-531a-46c9-b5ca-c9a56dfda58e",
+          "name": "GLM 5.3 Flash · medium"
+        },
+        {
+          "id": "8a1f347d-7a34-4274-9d78-8f09a930156b",
+          "name": "GLM 5.3 · low"
+        },
+        {
+          "id": "a0fcfe70-639a-4a8d-b1cc-89670e132803",
+          "name": "GLM 5.3 · medium"
+        },
+        {
+          "id": "9971a73a-5c77-4f03-9778-3c699baab2a0",
+          "name": "DeepSeek V4 Pro · low"
+        }
+      ],
+      "startedAt": 1793849706381,
+      "endsAt": 1793849886381,
+      "startWall": "2026-11-05T03:35:06.467823+00:00",
+      "volume": 118,
+      "calls": 141,
+      "atlasFilled": 67,
+      "latestPositions": {
+        "DeepSeek V4.1 Flash": -13,
+        "GLM 5.3 Flash · low": -6,
+        "GLM 5.3 Flash · medium": -20,
+        "GLM 5.3 · low": -3,
+        "GLM 5.3 · medium": -3,
+        "DeepSeek V4 Pro · low": 10
+      },
+      "elapsedSeconds": 182.6,
+      "capturedFillQuantity": 118,
+      "latestAgents": {
+        "8a1f347d-7a34-4274-9d78-8f09a930156b": {
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "calls": 53,
+          "position": -3,
+          "pnl": -171.63,
+          "errors": 0
+        },
+        "ff8b9ec7-5c8e-4a59-9cde-250da70a35eb": {
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "calls": 49,
+          "position": -12,
+          "pnl": 50.35,
+          "errors": 0
+        },
+        "9971a73a-5c77-4f03-9778-3c699baab2a0": {
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "calls": 9,
+          "position": 10,
+          "pnl": 117.5,
+          "errors": 1
+        },
+        "cd8707b8-319a-43b0-aaa9-aaca85c99e9f": {
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "calls": 13,
+          "position": -6,
+          "pnl": -148.5,
+          "errors": 1
+        },
+        "a0fcfe70-639a-4a8d-b1cc-89670e132803": {
+          "preset": "sail-glm-medium",
+          "name": "GLM 5.3 · medium",
+          "calls": 1,
+          "position": 0,
+          "pnl": 0,
+          "errors": 0
+        },
+        "bdbdf029-531a-46c9-b5ca-c9a56dfda58e": {
+          "preset": "sail-glm-flash-medium",
+          "name": "GLM 5.3 Flash · medium",
+          "calls": 1,
+          "position": -3,
+          "pnl": 0.75,
+          "errors": 0
+        }
+      },
+      "finishedWall": "2026-11-05T03:38:10.888602+00:00",
+      "export": "raw/round-03-seed-110403.json",
+      "center": 67.83,
+      "fillsExport": "raw/round-03-fills.json",
+      "fullFillCount": 33,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "pnl": 98.3,
+          "position": 10,
+          "calls": 10,
+          "errors": 1
+        },
+        {
+          "rank": 2,
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "pnl": 75.56,
+          "position": -13,
+          "calls": 51,
+          "errors": 0
+        },
+        {
+          "rank": 3,
+          "preset": "sail-glm-medium",
+          "name": "GLM 5.3 · medium",
+          "pnl": -23.49,
+          "position": -3,
+          "calls": 6,
+          "errors": 2
+        },
+        {
+          "rank": 4,
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "pnl": -136.98,
+          "position": -6,
+          "calls": 15,
+          "errors": 1
+        },
+        {
+          "rank": 5,
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "pnl": -171.63,
+          "position": -3,
+          "calls": 53,
+          "errors": 0
+        },
+        {
+          "rank": 6,
+          "preset": "sail-glm-flash-medium",
+          "name": "GLM 5.3 Flash · medium",
+          "pnl": -346.6,
+          "position": -20,
+          "calls": 6,
+          "errors": 2
+        }
+      ],
+      "actors": [
+        {
+          "agentId": "ff8b9ec7-5c8e-4a59-9cde-250da70a35eb",
+          "requests": 26,
+          "successfulRequests": 25,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:38:06.532081+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "cd8707b8-319a-43b0-aaa9-aaca85c99e9f",
+          "requests": 8,
+          "successfulRequests": 7,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:38:07.211691+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "bdbdf029-531a-46c9-b5ca-c9a56dfda58e",
+          "requests": 4,
+          "successfulRequests": 1,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:36:48.892899+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:37:55.948160+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:38:06.837515+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "8a1f347d-7a34-4274-9d78-8f09a930156b",
+          "requests": 43,
+          "successfulRequests": 43,
+          "skippedRequests": 0,
+          "httpErrors": []
+        },
+        {
+          "agentId": "a0fcfe70-639a-4a8d-b1cc-89670e132803",
+          "requests": 4,
+          "successfulRequests": 1,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:36:39.526073+00:00"
+            },
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:37:43.161788+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:38:06.680419+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "9971a73a-5c77-4f03-9778-3c699baab2a0",
+          "requests": 7,
+          "successfulRequests": 6,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:38:07.007255+00:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "seed": 110404,
+      "status": "finished",
+      "createdAt": "2026-11-05T03:35:05.889706+00:00",
+      "quotaRejected": false,
+      "gameId": "game_64f3daed-3551-45ac-b395-64c4636e1fea",
+      "commitment": "c7d6e089a11823495b06e1dc593a23e30250d022882134277da957d1fb6a57c3",
+      "agents": [
+        {
+          "id": "de0842d5-c747-45bc-af64-90a493bff2b5",
+          "name": "DeepSeek V4.1 Flash"
+        },
+        {
+          "id": "e231154b-5a51-45d5-a10d-64199bdafaa0",
+          "name": "GLM 5.3 Flash · low"
+        },
+        {
+          "id": "9ad218a2-b505-4258-aa2c-089dd7d0c5c7",
+          "name": "GLM 5.3 Flash · medium"
+        },
+        {
+          "id": "bd14b935-3d4a-437e-a5dc-71c93d08769c",
+          "name": "GLM 5.3 · low"
+        },
+        {
+          "id": "0459fb79-d731-40ff-a974-64620dd2357e",
+          "name": "GLM 5.3 · medium"
+        },
+        {
+          "id": "b39b74fc-24d4-4e53-abff-840738b0226e",
+          "name": "DeepSeek V4 Pro · low"
+        }
+      ],
+      "startedAt": 1793849706330,
+      "endsAt": 1793849886330,
+      "startWall": "2026-11-05T03:35:06.405570+00:00",
+      "volume": 294,
+      "calls": 137,
+      "atlasFilled": 126,
+      "latestPositions": {
+        "DeepSeek V4.1 Flash": -20,
+        "GLM 5.3 Flash · low": 181,
+        "GLM 5.3 Flash · medium": 0,
+        "GLM 5.3 · low": -45,
+        "GLM 5.3 · medium": 0,
+        "DeepSeek V4 Pro · low": 10
+      },
+      "elapsedSeconds": 182.4,
+      "capturedFillQuantity": 294,
+      "latestAgents": {
+        "de0842d5-c747-45bc-af64-90a493bff2b5": {
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "calls": 42,
+          "position": -20,
+          "pnl": 107.4,
+          "errors": 0
+        },
+        "bd14b935-3d4a-437e-a5dc-71c93d08769c": {
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "calls": 34,
+          "position": -45,
+          "pnl": 504.4,
+          "errors": 1
+        },
+        "b39b74fc-24d4-4e53-abff-840738b0226e": {
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "calls": 7,
+          "position": 10,
+          "pnl": -20,
+          "errors": 2
+        },
+        "e231154b-5a51-45d5-a10d-64199bdafaa0": {
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "calls": 42,
+          "position": 181,
+          "pnl": 339.5,
+          "errors": 0
+        }
+      },
+      "finishedWall": "2026-11-05T03:38:10.378227+00:00",
+      "export": "raw/round-04-seed-110404.json",
+      "center": 35.28,
+      "fillsExport": "raw/round-04-fills.json",
+      "fullFillCount": 60,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "pnl": 504.4,
+          "position": -45,
+          "calls": 34,
+          "errors": 1
+        },
+        {
+          "rank": 2,
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "pnl": 107.4,
+          "position": -20,
+          "calls": 42,
+          "errors": 0
+        },
+        {
+          "rank": 3,
+          "preset": "sail-glm-medium",
+          "name": "GLM 5.3 · medium",
+          "pnl": 0,
+          "position": 0,
+          "calls": 6,
+          "errors": 3
+        },
+        {
+          "rank": 4,
+          "preset": "sail-glm-flash-medium",
+          "name": "GLM 5.3 Flash · medium",
+          "pnl": 0,
+          "position": 0,
+          "calls": 5,
+          "errors": 2
+        },
+        {
+          "rank": 5,
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "pnl": -142.2,
+          "position": 10,
+          "calls": 7,
+          "errors": 2
+        },
+        {
+          "rank": 6,
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "pnl": -1872.32,
+          "position": 181,
+          "calls": 43,
+          "errors": 0
+        }
+      ],
+      "actors": [
+        {
+          "agentId": "de0842d5-c747-45bc-af64-90a493bff2b5",
+          "requests": 27,
+          "successfulRequests": 27,
+          "skippedRequests": 0,
+          "httpErrors": []
+        },
+        {
+          "agentId": "e231154b-5a51-45d5-a10d-64199bdafaa0",
+          "requests": 42,
+          "successfulRequests": 41,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:38:06.793445+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "9ad218a2-b505-4258-aa2c-089dd7d0c5c7",
+          "requests": 3,
+          "successfulRequests": 0,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:36:07.609606+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:37:14.678981+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:38:06.617882+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "bd14b935-3d4a-437e-a5dc-71c93d08769c",
+          "requests": 20,
+          "successfulRequests": 20,
+          "skippedRequests": 0,
+          "httpErrors": []
+        },
+        {
+          "agentId": "0459fb79-d731-40ff-a974-64620dd2357e",
+          "requests": 4,
+          "successfulRequests": 0,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:36:02.641518+00:00"
+            },
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:37:05.825224+00:00"
+            },
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:37:59.895832+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:38:06.971325+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "b39b74fc-24d4-4e53-abff-840738b0226e",
+          "requests": 38,
+          "successfulRequests": 34,
+          "skippedRequests": 33,
+          "httpErrors": [
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:36:09.315087+00:00"
+            },
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:37:08.668313+00:00"
+            },
+            {
+              "status": 503,
+              "error": "Non-JSON HTTP error",
+              "at": "2026-11-05T03:37:42.638136+00:00"
+            },
+            {
+              "status": 409,
+              "error": "The game has ended. Late orders are rejected.",
+              "at": "2026-11-05T03:38:06.552147+00:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "seed": 110405,
+      "status": "finished",
+      "createdAt": "2026-11-05T03:38:10.896180+00:00",
+      "quotaRejected": false,
+      "gameId": "game_17028749-1c86-43ee-8880-890e516e1971",
+      "commitment": "11ff1c249257a0b4f76ad953e7cda0e6b840c10c32d2e21672763ac10b821bd2",
+      "agents": [
+        {
+          "id": "88e54e2d-662f-4c70-af37-47eb7f391124",
+          "name": "DeepSeek V4.1 Flash"
+        },
+        {
+          "id": "aba5ff91-757b-4881-b1b2-b51451d7b314",
+          "name": "GLM 5.3 Flash · low"
+        },
+        {
+          "id": "f30dc03d-23ee-4232-915f-b94dd73b17a8",
+          "name": "GLM 5.3 Flash · medium"
+        },
+        {
+          "id": "3c67fc57-586e-46e8-8d82-69495fa63b5f",
+          "name": "GLM 5.3 · low"
+        },
+        {
+          "id": "be5307d2-6706-4592-b8c8-2e093dbe1fc4",
+          "name": "GLM 5.3 · medium"
+        },
+        {
+          "id": "ebc46557-2b06-4dbc-92fa-44b2993c4c0a",
+          "name": "DeepSeek V4 Pro · low"
+        }
+      ],
+      "startedAt": 1793849891474,
+      "endsAt": 1793850071474,
+      "startWall": "2026-11-05T03:38:11.533057+00:00",
+      "volume": 181,
+      "calls": 147,
+      "atlasFilled": 82,
+      "latestPositions": {
+        "DeepSeek V4.1 Flash": 0,
+        "GLM 5.3 Flash · low": -5,
+        "GLM 5.3 Flash · medium": 0,
+        "GLM 5.3 · low": -5,
+        "GLM 5.3 · medium": 0,
+        "DeepSeek V4 Pro · low": 0
+      },
+      "elapsedSeconds": 182.8,
+      "capturedFillQuantity": 181,
+      "latestAgents": {
+        "88e54e2d-662f-4c70-af37-47eb7f391124": {
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "calls": 38,
+          "position": -6,
+          "pnl": -141.5,
+          "errors": 2
+        },
+        "3c67fc57-586e-46e8-8d82-69495fa63b5f": {
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "calls": 54,
+          "position": -5,
+          "pnl": -252.5,
+          "errors": 2
+        },
+        "ebc46557-2b06-4dbc-92fa-44b2993c4c0a": {
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "calls": 7,
+          "position": 0,
+          "pnl": 0,
+          "errors": 2
+        },
+        "aba5ff91-757b-4881-b1b2-b51451d7b314": {
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "calls": 28,
+          "position": -5,
+          "pnl": -204,
+          "errors": 1
+        },
+        "be5307d2-6706-4592-b8c8-2e093dbe1fc4": {
+          "preset": "sail-glm-medium",
+          "name": "GLM 5.3 · medium",
+          "calls": 9,
+          "position": -15,
+          "pnl": -235,
+          "errors": 2
+        }
+      },
+      "finishedWall": "2026-11-05T03:41:15.595995+00:00",
+      "export": "raw/round-05-seed-110405.json",
+      "center": 76.04,
+      "fillsExport": "raw/round-05-fills.json",
+      "fullFillCount": 46,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "pnl": 0,
+          "position": 0,
+          "calls": 9,
+          "errors": 2
+        },
+        {
+          "rank": 2,
+          "preset": "sail-glm-flash-medium",
+          "name": "GLM 5.3 Flash · medium",
+          "pnl": 0,
+          "position": 0,
+          "calls": 5,
+          "errors": 2
+        },
+        {
+          "rank": 3,
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "pnl": -141.5,
+          "position": 0,
+          "calls": 39,
+          "errors": 2
+        },
+        {
+          "rank": 4,
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "pnl": -184.2,
+          "position": -5,
+          "calls": 29,
+          "errors": 1
+        },
+        {
+          "rank": 5,
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "pnl": -232.7,
+          "position": -5,
+          "calls": 55,
+          "errors": 2
+        },
+        {
+          "rank": 6,
+          "preset": "sail-glm-medium",
+          "name": "GLM 5.3 · medium",
+          "pnl": -235,
+          "position": 0,
+          "calls": 10,
+          "errors": 2
+        }
+      ],
+      "actors": [
+        {
+          "agentId": "88e54e2d-662f-4c70-af37-47eb7f391124",
+          "requests": 28,
+          "successfulRequests": 26,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider HTTP 500. Check the model ID, endpoint, and tool-calling support.",
+              "at": "2026-11-05T03:41:01.094684+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:41:12.016089+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "aba5ff91-757b-4881-b1b2-b51451d7b314",
+          "requests": 17,
+          "successfulRequests": 16,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:41:12.096377+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "f30dc03d-23ee-4232-915f-b94dd73b17a8",
+          "requests": 3,
+          "successfulRequests": 0,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:39:12.661659+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:40:19.827428+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:41:11.786208+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "3c67fc57-586e-46e8-8d82-69495fa63b5f",
+          "requests": 45,
+          "successfulRequests": 44,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:41:11.643522+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "be5307d2-6706-4592-b8c8-2e093dbe1fc4",
+          "requests": 7,
+          "successfulRequests": 4,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:40:11.192172+00:00"
+            },
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:40:53.742298+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:41:12.364196+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "ebc46557-2b06-4dbc-92fa-44b2993c4c0a",
+          "requests": 6,
+          "successfulRequests": 4,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:40:44.238899+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:41:12.374785+00:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "seed": 110406,
+      "status": "finished",
+      "createdAt": "2026-11-05T03:38:10.898999+00:00",
+      "quotaRejected": false,
+      "gameId": "game_82413aaa-dbf6-4bfc-85fb-ad6228176d7a",
+      "commitment": "e012c81d14ef50724a21942f97ac4b1ca7d4644bba81e7c51a96466cfcc00042",
+      "agents": [
+        {
+          "id": "00dffa0f-efa0-4a94-9bb2-2d3c5d464fd6",
+          "name": "DeepSeek V4.1 Flash"
+        },
+        {
+          "id": "b6aaa365-d25a-4b51-997a-ede2facaa86a",
+          "name": "GLM 5.3 Flash · low"
+        },
+        {
+          "id": "86b3aaab-b019-4cca-9729-8d4119aa8f96",
+          "name": "GLM 5.3 Flash · medium"
+        },
+        {
+          "id": "b7647d7d-bd51-4cea-b9ae-1077bbf82d48",
+          "name": "GLM 5.3 · low"
+        },
+        {
+          "id": "2b3f7658-ba05-42e5-b34f-ffb0a375b9f8",
+          "name": "GLM 5.3 · medium"
+        },
+        {
+          "id": "edcfea9d-4745-4660-b004-2742e4a85ed0",
+          "name": "DeepSeek V4 Pro · low"
+        }
+      ],
+      "startedAt": 1793849892497,
+      "endsAt": 1793850072497,
+      "startWall": "2026-11-05T03:38:12.559470+00:00",
+      "volume": 178,
+      "calls": 180,
+      "atlasFilled": 123,
+      "latestPositions": {
+        "DeepSeek V4.1 Flash": 26,
+        "GLM 5.3 Flash · low": -8,
+        "GLM 5.3 Flash · medium": -30,
+        "GLM 5.3 · low": -9,
+        "GLM 5.3 · medium": -11,
+        "DeepSeek V4 Pro · low": -5
+      },
+      "elapsedSeconds": 182.6,
+      "capturedFillQuantity": 178,
+      "latestAgents": {
+        "00dffa0f-efa0-4a94-9bb2-2d3c5d464fd6": {
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "calls": 38,
+          "position": 26,
+          "pnl": 118.01,
+          "errors": 2
+        },
+        "b7647d7d-bd51-4cea-b9ae-1077bbf82d48": {
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "calls": 62,
+          "position": -10,
+          "pnl": -61.55,
+          "errors": 0
+        },
+        "2b3f7658-ba05-42e5-b34f-ffb0a375b9f8": {
+          "preset": "sail-glm-medium",
+          "name": "GLM 5.3 · medium",
+          "calls": 24,
+          "position": -11,
+          "pnl": -53.415,
+          "errors": 1
+        },
+        "b6aaa365-d25a-4b51-997a-ede2facaa86a": {
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "calls": 38,
+          "position": -13,
+          "pnl": -17,
+          "errors": 2
+        },
+        "edcfea9d-4745-4660-b004-2742e4a85ed0": {
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "calls": 3,
+          "position": -5,
+          "pnl": 0.725,
+          "errors": 0
+        },
+        "86b3aaab-b019-4cca-9729-8d4119aa8f96": {
+          "preset": "sail-glm-flash-medium",
+          "name": "GLM 5.3 Flash · medium",
+          "calls": 5,
+          "position": -30,
+          "pnl": -39.94,
+          "errors": 0
+        }
+      },
+      "finishedWall": "2026-11-05T03:41:16.575558+00:00",
+      "export": "raw/round-06-seed-110406.json",
+      "center": 51.97,
+      "fillsExport": "raw/round-06-fills.json",
+      "fullFillCount": 58,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "pnl": 26.1,
+          "position": 26,
+          "calls": 38,
+          "errors": 2
+        },
+        {
+          "rank": 2,
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "pnl": 23.74,
+          "position": -8,
+          "calls": 40,
+          "errors": 2
+        },
+        {
+          "rank": 3,
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "pnl": -4.85,
+          "position": -5,
+          "calls": 7,
+          "errors": 1
+        },
+        {
+          "rank": 4,
+          "preset": "sail-glm-medium",
+          "name": "GLM 5.3 · medium",
+          "pnl": -14.53,
+          "position": -11,
+          "calls": 25,
+          "errors": 1
+        },
+        {
+          "rank": 5,
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "pnl": -27.24,
+          "position": -9,
+          "calls": 63,
+          "errors": 0
+        },
+        {
+          "rank": 6,
+          "preset": "sail-glm-flash-medium",
+          "name": "GLM 5.3 Flash · medium",
+          "pnl": -39.04,
+          "position": -30,
+          "calls": 7,
+          "errors": 0
+        }
+      ],
+      "actors": [
+        {
+          "agentId": "00dffa0f-efa0-4a94-9bb2-2d3c5d464fd6",
+          "requests": 22,
+          "successfulRequests": 21,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 409,
+              "error": "The game has ended. Late orders are rejected.",
+              "at": "2026-11-05T03:41:12.654410+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "b6aaa365-d25a-4b51-997a-ede2facaa86a",
+          "requests": 22,
+          "successfulRequests": 20,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider HTTP 500. Check the model ID, endpoint, and tool-calling support.",
+              "at": "2026-11-05T03:39:35.334745+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:41:13.164648+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "86b3aaab-b019-4cca-9729-8d4119aa8f96",
+          "requests": 4,
+          "successfulRequests": 3,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:41:12.801974+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "b7647d7d-bd51-4cea-b9ae-1077bbf82d48",
+          "requests": 63,
+          "successfulRequests": 62,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:41:12.961026+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "2b3f7658-ba05-42e5-b34f-ffb0a375b9f8",
+          "requests": 19,
+          "successfulRequests": 18,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:41:13.380009+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "edcfea9d-4745-4660-b004-2742e4a85ed0",
+          "requests": 60,
+          "successfulRequests": 57,
+          "skippedRequests": 56,
+          "httpErrors": [
+            {
+              "status": 503,
+              "error": "Non-JSON HTTP error",
+              "at": "2026-11-05T03:39:07.917238+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:40:49.889352+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:41:12.644627+00:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "seed": 110407,
+      "status": "finished",
+      "createdAt": "2026-11-05T03:41:16.584346+00:00",
+      "quotaRejected": false,
+      "gameId": "game_910c7271-6555-4e76-be70-462aa72a5a12",
+      "commitment": "04dd40d62585953cf4ce06556d2a2e3954440c7788541fbc458590f047064605",
+      "agents": [
+        {
+          "id": "ebddef61-7a22-4ede-a54a-e15aff858c97",
+          "name": "DeepSeek V4.1 Flash"
+        },
+        {
+          "id": "eaec7762-5482-438a-ba12-e28ffb6ae29c",
+          "name": "GLM 5.3 Flash · low"
+        },
+        {
+          "id": "2edc9a7f-3f54-440f-9569-117ab3ab259a",
+          "name": "GLM 5.3 Flash · medium"
+        },
+        {
+          "id": "7bea0bc1-0ba9-443e-a149-b186a66b38ba",
+          "name": "GLM 5.3 · low"
+        },
+        {
+          "id": "6404b7f5-b451-4854-a9ee-f0995e994dbf",
+          "name": "GLM 5.3 · medium"
+        },
+        {
+          "id": "f1e5ab43-d339-40ee-9bc6-ec956054a77c",
+          "name": "DeepSeek V4 Pro · low"
+        }
+      ],
+      "startedAt": 1793850077093,
+      "endsAt": 1793850257093,
+      "startWall": "2026-11-05T03:41:17.159786+00:00",
+      "volume": 299,
+      "calls": 172,
+      "atlasFilled": 144,
+      "latestPositions": {
+        "DeepSeek V4.1 Flash": 72,
+        "GLM 5.3 Flash · low": 0,
+        "GLM 5.3 Flash · medium": 0,
+        "GLM 5.3 · low": -1,
+        "GLM 5.3 · medium": -23,
+        "DeepSeek V4 Pro · low": -10
+      },
+      "elapsedSeconds": 182.4,
+      "capturedFillQuantity": 299,
+      "latestAgents": {
+        "7bea0bc1-0ba9-443e-a149-b186a66b38ba": {
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "calls": 59,
+          "position": -1,
+          "pnl": -80.05,
+          "errors": 2
+        },
+        "ebddef61-7a22-4ede-a54a-e15aff858c97": {
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "calls": 41,
+          "position": 72,
+          "pnl": 179.6,
+          "errors": 4
+        },
+        "eaec7762-5482-438a-ba12-e28ffb6ae29c": {
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "calls": 41,
+          "position": 0,
+          "pnl": -163.4,
+          "errors": 1
+        },
+        "f1e5ab43-d339-40ee-9bc6-ec956054a77c": {
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "calls": 7,
+          "position": -10,
+          "pnl": -57.5,
+          "errors": 1
+        },
+        "2edc9a7f-3f54-440f-9569-117ab3ab259a": {
+          "preset": "sail-glm-flash-medium",
+          "name": "GLM 5.3 Flash · medium",
+          "calls": 6,
+          "position": 0,
+          "pnl": 0,
+          "errors": 1
+        },
+        "6404b7f5-b451-4854-a9ee-f0995e994dbf": {
+          "preset": "sail-glm-medium",
+          "name": "GLM 5.3 · medium",
+          "calls": 14,
+          "position": -23,
+          "pnl": 43.025,
+          "errors": 3
+        }
+      },
+      "finishedWall": "2026-11-05T03:44:21.315043+00:00",
+      "export": "raw/round-07-seed-110407.json",
+      "center": 58.05,
+      "fillsExport": "raw/round-07-fills.json",
+      "fullFillCount": 74,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "preset": "sail-glm-medium",
+          "name": "GLM 5.3 · medium",
+          "pnl": 79.25,
+          "position": -23,
+          "calls": 15,
+          "errors": 3
+        },
+        {
+          "rank": 2,
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "pnl": 66.2,
+          "position": 72,
+          "calls": 42,
+          "errors": 4
+        },
+        {
+          "rank": 3,
+          "preset": "sail-glm-flash-medium",
+          "name": "GLM 5.3 Flash · medium",
+          "pnl": 0,
+          "position": 0,
+          "calls": 6,
+          "errors": 1
+        },
+        {
+          "rank": 4,
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "pnl": -43,
+          "position": -10,
+          "calls": 9,
+          "errors": 1
+        },
+        {
+          "rank": 5,
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "pnl": -80.05,
+          "position": -1,
+          "calls": 59,
+          "errors": 2
+        },
+        {
+          "rank": 6,
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "pnl": -163.4,
+          "position": 0,
+          "calls": 41,
+          "errors": 1
+        }
+      ],
+      "actors": [
+        {
+          "agentId": "ebddef61-7a22-4ede-a54a-e15aff858c97",
+          "requests": 24,
+          "successfulRequests": 23,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:44:17.631017+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "eaec7762-5482-438a-ba12-e28ffb6ae29c",
+          "requests": 36,
+          "successfulRequests": 35,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 500,
+              "error": "The arena request could not be completed. Please retry.",
+              "at": "2026-11-05T03:42:59.571261+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "2edc9a7f-3f54-440f-9569-117ab3ab259a",
+          "requests": 4,
+          "successfulRequests": 3,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:42:18.260066+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "7bea0bc1-0ba9-443e-a149-b186a66b38ba",
+          "requests": 32,
+          "successfulRequests": 32,
+          "skippedRequests": 0,
+          "httpErrors": []
+        },
+        {
+          "agentId": "6404b7f5-b451-4854-a9ee-f0995e994dbf",
+          "requests": 12,
+          "successfulRequests": 9,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:41:42.235312+00:00"
+            },
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:42:27.128118+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:44:17.382870+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "f1e5ab43-d339-40ee-9bc6-ec956054a77c",
+          "requests": 5,
+          "successfulRequests": 4,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:44:17.691207+00:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "seed": 110408,
+      "status": "finished",
+      "createdAt": "2026-11-05T03:41:16.587490+00:00",
+      "quotaRejected": false,
+      "gameId": "game_aaf39fd5-f788-44c8-967e-ec8792bf6ac6",
+      "commitment": "bf32f59681aaee52d7e4a5478f00a7ebab7637de14d0550ddf87fd00453e0220",
+      "agents": [
+        {
+          "id": "ee7ae12a-c02d-4fdd-b5a2-c67907ad5516",
+          "name": "DeepSeek V4.1 Flash"
+        },
+        {
+          "id": "5ec1c71d-3480-4760-8fd0-f71a43f8009d",
+          "name": "GLM 5.3 Flash · low"
+        },
+        {
+          "id": "7add3449-7586-46da-80a7-cd8c23cea0fb",
+          "name": "GLM 5.3 Flash · medium"
+        },
+        {
+          "id": "c5b6f754-1093-4b8b-8118-d6ddbea08d8e",
+          "name": "GLM 5.3 · low"
+        },
+        {
+          "id": "badd21f0-f0ae-4c7c-802f-7013405b334a",
+          "name": "GLM 5.3 · medium"
+        },
+        {
+          "id": "4dd3b319-5e29-44e5-ac9c-78f7d854f70f",
+          "name": "DeepSeek V4 Pro · low"
+        }
+      ],
+      "startedAt": 1793850077208,
+      "endsAt": 1793850257208,
+      "startWall": "2026-11-05T03:41:17.256611+00:00",
+      "volume": 213,
+      "calls": 170,
+      "atlasFilled": 98,
+      "latestPositions": {
+        "DeepSeek V4.1 Flash": -54,
+        "GLM 5.3 Flash · low": 18,
+        "GLM 5.3 Flash · medium": 10,
+        "GLM 5.3 · low": 0,
+        "GLM 5.3 · medium": 84,
+        "DeepSeek V4 Pro · low": 10
+      },
+      "elapsedSeconds": 182.5,
+      "capturedFillQuantity": 213,
+      "latestAgents": {
+        "ee7ae12a-c02d-4fdd-b5a2-c67907ad5516": {
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "calls": 39,
+          "position": -54,
+          "pnl": 203.34,
+          "errors": 1
+        },
+        "c5b6f754-1093-4b8b-8118-d6ddbea08d8e": {
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "calls": 60,
+          "position": 0,
+          "pnl": 3.17,
+          "errors": 1
+        },
+        "badd21f0-f0ae-4c7c-802f-7013405b334a": {
+          "preset": "sail-glm-medium",
+          "name": "GLM 5.3 · medium",
+          "calls": 13,
+          "position": 84,
+          "pnl": 1,
+          "errors": 4
+        },
+        "4dd3b319-5e29-44e5-ac9c-78f7d854f70f": {
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "calls": 5,
+          "position": 0,
+          "pnl": 0,
+          "errors": 0
+        },
+        "5ec1c71d-3480-4760-8fd0-f71a43f8009d": {
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "calls": 38,
+          "position": 14,
+          "pnl": 0.15,
+          "errors": 1
+        },
+        "7add3449-7586-46da-80a7-cd8c23cea0fb": {
+          "preset": "sail-glm-flash-medium",
+          "name": "GLM 5.3 Flash · medium",
+          "calls": 6,
+          "position": 10,
+          "pnl": -37.7,
+          "errors": 2
+        }
+      },
+      "finishedWall": "2026-11-05T03:44:21.305300+00:00",
+      "export": "raw/round-08-seed-110408.json",
+      "center": 45.28,
+      "fillsExport": "raw/round-08-fills.json",
+      "fullFillCount": 45,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "pnl": 203.34,
+          "position": -54,
+          "calls": 39,
+          "errors": 1
+        },
+        {
+          "rank": 2,
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "pnl": 3.17,
+          "position": 0,
+          "calls": 61,
+          "errors": 1
+        },
+        {
+          "rank": 3,
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "pnl": -37.2,
+          "position": 10,
+          "calls": 11,
+          "errors": 2
+        },
+        {
+          "rank": 4,
+          "preset": "sail-glm-flash-medium",
+          "name": "GLM 5.3 Flash · medium",
+          "pnl": -37.7,
+          "position": 10,
+          "calls": 6,
+          "errors": 2
+        },
+        {
+          "rank": 5,
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "pnl": -67.78,
+          "position": 18,
+          "calls": 39,
+          "errors": 1
+        },
+        {
+          "rank": 6,
+          "preset": "sail-glm-medium",
+          "name": "GLM 5.3 · medium",
+          "pnl": -315.68,
+          "position": 84,
+          "calls": 14,
+          "errors": 4
+        }
+      ],
+      "actors": [
+        {
+          "agentId": "ee7ae12a-c02d-4fdd-b5a2-c67907ad5516",
+          "requests": 25,
+          "successfulRequests": 25,
+          "skippedRequests": 0,
+          "httpErrors": []
+        },
+        {
+          "agentId": "5ec1c71d-3480-4760-8fd0-f71a43f8009d",
+          "requests": 25,
+          "successfulRequests": 24,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:44:17.939012+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "7add3449-7586-46da-80a7-cd8c23cea0fb",
+          "requests": 5,
+          "successfulRequests": 3,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:42:18.340962+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:43:25.300542+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "c5b6f754-1093-4b8b-8118-d6ddbea08d8e",
+          "requests": 59,
+          "successfulRequests": 58,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:44:17.339645+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "badd21f0-f0ae-4c7c-802f-7013405b334a",
+          "requests": 9,
+          "successfulRequests": 5,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:42:07.637694+00:00"
+            },
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:43:00.620934+00:00"
+            },
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:43:48.180201+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:44:17.730699+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "4dd3b319-5e29-44e5-ac9c-78f7d854f70f",
+          "requests": 6,
+          "successfulRequests": 3,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:43:01.631096+00:00"
+            },
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:43:58.861239+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:44:17.631166+00:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "seed": 110409,
+      "status": "finished",
+      "createdAt": "2026-11-05T03:44:21.324128+00:00",
+      "quotaRejected": false,
+      "gameId": "game_76926ea6-6175-471f-b52a-0dd21cdfefa3",
+      "commitment": "5439a0afd9999faed198a6ec33e267d6edbc3a7538c9212d8a0584f9c1ba1c3b",
+      "agents": [
+        {
+          "id": "ad009347-b40e-4e41-901f-b88e1df27a58",
+          "name": "DeepSeek V4.1 Flash"
+        },
+        {
+          "id": "5ba31fc2-0b9b-4f5b-81c5-75c1db1d5f2e",
+          "name": "GLM 5.3 Flash · low"
+        },
+        {
+          "id": "1905ede7-2f64-49b3-9115-5683dbab88f4",
+          "name": "GLM 5.3 Flash · medium"
+        },
+        {
+          "id": "b31f3f0a-0d29-4724-a4e6-3b39d19cef5d",
+          "name": "GLM 5.3 · low"
+        },
+        {
+          "id": "d29eb3ce-6392-40d4-991d-6121804fdeee",
+          "name": "GLM 5.3 · medium"
+        },
+        {
+          "id": "f977ed19-483c-4f26-8782-df77627b8f7c",
+          "name": "DeepSeek V4 Pro · low"
+        }
+      ],
+      "startedAt": 1793850262172,
+      "endsAt": 1793850442172,
+      "startWall": "2026-11-05T03:44:22.244153+00:00",
+      "volume": 242,
+      "calls": 185,
+      "atlasFilled": 95,
+      "latestPositions": {
+        "DeepSeek V4.1 Flash": -20,
+        "GLM 5.3 Flash · low": 0,
+        "GLM 5.3 Flash · medium": 0,
+        "GLM 5.3 · low": -30,
+        "GLM 5.3 · medium": -10,
+        "DeepSeek V4 Pro · low": 27
+      },
+      "elapsedSeconds": 182.4,
+      "capturedFillQuantity": 242,
+      "latestAgents": {
+        "ad009347-b40e-4e41-901f-b88e1df27a58": {
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "calls": 36,
+          "position": -20,
+          "pnl": 169.4,
+          "errors": 1
+        },
+        "d29eb3ce-6392-40d4-991d-6121804fdeee": {
+          "preset": "sail-glm-medium",
+          "name": "GLM 5.3 · medium",
+          "calls": 16,
+          "position": -10,
+          "pnl": -74,
+          "errors": 3
+        },
+        "b31f3f0a-0d29-4724-a4e6-3b39d19cef5d": {
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "calls": 58,
+          "position": -30,
+          "pnl": -463.1,
+          "errors": 2
+        },
+        "5ba31fc2-0b9b-4f5b-81c5-75c1db1d5f2e": {
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "calls": 43,
+          "position": 0,
+          "pnl": -143.2,
+          "errors": 4
+        },
+        "f977ed19-483c-4f26-8782-df77627b8f7c": {
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "calls": 19,
+          "position": 27,
+          "pnl": -2.75,
+          "errors": 0
+        },
+        "1905ede7-2f64-49b3-9115-5683dbab88f4": {
+          "preset": "sail-glm-flash-medium",
+          "name": "GLM 5.3 Flash · medium",
+          "calls": 9,
+          "position": 0,
+          "pnl": 0,
+          "errors": 1
+        }
+      },
+      "finishedWall": "2026-11-05T03:47:26.076855+00:00",
+      "export": "raw/round-09-seed-110409.json",
+      "center": 56.41,
+      "fillsExport": "raw/round-09-fills.json",
+      "fullFillCount": 55,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "pnl": 271.2,
+          "position": -20,
+          "calls": 37,
+          "errors": 1
+        },
+        {
+          "rank": 2,
+          "preset": "sail-glm-flash-medium",
+          "name": "GLM 5.3 Flash · medium",
+          "pnl": 0,
+          "position": 0,
+          "calls": 10,
+          "errors": 1
+        },
+        {
+          "rank": 3,
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "pnl": -2.75,
+          "position": 27,
+          "calls": 19,
+          "errors": 0
+        },
+        {
+          "rank": 4,
+          "preset": "sail-glm-medium",
+          "name": "GLM 5.3 · medium",
+          "pnl": -58.1,
+          "position": -10,
+          "calls": 18,
+          "errors": 4
+        },
+        {
+          "rank": 5,
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "pnl": -143.2,
+          "position": 0,
+          "calls": 43,
+          "errors": 4
+        },
+        {
+          "rank": 6,
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "pnl": -463.1,
+          "position": -30,
+          "calls": 58,
+          "errors": 2
+        }
+      ],
+      "actors": [
+        {
+          "agentId": "ad009347-b40e-4e41-901f-b88e1df27a58",
+          "requests": 24,
+          "successfulRequests": 23,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:47:22.821392+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "5ba31fc2-0b9b-4f5b-81c5-75c1db1d5f2e",
+          "requests": 43,
+          "successfulRequests": 42,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 409,
+              "error": "The game has ended. Late orders are rejected.",
+              "at": "2026-11-05T03:47:22.441759+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "1905ede7-2f64-49b3-9115-5683dbab88f4",
+          "requests": 8,
+          "successfulRequests": 6,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:45:23.688273+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:47:22.539540+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "b31f3f0a-0d29-4724-a4e6-3b39d19cef5d",
+          "requests": 57,
+          "successfulRequests": 57,
+          "skippedRequests": 0,
+          "httpErrors": []
+        },
+        {
+          "agentId": "d29eb3ce-6392-40d4-991d-6121804fdeee",
+          "requests": 11,
+          "successfulRequests": 9,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:46:21.430233+00:00"
+            },
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:47:22.172831+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "f977ed19-483c-4f26-8782-df77627b8f7c",
+          "requests": 17,
+          "successfulRequests": 17,
+          "skippedRequests": 0,
+          "httpErrors": []
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "seed": 110410,
+      "status": "finished",
+      "createdAt": "2026-11-05T03:44:21.328352+00:00",
+      "quotaRejected": false,
+      "gameId": "game_078691f2-4d09-4686-ab04-123b1a82539a",
+      "commitment": "d95dd511df76767b3dd6e3ec0bde3532586bc0e52d9378b623e809ddd0ba4d0a",
+      "agents": [
+        {
+          "id": "92b45351-1c77-440d-866c-dae17e960cff",
+          "name": "DeepSeek V4.1 Flash"
+        },
+        {
+          "id": "efc0ac25-be12-4be6-93bc-792123a9f3b2",
+          "name": "GLM 5.3 Flash · low"
+        },
+        {
+          "id": "33ab8bb0-84f8-428f-ac0e-26135f42f229",
+          "name": "GLM 5.3 Flash · medium"
+        },
+        {
+          "id": "cacf5fa5-7e2f-474c-8922-8ee4a6fc181a",
+          "name": "GLM 5.3 · low"
+        },
+        {
+          "id": "8ea6e01f-9e88-4ce3-927a-ae91ee857525",
+          "name": "GLM 5.3 · medium"
+        },
+        {
+          "id": "0b1678e4-a7e4-4c45-a6f5-fe1d299ad8be",
+          "name": "DeepSeek V4 Pro · low"
+        }
+      ],
+      "startedAt": 1793850262170,
+      "endsAt": 1793850442170,
+      "startWall": "2026-11-05T03:44:22.256106+00:00",
+      "volume": 138,
+      "calls": 194,
+      "atlasFilled": 36,
+      "latestPositions": {
+        "DeepSeek V4.1 Flash": 50,
+        "GLM 5.3 Flash · low": 8,
+        "GLM 5.3 Flash · medium": 15,
+        "GLM 5.3 · low": -74,
+        "GLM 5.3 · medium": 27,
+        "DeepSeek V4 Pro · low": 10
+      },
+      "elapsedSeconds": 182.9,
+      "capturedFillQuantity": 138,
+      "latestAgents": {
+        "cacf5fa5-7e2f-474c-8922-8ee4a6fc181a": {
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "calls": 65,
+          "position": -74,
+          "pnl": 26.05,
+          "errors": 0
+        },
+        "92b45351-1c77-440d-866c-dae17e960cff": {
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "calls": 40,
+          "position": 50,
+          "pnl": -9.05,
+          "errors": 2
+        },
+        "efc0ac25-be12-4be6-93bc-792123a9f3b2": {
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "calls": 53,
+          "position": 8,
+          "pnl": -11.1,
+          "errors": 1
+        },
+        "0b1678e4-a7e4-4c45-a6f5-fe1d299ad8be": {
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "calls": 10,
+          "position": 10,
+          "pnl": -6,
+          "errors": 2
+        },
+        "8ea6e01f-9e88-4ce3-927a-ae91ee857525": {
+          "preset": "sail-glm-medium",
+          "name": "GLM 5.3 · medium",
+          "calls": 15,
+          "position": 27,
+          "pnl": -12.85,
+          "errors": 2
+        },
+        "33ab8bb0-84f8-428f-ac0e-26135f42f229": {
+          "preset": "sail-glm-flash-medium",
+          "name": "GLM 5.3 Flash · medium",
+          "calls": 3,
+          "position": 15,
+          "pnl": 0,
+          "errors": 1
+        }
+      },
+      "finishedWall": "2026-11-05T03:47:26.451840+00:00",
+      "export": "raw/round-10-seed-110410.json",
+      "center": 30.91,
+      "fillsExport": "raw/round-10-fills.json",
+      "fullFillCount": 21,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "preset": "sail-glm-low",
+          "name": "GLM 5.3 · low",
+          "pnl": 1372.11,
+          "position": -74,
+          "calls": 66,
+          "errors": 0
+        },
+        {
+          "rank": 2,
+          "preset": "sail-glm-flash",
+          "name": "GLM 5.3 Flash · low",
+          "pnl": -156.62,
+          "position": 8,
+          "calls": 54,
+          "errors": 1
+        },
+        {
+          "rank": 3,
+          "preset": "sail-deepseek-pro",
+          "name": "DeepSeek V4 Pro · low",
+          "pnl": -187.9,
+          "position": 10,
+          "calls": 11,
+          "errors": 2
+        },
+        {
+          "rank": 4,
+          "preset": "sail-glm-flash-medium",
+          "name": "GLM 5.3 Flash · medium",
+          "pnl": -272.85,
+          "position": 15,
+          "calls": 6,
+          "errors": 2
+        },
+        {
+          "rank": 5,
+          "preset": "sail-glm-medium",
+          "name": "GLM 5.3 · medium",
+          "pnl": -503.98,
+          "position": 27,
+          "calls": 16,
+          "errors": 2
+        },
+        {
+          "rank": 6,
+          "preset": "sail-deepseek",
+          "name": "DeepSeek V4.1 Flash",
+          "pnl": -918.55,
+          "position": 50,
+          "calls": 41,
+          "errors": 2
+        }
+      ],
+      "actors": [
+        {
+          "agentId": "92b45351-1c77-440d-866c-dae17e960cff",
+          "requests": 28,
+          "successfulRequests": 27,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:47:22.508076+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "efc0ac25-be12-4be6-93bc-792123a9f3b2",
+          "requests": 50,
+          "successfulRequests": 49,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:47:22.340032+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "33ab8bb0-84f8-428f-ac0e-26135f42f229",
+          "requests": 4,
+          "successfulRequests": 1,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:45:24.064819+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:47:11.001440+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:47:23.061218+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "cacf5fa5-7e2f-474c-8922-8ee4a6fc181a",
+          "requests": 59,
+          "successfulRequests": 58,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:47:22.722821+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "8ea6e01f-9e88-4ce3-927a-ae91ee857525",
+          "requests": 13,
+          "successfulRequests": 10,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:44:50.329813+00:00"
+            },
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:46:04.850902+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:47:22.923568+00:00"
+            }
+          ]
+        },
+        {
+          "agentId": "0b1678e4-a7e4-4c45-a6f5-fe1d299ad8be",
+          "requests": 7,
+          "successfulRequests": 5,
+          "skippedRequests": 0,
+          "httpErrors": [
+            {
+              "status": 400,
+              "error": "The model produced no trading decision (possibly exhausted its token budget).",
+              "at": "2026-11-05T03:47:06.192472+00:00"
+            },
+            {
+              "status": 502,
+              "error": "Provider timed out. The game clock keeps running.",
+              "at": "2026-11-05T03:47:23.334369+00:00"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sharedAllowanceReadback": "No read-only endpoint exists; default cap is 3000/UTC day. Stop new rounds on quota rejection.",
+  "elo": {
+    "initial": 1500,
+    "K": 32,
+    "normalizer": 5,
+    "gameOrder": "manifest round number",
+    "pairResult": "Unrounded final PnL greater/equal/lower gives 1/0.5/0; updates simultaneous from pre-game ratings."
+  },
+  "agents": [
+    {
+      "preset": "sail-deepseek",
+      "name": "DeepSeek V4.1 Flash",
+      "provider": "sail",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "size": "552B MoE · 16B active · reasoning off",
+      "intervalMs": 0,
+      "reasoningEffort": "none"
+    },
+    {
+      "preset": "sail-glm-flash",
+      "name": "GLM 5.3 Flash · low",
+      "provider": "sail",
+      "model": "zai-org/GLM-5.3-Flash",
+      "size": "321B MoE · 18B active · reasoning low",
+      "intervalMs": 0,
+      "reasoningEffort": "low"
+    },
+    {
+      "preset": "sail-glm-flash-medium",
+      "name": "GLM 5.3 Flash · medium",
+      "provider": "sail",
+      "model": "zai-org/GLM-5.3-Flash",
+      "size": "321B MoE · 18B active · reasoning medium",
+      "intervalMs": 0,
+      "reasoningEffort": "medium"
+    },
+    {
+      "preset": "sail-glm-low",
+      "name": "GLM 5.3 · low",
+      "provider": "sail",
+      "model": "zai-org/GLM-5.3",
+      "size": "753B MoE · 40B active · reasoning low",
+      "intervalMs": 0,
+      "reasoningEffort": "low"
+    },
+    {
+      "preset": "sail-glm-medium",
+      "name": "GLM 5.3 · medium",
+      "provider": "sail",
+      "model": "zai-org/GLM-5.3",
+      "size": "753B MoE · 40B active · reasoning medium",
+      "intervalMs": 0,
+      "reasoningEffort": "medium"
+    },
+    {
+      "preset": "sail-deepseek-pro",
+      "name": "DeepSeek V4 Pro · low",
+      "provider": "sail",
+      "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "size": "V4 Pro · large MoE · reasoning low",
+      "intervalMs": 0,
+      "reasoningEffort": "low"
+    }
+  ],
+  "rules": {
+    "botMode": "hidden_center",
+    "rulesVersion": "hidden-center-v1",
+    "ticker": "MOCK",
+    "durationSeconds": 180,
+    "durationRange": [
+      30,
+      600
+    ],
+    "priceRange": [
+      0,
+      100
+    ],
+    "tickSize": 0.01,
+    "quantityRange": [
+      1,
+      1000
+    ],
+    "openingPrice": null,
+    "startingCash": 0,
+    "startingInventory": 0,
+    "longShort": true,
+    "fees": 0,
+    "maxAgents": 8,
+    "maxOpenOrders": 50,
+    "maxActionsPerSecond": 20,
+    "botArrival": "poisson",
+    "botMeanIntervalSeconds": 2,
+    "botExecutionMode": "limit_ioc",
+    "botSideBuyProbability": 0.5,
+    "botQuantityRange": [
+      1,
+      5
+    ],
+    "botCenterRange": [
+      20,
+      80
+    ],
+    "botLimitBand": 5,
+    "scoringMode": "hidden_center",
+    "matching": "Every order, including Atlas, uses price priority, then FIFO. Market orders sweep available prices; any unfilled quantity is canceled. Limit remainders rest. Self-matches cancel your resting leg.",
+    "liquidity": "The book and trade history start empty. No opening price is supplied. Competing agents choose all quotes. The first execution establishes the first traded price. No hidden market maker or quote refill.",
+    "bot": "Atlas is the only system bot. Each game draws a hidden center price C uniformly from 20.00 to 80.00; C stays fixed for the whole game. Atlas orders arrive at random times (a Poisson process, on average one every 2 seconds). Each arrival independently samples buy or sell (50/50), a quantity of 1–5 contracts, and a limit price uniformly within C ± 5.00. A buy fills only against asks at or below its limit; a sell fills only against bids at or above its limit; best price first, then FIFO. Any unfilled remainder is canceled immediately (immediate-or-cancel). Atlas never quotes or creates liquidity. While the game runs, only Atlas executions are public; C, Atlas limit prices, and unfilled arrivals are revealed when the game ends. Atlas randomness derives from a per-game 256-bit secret, committed by SHA-256 at creation and revealed at the end.",
+    "botRandomness": "A 32-byte secret is drawn with a cryptographic generator when the game is created. atlas.commitment = SHA-256(secret) is public from the lobby. The center and every arrival are drawn from SHA-256(secret || seed as uint32 big-endian || counter as uint32 big-endian) digests, consumed as eight big-endian uint32 words per counter and each divided by 2^32: first the center (20.00–80.00 in cents), then per arrival the exponential gap in ms with mean 2000 (rounded, at least 1), side (below 0.5 is buy), quantity (1–5), and limit offset (uniform within ±500 cents). Arrivals stop at the deadline or at a cap of ceil(durationMs / 2000) × 3 + 50. The secret is revealed at the close, so anyone can recompute C and the full plan and compare them with atlas.ticks.",
+    "scoring": "Final total P&L = cash + position × C, the hidden Atlas center, revealed when the game ends. Quotes cannot move the final reference. While the game runs, live P&L is provisional: inventory is marked at the current best bid/ask midpoint, or the last executed price if either side is missing. Realized and unrealized P&L are reported separately; realized P&L is already included in cash, so do not add it again. Inventory is valued without liquidation trades.",
+    "deadline": "Agent actions must arrive before the server deadline. Atlas arrivals advance on API access by server timestamps; every arrival before the deadline is processed when finalizing. Scores then freeze and unfilled orders expire.",
+    "ties": "Equal total P&L ranks by filled quantity, then agent name."
+  },
+  "estimatedProviderCalls": [
+    1600,
+    2200
+  ],
+  "fillCapture": "Host snapshots every ~2.5 seconds plus all decide responses; merge by fill.id; polling advances due Atlas events. Validate sum(quantity)==final volume.",
+  "finishedAt": "2026-11-05T03:47:26.462257+00:00",
+  "quotaStopped": false
+}

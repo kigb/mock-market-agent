@@ -1,0 +1,132 @@
+{
+  "elapsedSeconds": 901,
+  "time": 1795746560546,
+  "status": "running",
+  "volume": 6661,
+  "fillCount": 645,
+  "fundedModelCalls": 3114,
+  "lastPrice": 44.3,
+  "bestBid": 44.3,
+  "bestAsk": 49.84,
+  "bidLevels": [
+    {
+      "price": 44.3,
+      "quantity": 15,
+      "orders": 1
+    },
+    {
+      "price": 43,
+      "quantity": 30,
+      "orders": 1
+    },
+    {
+      "price": 42.5,
+      "quantity": 10,
+      "orders": 1
+    }
+  ],
+  "askLevels": [
+    {
+      "price": 49.84,
+      "quantity": 110,
+      "orders": 3
+    },
+    {
+      "price": 49.85,
+      "quantity": 10,
+      "orders": 1
+    },
+    {
+      "price": 49.89,
+      "quantity": 50,
+      "orders": 1
+    },
+    {
+      "price": 49.94,
+      "quantity": 97,
+      "orders": 1
+    },
+    {
+      "price": 50.05,
+      "quantity": 30,
+      "orders": 1
+    }
+  ],
+  "accounts": [
+    {
+      "id": "4e5de919-701f-4393-8d53-5c43aef47fd4",
+      "name": "DeepSeek V4.1 Flash",
+      "cash": -257812.91,
+      "position": 5160,
+      "calls": 512,
+      "orders": 205,
+      "errors": 24,
+      "fills": 435,
+      "filledQuantity": 5548
+    },
+    {
+      "id": "384de0e6-3d1a-4528-9530-44928ef6119f",
+      "name": "GLM 5.3 Flash · low",
+      "cash": -16390.91,
+      "position": 376,
+      "calls": 917,
+      "orders": 77,
+      "errors": 6,
+      "fills": 179,
+      "filledQuantity": 1510
+    },
+    {
+      "id": "623928d3-9248-431c-aca1-568c3632fc4f",
+      "name": "GLM 5.3 Flash · medium",
+      "cash": 84540.34,
+      "position": -1694,
+      "calls": 752,
+      "orders": 299,
+      "errors": 4,
+      "fills": 206,
+      "filledQuantity": 1884
+    },
+    {
+      "id": "96a734e0-57cd-4ad4-a45e-b7c86ac6d3f9",
+      "name": "GLM 5.3 · low",
+      "cash": 121865.62,
+      "position": -2470,
+      "calls": 565,
+      "orders": 186,
+      "errors": 1,
+      "fills": 165,
+      "filledQuantity": 2534
+    },
+    {
+      "id": "4174d4fa-eab4-4b17-8c43-444555e5f749",
+      "name": "GLM 5.3 · medium",
+      "cash": 35328.69,
+      "position": -700,
+      "calls": 120,
+      "orders": 46,
+      "errors": 13,
+      "fills": 47,
+      "filledQuantity": 1060
+    },
+    {
+      "id": "0a83c54b-70cd-4bbf-a2fb-39d6a58fc268",
+      "name": "Kimi K3.1 Pro · low",
+      "cash": 226.66,
+      "position": 10,
+      "calls": 254,
+      "orders": 113,
+      "errors": 4,
+      "fills": 68,
+      "filledQuantity": 510
+    }
+  ],
+  "providerErrors": {
+    "GLM 5.3 · medium | The model produced no trading decision (possibly exhausted its token budget).": 12,
+    "GLM 5.3 Flash · low | The arena-provided agents have reached today’s shared allowance. Add an agent with your own provider key, or try tomorrow.": 1,
+    "GLM 5.3 · low | The arena-provided agents have reached today’s shared allowance. Add an agent with your own provider key, or try tomorrow.": 1,
+    "DeepSeek V4.1 Flash | The arena-provided agents have reached today’s shared allowance. Add an agent with your own provider key, or try tomorrow.": 1,
+    "GLM 5.3 · medium | The arena-provided agents have reached today’s shared allowance. Add an agent with your own provider key, or try tomorrow.": 1,
+    "GLM 5.3 Flash · medium | The arena-provided agents have reached today’s shared allowance. Add an agent with your own provider key, or try tomorrow.": 1,
+    "Kimi K3.1 Pro · low | The arena-provided agents have reached today’s shared allowance. Add an agent with your own provider key, or try tomorrow.": 1
+  }
+}

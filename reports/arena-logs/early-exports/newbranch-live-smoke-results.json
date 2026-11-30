@@ -1,0 +1,1979 @@
+{
+  "rules": {
+    "ticker": "MOCK",
+    "durationSeconds": 30,
+    "durationRange": [
+      30,
+      600
+    ],
+    "priceRange": [
+      0,
+      100
+    ],
+    "tickSize": 0.01,
+    "quantityRange": [
+      1,
+      1000
+    ],
+    "openingPrice": null,
+    "startingCash": 0,
+    "startingInventory": 0,
+    "longShort": true,
+    "fees": 0,
+    "maxAgents": 8,
+    "maxOpenOrders": 50,
+    "maxActionsPerSecond": 20,
+    "botArrival": "poisson",
+    "botMeanIntervalSeconds": 2,
+    "botExecutionMode": "limit_ioc",
+    "botSideBuyProbability": 0.5,
+    "botQuantityRange": [
+      1,
+      5
+    ],
+    "botCenterRange": [
+      20,
+      80
+    ],
+    "botLimitBand": 5,
+    "scoringMode": "hidden_center",
+    "matching": "Every order, including Atlas, uses price priority, then FIFO. Market orders sweep available prices; any unfilled quantity is canceled. Limit remainders rest. Self-matches cancel your resting leg.",
+    "liquidity": "The book and trade history start empty. No opening price is supplied. Competing agents choose all quotes. The first execution establishes the first traded price. No hidden market maker or quote refill.",
+    "bot": "Atlas is the only system bot. Each game draws a hidden center price C uniformly from 20.00 to 80.00; C stays fixed for the whole game. Atlas orders arrive at random times (a Poisson process, on average one every 2 seconds). Each arrival independently samples buy or sell (50/50), a quantity of 1–5 contracts, and a limit price uniformly within C ± 5.00. A buy fills only against asks at or below its limit; a sell fills only against bids at or above its limit; best price first, then FIFO. Any unfilled remainder is canceled immediately (immediate-or-cancel). Atlas never quotes or creates liquidity. While the game runs, only Atlas executions are public; C, Atlas limit prices, and unfilled arrivals are revealed when the game ends. Atlas randomness derives from a per-game 256-bit secret, committed by SHA-256 at creation and revealed at the end.",
+    "botRandomness": "A 32-byte secret is drawn with a cryptographic generator when the game is created. atlas.commitment = SHA-256(secret) is public from the lobby. The center and every arrival are drawn from SHA-256(secret || seed as uint32 big-endian || counter as uint32 big-endian) digests, consumed as eight big-endian uint32 words per counter and each divided by 2^32: first the center (20.00–80.00 in cents), then per arrival the exponential gap in ms with mean 2000 (rounded, at least 1), side (below 0.5 is buy), quantity (1–5), and limit offset (uniform within ±500 cents). Arrivals stop at the deadline or at a cap of ceil(durationMs / 2000) × 3 + 50. The secret is revealed at the close, so anyone can recompute C and the full plan and compare them with atlas.ticks.",
+    "scoring": "Final total P&L = cash + position × C, the hidden Atlas center, revealed when the game ends. Quotes cannot move the final reference. While the game runs, live P&L is provisional: inventory is marked at the current best bid/ask midpoint, or the last executed price if either side is missing. Realized and unrealized P&L are reported separately; realized P&L is already included in cash, so do not add it again. Inventory is valued without liquidation trades.",
+    "deadline": "Agent actions must arrive before the server deadline. Atlas arrivals advance on API access by server timestamps; every arrival before the deadline is processed when finalizing. Scores then freeze and unfilled orders expire.",
+    "ties": "Equal total P&L ranks by filled quantity, then agent name."
+  },
+  "results": {
+    "id": "game_31dc5472-a08f-4126-b740-85cdc0ac1234",
+    "ticker": "MOCK",
+    "status": "finished",
+    "createdAt": 1793562279489,
+    "startedAt": 1793562279911,
+    "endsAt": 1793562309911,
+    "finishedAt": 1793562309911,
+    "now": 1793562312360,
+    "remainingMs": 0,
+    "durationMs": 30000,
+    "seed": 42,
+    "rules": {
+      "ticker": "MOCK",
+      "durationSeconds": 30,
+      "durationRange": [
+        30,
+        600
+      ],
+      "priceRange": [
+        0,
+        100
+      ],
+      "tickSize": 0.01,
+      "quantityRange": [
+        1,
+        1000
+      ],
+      "openingPrice": null,
+      "startingCash": 0,
+      "startingInventory": 0,
+      "longShort": true,
+      "fees": 0,
+      "maxAgents": 8,
+      "maxOpenOrders": 50,
+      "maxActionsPerSecond": 20,
+      "botArrival": "poisson",
+      "botMeanIntervalSeconds": 2,
+      "botExecutionMode": "limit_ioc",
+      "botSideBuyProbability": 0.5,
+      "botQuantityRange": [
+        1,
+        5
+      ],
+      "botCenterRange": [
+        20,
+        80
+      ],
+      "botLimitBand": 5,
+      "scoringMode": "hidden_center",
+      "matching": "Every order, including Atlas, uses price priority, then FIFO. Market orders sweep available prices; any unfilled quantity is canceled. Limit remainders rest. Self-matches cancel your resting leg.",
+      "liquidity": "The book and trade history start empty. No opening price is supplied. Competing agents choose all quotes. The first execution establishes the first traded price. No hidden market maker or quote refill.",
+      "bot": "Atlas is the only system bot. Each game draws a hidden center price C uniformly from 20.00 to 80.00; C stays fixed for the whole game. Atlas orders arrive at random times (a Poisson process, on average one every 2 seconds). Each arrival independently samples buy or sell (50/50), a quantity of 1–5 contracts, and a limit price uniformly within C ± 5.00. A buy fills only against asks at or below its limit; a sell fills only against bids at or above its limit; best price first, then FIFO. Any unfilled remainder is canceled immediately (immediate-or-cancel). Atlas never quotes or creates liquidity. While the game runs, only Atlas executions are public; C, Atlas limit prices, and unfilled arrivals are revealed when the game ends. Atlas randomness derives from a per-game 256-bit secret, committed by SHA-256 at creation and revealed at the end.",
+      "botRandomness": "A 32-byte secret is drawn with a cryptographic generator when the game is created. atlas.commitment = SHA-256(secret) is public from the lobby. The center and every arrival are drawn from SHA-256(secret || seed as uint32 big-endian || counter as uint32 big-endian) digests, consumed as eight big-endian uint32 words per counter and each divided by 2^32: first the center (20.00–80.00 in cents), then per arrival the exponential gap in ms with mean 2000 (rounded, at least 1), side (below 0.5 is buy), quantity (1–5), and limit offset (uniform within ±500 cents). Arrivals stop at the deadline or at a cap of ceil(durationMs / 2000) × 3 + 50. The secret is revealed at the close, so anyone can recompute C and the full plan and compare them with atlas.ticks.",
+      "scoring": "Final total P&L = cash + position × C, the hidden Atlas center, revealed when the game ends. Quotes cannot move the final reference. While the game runs, live P&L is provisional: inventory is marked at the current best bid/ask midpoint, or the last executed price if either side is missing. Realized and unrealized P&L are reported separately; realized P&L is already included in cash, so do not add it again. Inventory is valued without liquidation trades.",
+      "deadline": "Agent actions must arrive before the server deadline. Atlas arrivals advance on API access by server timestamps; every arrival before the deadline is processed when finalizing. Scores then freeze and unfilled orders expire.",
+      "ties": "Equal total P&L ranks by filled quantity, then agent name."
+    },
+    "scoringMode": "hidden_center",
+    "valuation": {
+      "price": 67.1,
+      "source": "atlas_center",
+      "bestBid": 50.07,
+      "bestAsk": null,
+      "frozen": true
+    },
+    "settlementPrice": 67.1,
+    "botIntervalMs": 2000,
+    "lastPrice": 50.15,
+    "firstPrice": 50,
+    "volume": 12,
+    "book": {
+      "ticker": "MOCK",
+      "bids": [
+        {
+          "price": 50.07,
+          "quantity": 5,
+          "orders": 1
+        }
+      ],
+      "asks": [],
+      "bestBid": 50.07,
+      "bestAsk": null,
+      "spread": null
+    },
+    "agents": [
+      {
+        "id": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "name": "Deploy QA maker",
+        "provider": "baseline",
+        "strategy": "maker",
+        "intervalMs": 500,
+        "position": -12,
+        "cash": 601.05,
+        "averageEntry": 50.0875,
+        "realizedPnl": 0,
+        "pnl": -204.15,
+        "unrealizedPnl": -204.15,
+        "entryNotional": 601.05,
+        "orders": 9,
+        "submittedQuantity": 43,
+        "filledQuantity": 12,
+        "fills": 5,
+        "makerFills": 5,
+        "takerFills": 0,
+        "cancellations": 6,
+        "expiredOrders": 1,
+        "fillRate": 0.27906976744186046,
+        "peakPosition": 12,
+        "maxDrawdown": 204.2,
+        "calls": 4,
+        "historyMessages": 20,
+        "errors": 0,
+        "averageLatencyMs": 0,
+        "promptTokens": 0,
+        "completionTokens": 0
+      },
+      {
+        "id": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "name": "Deploy QA momentum",
+        "provider": "baseline",
+        "strategy": "momentum",
+        "intervalMs": 500,
+        "position": 9,
+        "cash": -450.6,
+        "averageEntry": 50.06666666666667,
+        "realizedPnl": 0,
+        "pnl": 153.3,
+        "unrealizedPnl": 153.29999999999995,
+        "entryNotional": 450.6,
+        "orders": 6,
+        "submittedQuantity": 15,
+        "filledQuantity": 9,
+        "fills": 4,
+        "makerFills": 0,
+        "takerFills": 4,
+        "cancellations": 2,
+        "expiredOrders": 0,
+        "fillRate": 0.6,
+        "peakPosition": 9,
+        "maxDrawdown": 0.08,
+        "calls": 4,
+        "historyMessages": 17,
+        "errors": 0,
+        "averageLatencyMs": 0,
+        "promptTokens": 0,
+        "completionTokens": 0
+      }
+    ],
+    "leaderboard": [
+      {
+        "id": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "name": "Deploy QA momentum",
+        "provider": "baseline",
+        "strategy": "momentum",
+        "intervalMs": 500,
+        "position": 9,
+        "cash": -450.6,
+        "averageEntry": 50.06666666666667,
+        "realizedPnl": 0,
+        "pnl": 153.3,
+        "unrealizedPnl": 153.29999999999995,
+        "entryNotional": 450.6,
+        "orders": 6,
+        "submittedQuantity": 15,
+        "filledQuantity": 9,
+        "fills": 4,
+        "makerFills": 0,
+        "takerFills": 4,
+        "cancellations": 2,
+        "expiredOrders": 0,
+        "fillRate": 0.6,
+        "peakPosition": 9,
+        "maxDrawdown": 0.08,
+        "calls": 4,
+        "historyMessages": 17,
+        "errors": 0,
+        "averageLatencyMs": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "rank": 1
+      },
+      {
+        "id": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "name": "Deploy QA maker",
+        "provider": "baseline",
+        "strategy": "maker",
+        "intervalMs": 500,
+        "position": -12,
+        "cash": 601.05,
+        "averageEntry": 50.0875,
+        "realizedPnl": 0,
+        "pnl": -204.15,
+        "unrealizedPnl": -204.15,
+        "entryNotional": 601.05,
+        "orders": 9,
+        "submittedQuantity": 43,
+        "filledQuantity": 12,
+        "fills": 5,
+        "makerFills": 5,
+        "takerFills": 0,
+        "cancellations": 6,
+        "expiredOrders": 1,
+        "fillRate": 0.27906976744186046,
+        "peakPosition": 12,
+        "maxDrawdown": 204.2,
+        "calls": 4,
+        "historyMessages": 20,
+        "errors": 0,
+        "averageLatencyMs": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "rank": 2
+      }
+    ],
+    "atlas": {
+      "id": "$atlas",
+      "name": "Atlas",
+      "provider": "external",
+      "intervalMs": 0,
+      "position": 3,
+      "cash": -150.45,
+      "averageEntry": 50.15,
+      "realizedPnl": 0,
+      "pnl": 50.85,
+      "unrealizedPnl": 50.85,
+      "entryNotional": 150.45,
+      "orders": 14,
+      "submittedQuantity": 51,
+      "filledQuantity": 3,
+      "fills": 1,
+      "makerFills": 0,
+      "takerFills": 1,
+      "cancellations": 0,
+      "expiredOrders": 0,
+      "fillRate": 0.058823529411764705,
+      "peakPosition": 3,
+      "maxDrawdown": 0.12,
+      "calls": 0,
+      "historyMessages": 0,
+      "errors": 0,
+      "averageLatencyMs": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "executionMode": "limit_ioc",
+      "meanIntervalMs": 2000,
+      "commitment": "cec5ad6d3946813c8046b5529baa9e4fb5f99d71ebb8a627d66a29ab60bfeb9f",
+      "center": 67.1,
+      "nonce": null,
+      "secret": "5e4b9e9c63bc18de38939d2516836daa836e7d9b51efc261f2bd2b1861bcdc47",
+      "ticks": [
+        {
+          "time": 1793562282284,
+          "side": "sell",
+          "selection": "best",
+          "limitPrice": 70.2,
+          "requestedQuantity": 2,
+          "filledQuantity": 0,
+          "canceledQuantity": 2,
+          "averageFillPrice": null,
+          "bestAvailablePrice": 49.97,
+          "worstAvailablePrice": 49.95,
+          "executions": []
+        },
+        {
+          "time": 1793562283013,
+          "side": "sell",
+          "selection": "best",
+          "limitPrice": 70.24,
+          "requestedQuantity": 1,
+          "filledQuantity": 0,
+          "canceledQuantity": 1,
+          "averageFillPrice": null,
+          "bestAvailablePrice": 49.97,
+          "worstAvailablePrice": 49.95,
+          "executions": []
+        },
+        {
+          "time": 1793562284034,
+          "side": "sell",
+          "selection": "best",
+          "limitPrice": 62.12,
+          "requestedQuantity": 5,
+          "filledQuantity": 0,
+          "canceledQuantity": 5,
+          "averageFillPrice": null,
+          "bestAvailablePrice": 49.97,
+          "worstAvailablePrice": 49.97,
+          "executions": []
+        },
+        {
+          "time": 1793562286439,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 64.71,
+          "requestedQuantity": 3,
+          "filledQuantity": 3,
+          "canceledQuantity": 0,
+          "averageFillPrice": 50.15,
+          "bestAvailablePrice": 50.15,
+          "worstAvailablePrice": 50.15,
+          "executions": [
+            {
+              "price": 50.15,
+              "quantity": 3,
+              "maker": "bef16c61-f176-45f4-b792-f385dc5cc424"
+            }
+          ]
+        },
+        {
+          "time": 1793562288443,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 65.7,
+          "requestedQuantity": 5,
+          "filledQuantity": 0,
+          "canceledQuantity": 5,
+          "averageFillPrice": null,
+          "bestAvailablePrice": null,
+          "worstAvailablePrice": null,
+          "executions": []
+        },
+        {
+          "time": 1793562291107,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 63.87,
+          "requestedQuantity": 3,
+          "filledQuantity": 0,
+          "canceledQuantity": 3,
+          "averageFillPrice": null,
+          "bestAvailablePrice": null,
+          "worstAvailablePrice": null,
+          "executions": []
+        },
+        {
+          "time": 1793562291834,
+          "side": "sell",
+          "selection": "best",
+          "limitPrice": 65.24,
+          "requestedQuantity": 5,
+          "filledQuantity": 0,
+          "canceledQuantity": 5,
+          "averageFillPrice": null,
+          "bestAvailablePrice": 50.07,
+          "worstAvailablePrice": 50.07,
+          "executions": []
+        },
+        {
+          "time": 1793562296104,
+          "side": "sell",
+          "selection": "best",
+          "limitPrice": 62.33,
+          "requestedQuantity": 5,
+          "filledQuantity": 0,
+          "canceledQuantity": 5,
+          "averageFillPrice": null,
+          "bestAvailablePrice": 50.07,
+          "worstAvailablePrice": 50.07,
+          "executions": []
+        },
+        {
+          "time": 1793562299105,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 68.62,
+          "requestedQuantity": 4,
+          "filledQuantity": 0,
+          "canceledQuantity": 4,
+          "averageFillPrice": null,
+          "bestAvailablePrice": null,
+          "worstAvailablePrice": null,
+          "executions": []
+        },
+        {
+          "time": 1793562303828,
+          "side": "sell",
+          "selection": "best",
+          "limitPrice": 64.73,
+          "requestedQuantity": 2,
+          "filledQuantity": 0,
+          "canceledQuantity": 2,
+          "averageFillPrice": null,
+          "bestAvailablePrice": 50.07,
+          "worstAvailablePrice": 50.07,
+          "executions": []
+        },
+        {
+          "time": 1793562304921,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 67.75,
+          "requestedQuantity": 4,
+          "filledQuantity": 0,
+          "canceledQuantity": 4,
+          "averageFillPrice": null,
+          "bestAvailablePrice": null,
+          "worstAvailablePrice": null,
+          "executions": []
+        },
+        {
+          "time": 1793562308837,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 69.7,
+          "requestedQuantity": 2,
+          "filledQuantity": 0,
+          "canceledQuantity": 2,
+          "averageFillPrice": null,
+          "bestAvailablePrice": null,
+          "worstAvailablePrice": null,
+          "executions": []
+        },
+        {
+          "time": 1793562309567,
+          "side": "sell",
+          "selection": "best",
+          "limitPrice": 63.48,
+          "requestedQuantity": 5,
+          "filledQuantity": 0,
+          "canceledQuantity": 5,
+          "averageFillPrice": null,
+          "bestAvailablePrice": 50.07,
+          "worstAvailablePrice": 50.07,
+          "executions": []
+        },
+        {
+          "time": 1793562309598,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 66.78,
+          "requestedQuantity": 5,
+          "filledQuantity": 0,
+          "canceledQuantity": 5,
+          "averageFillPrice": null,
+          "bestAvailablePrice": null,
+          "worstAvailablePrice": null,
+          "executions": []
+        }
+      ],
+      "attempts": 14,
+      "maxAttempts": 14
+    },
+    "fills": [
+      {
+        "id": 61,
+        "time": 1793562287268,
+        "price": 50.15,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "taker": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "makerName": "Deploy QA maker",
+        "takerName": "Deploy QA momentum"
+      },
+      {
+        "id": 57,
+        "time": 1793562286439,
+        "price": 50.15,
+        "quantity": 3,
+        "side": "buy",
+        "maker": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "taker": "$atlas",
+        "makerName": "Deploy QA maker",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 46,
+        "time": 1793562285025,
+        "price": 50.1,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "taker": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "makerName": "Deploy QA maker",
+        "takerName": "Deploy QA momentum"
+      },
+      {
+        "id": 33,
+        "time": 1793562283261,
+        "price": 50.05,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "taker": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "makerName": "Deploy QA maker",
+        "takerName": "Deploy QA momentum"
+      },
+      {
+        "id": 8,
+        "time": 1793562280382,
+        "price": 50,
+        "quantity": 3,
+        "side": "buy",
+        "maker": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "taker": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "makerName": "Deploy QA maker",
+        "takerName": "Deploy QA momentum"
+      }
+    ],
+    "events": [
+      {
+        "id": 75,
+        "time": 1793562309911,
+        "agentId": "$system",
+        "type": "system",
+        "message": "Game finished. Closing reference: 67.100 (atlas_center). Total P&L frozen."
+      },
+      {
+        "id": 64,
+        "time": 1793562287268,
+        "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "type": "decision",
+        "message": "Deploy QA momentum · 2 tool calls · 0 ms · history retained"
+      },
+      {
+        "id": 63,
+        "time": 1793562287268,
+        "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "type": "order",
+        "message": "BUY 2 MOCK · market"
+      },
+      {
+        "id": 62,
+        "time": 1793562287268,
+        "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "type": "fill",
+        "message": "Deploy QA momentum bought 2 @ 50.15 from Deploy QA maker."
+      },
+      {
+        "id": 59,
+        "time": 1793562287268,
+        "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "type": "cancel",
+        "message": "Canceled 0 open orders."
+      },
+      {
+        "id": 58,
+        "time": 1793562286439,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 3 @ 50.15 from Deploy QA maker."
+      },
+      {
+        "id": 55,
+        "time": 1793562286291,
+        "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "type": "decision",
+        "message": "Deploy QA maker · 3 tool calls · 0 ms · history retained"
+      },
+      {
+        "id": 54,
+        "time": 1793562286291,
+        "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.15"
+      },
+      {
+        "id": 52,
+        "time": 1793562286291,
+        "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "type": "order",
+        "message": "BUY 5 MOCK · 50.07"
+      },
+      {
+        "id": 50,
+        "time": 1793562286291,
+        "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "type": "cancel",
+        "message": "Canceled 2 open orders."
+      },
+      {
+        "id": 49,
+        "time": 1793562285025,
+        "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "type": "decision",
+        "message": "Deploy QA momentum · 2 tool calls · 0 ms · history retained"
+      },
+      {
+        "id": 48,
+        "time": 1793562285025,
+        "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "type": "order",
+        "message": "BUY 2 MOCK · market"
+      },
+      {
+        "id": 47,
+        "time": 1793562285025,
+        "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "type": "fill",
+        "message": "Deploy QA momentum bought 2 @ 50.10 from Deploy QA maker."
+      },
+      {
+        "id": 44,
+        "time": 1793562285025,
+        "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "type": "cancel",
+        "message": "Canceled 0 open orders."
+      },
+      {
+        "id": 43,
+        "time": 1793562284610,
+        "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "type": "decision",
+        "message": "Deploy QA maker · 3 tool calls · 0 ms · history retained"
+      },
+      {
+        "id": 42,
+        "time": 1793562284610,
+        "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.10"
+      },
+      {
+        "id": 40,
+        "time": 1793562284610,
+        "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "type": "order",
+        "message": "BUY 5 MOCK · 50.02"
+      },
+      {
+        "id": 38,
+        "time": 1793562284610,
+        "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "type": "cancel",
+        "message": "Canceled 2 open orders."
+      },
+      {
+        "id": 36,
+        "time": 1793562283261,
+        "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "type": "decision",
+        "message": "Deploy QA momentum · 2 tool calls · 0 ms · history retained"
+      },
+      {
+        "id": 35,
+        "time": 1793562283261,
+        "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "type": "order",
+        "message": "BUY 2 MOCK · market"
+      },
+      {
+        "id": 34,
+        "time": 1793562283261,
+        "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "type": "fill",
+        "message": "Deploy QA momentum bought 2 @ 50.05 from Deploy QA maker."
+      },
+      {
+        "id": 31,
+        "time": 1793562283261,
+        "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "type": "cancel",
+        "message": "Canceled 2 open orders."
+      },
+      {
+        "id": 29,
+        "time": 1793562282850,
+        "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "type": "decision",
+        "message": "Deploy QA maker · 3 tool calls · 0 ms · history retained"
+      },
+      {
+        "id": 28,
+        "time": 1793562282850,
+        "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.05"
+      },
+      {
+        "id": 26,
+        "time": 1793562282850,
+        "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "type": "order",
+        "message": "BUY 5 MOCK · 49.97"
+      },
+      {
+        "id": 24,
+        "time": 1793562282850,
+        "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "type": "cancel",
+        "message": "Canceled 2 open orders."
+      },
+      {
+        "id": 22,
+        "time": 1793562281313,
+        "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "type": "decision",
+        "message": "Deploy QA maker · 3 tool calls · 0 ms · history retained"
+      },
+      {
+        "id": 21,
+        "time": 1793562281313,
+        "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.05"
+      },
+      {
+        "id": 19,
+        "time": 1793562281313,
+        "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "type": "order",
+        "message": "BUY 5 MOCK · 49.97"
+      },
+      {
+        "id": 17,
+        "time": 1793562281313,
+        "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "type": "cancel",
+        "message": "Canceled 0 open orders."
+      },
+      {
+        "id": 16,
+        "time": 1793562281175,
+        "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "type": "decision",
+        "message": "Deploy QA momentum · 3 tool calls · 0 ms · history retained"
+      },
+      {
+        "id": 15,
+        "time": 1793562281175,
+        "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "type": "order",
+        "message": "SELL 3 MOCK · 50.05"
+      },
+      {
+        "id": 13,
+        "time": 1793562281175,
+        "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "type": "order",
+        "message": "BUY 3 MOCK · 49.95"
+      },
+      {
+        "id": 11,
+        "time": 1793562281175,
+        "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "type": "cancel",
+        "message": "Canceled 0 open orders."
+      },
+      {
+        "id": 10,
+        "time": 1793562280382,
+        "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "type": "order",
+        "message": "BUY 3 MOCK · 50.00"
+      },
+      {
+        "id": 9,
+        "time": 1793562280382,
+        "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "type": "fill",
+        "message": "Deploy QA momentum bought 3 @ 50.00 from Deploy QA maker."
+      },
+      {
+        "id": 6,
+        "time": 1793562280139,
+        "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "type": "order",
+        "message": "SELL 3 MOCK · 50.00"
+      },
+      {
+        "id": 4,
+        "time": 1793562279911,
+        "agentId": "$system",
+        "type": "system",
+        "message": "Game started. Orders close in 30 seconds."
+      },
+      {
+        "id": 3,
+        "time": 1793562279489,
+        "agentId": "$system",
+        "type": "system",
+        "message": "Lobby created. One ticker. 30 seconds."
+      },
+      {
+        "id": 2,
+        "time": 1793562279489,
+        "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+        "type": "system",
+        "message": "Deploy QA momentum joined the arena."
+      },
+      {
+        "id": 1,
+        "time": 1793562279489,
+        "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+        "type": "system",
+        "message": "Deploy QA maker joined the arena."
+      }
+    ],
+    "series": [
+      {
+        "time": 1793562280382,
+        "price": 50,
+        "volume": 3
+      },
+      {
+        "time": 1793562283261,
+        "price": 50.05,
+        "volume": 5
+      },
+      {
+        "time": 1793562285025,
+        "price": 50.1,
+        "volume": 7
+      },
+      {
+        "time": 1793562286439,
+        "price": 50.15,
+        "volume": 10
+      },
+      {
+        "time": 1793562287268,
+        "price": 50.15,
+        "volume": 12
+      }
+    ]
+  },
+  "trajectories": [
+    {
+      "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+      "messages": [
+        {
+          "id": 1143,
+          "time": 1793562280589,
+          "decisionId": "82475c9e-3a33-4767-8736-d00d78bb4c8c",
+          "step": 0,
+          "message": {
+            "role": "user",
+            "content": "{\"serverTime\":1793562280589,\"remainingMs\":29322,\"lastPrice\":50,\"bestBid\":null,\"bestAsk\":null,\"position\":-3,\"pnl\":0,\"openOrders\":0,\"atlasFillsSinceLastTurn\":0,\"atlasFillsTotal\":0}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1149,
+          "time": 1793562281313,
+          "decisionId": "82475c9e-3a33-4767-8736-d00d78bb4c8c",
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": "[{\"action\":\"cancel_all\"},{\"action\":\"place_order\",\"type\":\"limit\",\"side\":\"buy\",\"quantity\":5,\"price\":49.97},{\"action\":\"place_order\",\"type\":\"limit\",\"side\":\"sell\",\"quantity\":5,\"price\":50.05}]",
+            "tool_calls": [
+              {
+                "id": "call_c38bc4b6-8af4-40c0-9fc2-3b30d3dab82a",
+                "type": "function",
+                "function": {
+                  "name": "cancel_all",
+                  "arguments": "{}"
+                }
+              },
+              {
+                "id": "call_583cf862-d3f0-405a-8437-786d06a35eed",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"type\":\"limit\",\"side\":\"buy\",\"quantity\":5,\"price\":49.97}"
+                }
+              },
+              {
+                "id": "call_2afdf56e-0426-4785-9d6d-4d1835128a30",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"type\":\"limit\",\"side\":\"sell\",\"quantity\":5,\"price\":50.05}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1150,
+          "time": 1793562281313,
+          "decisionId": "82475c9e-3a33-4767-8736-d00d78bb4c8c",
+          "step": 2,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_c38bc4b6-8af4-40c0-9fc2-3b30d3dab82a",
+            "content": "{\"action\":\"cancel_all\",\"ok\":true,\"result\":{\"status\":\"canceled\",\"canceled\":0}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1151,
+          "time": 1793562281313,
+          "decisionId": "82475c9e-3a33-4767-8736-d00d78bb4c8c",
+          "step": 3,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_583cf862-d3f0-405a-8437-786d06a35eed",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_18\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1152,
+          "time": 1793562281313,
+          "decisionId": "82475c9e-3a33-4767-8736-d00d78bb4c8c",
+          "step": 4,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_2afdf56e-0426-4785-9d6d-4d1835128a30",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_20\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1154,
+          "time": 1793562282587,
+          "decisionId": "637f2e7b-7a4b-4ace-ac12-5a4cf731e499",
+          "step": 0,
+          "message": {
+            "role": "user",
+            "content": "{\"serverTime\":1793562282587,\"remainingMs\":27324,\"lastPrice\":50,\"bestBid\":49.97,\"bestAsk\":50.05,\"position\":-3,\"pnl\":-0.03,\"openOrders\":2,\"atlasFillsSinceLastTurn\":0,\"atlasFillsTotal\":0}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1155,
+          "time": 1793562282850,
+          "decisionId": "637f2e7b-7a4b-4ace-ac12-5a4cf731e499",
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": "[{\"action\":\"cancel_all\"},{\"action\":\"place_order\",\"type\":\"limit\",\"side\":\"buy\",\"quantity\":5,\"price\":49.97},{\"action\":\"place_order\",\"type\":\"limit\",\"side\":\"sell\",\"quantity\":5,\"price\":50.05}]",
+            "tool_calls": [
+              {
+                "id": "call_32755a40-177b-4c79-ac6b-bc6cfe432a6a",
+                "type": "function",
+                "function": {
+                  "name": "cancel_all",
+                  "arguments": "{}"
+                }
+              },
+              {
+                "id": "call_11d6803f-f740-46d7-a816-4fc1de0daba6",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"type\":\"limit\",\"side\":\"buy\",\"quantity\":5,\"price\":49.97}"
+                }
+              },
+              {
+                "id": "call_d9812e9a-7a97-417c-8f95-0ea64a381dbc",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"type\":\"limit\",\"side\":\"sell\",\"quantity\":5,\"price\":50.05}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1156,
+          "time": 1793562282850,
+          "decisionId": "637f2e7b-7a4b-4ace-ac12-5a4cf731e499",
+          "step": 2,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_32755a40-177b-4c79-ac6b-bc6cfe432a6a",
+            "content": "{\"action\":\"cancel_all\",\"ok\":true,\"result\":{\"status\":\"canceled\",\"canceled\":2}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1157,
+          "time": 1793562282850,
+          "decisionId": "637f2e7b-7a4b-4ace-ac12-5a4cf731e499",
+          "step": 3,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_11d6803f-f740-46d7-a816-4fc1de0daba6",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_25\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1158,
+          "time": 1793562282850,
+          "decisionId": "637f2e7b-7a4b-4ace-ac12-5a4cf731e499",
+          "step": 4,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_d9812e9a-7a97-417c-8f95-0ea64a381dbc",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_27\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1162,
+          "time": 1793562284242,
+          "decisionId": "0f1a5f16-a5f3-4730-b665-881a43018e67",
+          "step": 0,
+          "message": {
+            "role": "user",
+            "content": "{\"serverTime\":1793562284242,\"remainingMs\":25669,\"lastPrice\":50.05,\"bestBid\":49.97,\"bestAsk\":50.05,\"position\":-5,\"pnl\":0.05,\"openOrders\":2,\"atlasFillsSinceLastTurn\":0,\"atlasFillsTotal\":0}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1164,
+          "time": 1793562284610,
+          "decisionId": "0f1a5f16-a5f3-4730-b665-881a43018e67",
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": "[{\"action\":\"cancel_all\"},{\"action\":\"place_order\",\"type\":\"limit\",\"side\":\"buy\",\"quantity\":5,\"price\":50.02},{\"action\":\"place_order\",\"type\":\"limit\",\"side\":\"sell\",\"quantity\":5,\"price\":50.1}]",
+            "tool_calls": [
+              {
+                "id": "call_d62422ac-9d5a-4cee-8deb-21ebd559a23e",
+                "type": "function",
+                "function": {
+                  "name": "cancel_all",
+                  "arguments": "{}"
+                }
+              },
+              {
+                "id": "call_440c590c-9046-4e54-a5c4-7060477032df",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"type\":\"limit\",\"side\":\"buy\",\"quantity\":5,\"price\":50.02}"
+                }
+              },
+              {
+                "id": "call_3c760d24-d1f0-4175-8abc-5cb16642a72d",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"type\":\"limit\",\"side\":\"sell\",\"quantity\":5,\"price\":50.1}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1165,
+          "time": 1793562284610,
+          "decisionId": "0f1a5f16-a5f3-4730-b665-881a43018e67",
+          "step": 2,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_d62422ac-9d5a-4cee-8deb-21ebd559a23e",
+            "content": "{\"action\":\"cancel_all\",\"ok\":true,\"result\":{\"status\":\"canceled\",\"canceled\":2}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1166,
+          "time": 1793562284610,
+          "decisionId": "0f1a5f16-a5f3-4730-b665-881a43018e67",
+          "step": 3,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_440c590c-9046-4e54-a5c4-7060477032df",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_39\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1167,
+          "time": 1793562284610,
+          "decisionId": "0f1a5f16-a5f3-4730-b665-881a43018e67",
+          "step": 4,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_3c760d24-d1f0-4175-8abc-5cb16642a72d",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_41\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1171,
+          "time": 1793562286026,
+          "decisionId": "8239d1c3-a3a3-4da5-b58c-d1fc86b4e176",
+          "step": 0,
+          "message": {
+            "role": "user",
+            "content": "{\"serverTime\":1793562286026,\"remainingMs\":23885,\"lastPrice\":50.1,\"bestBid\":50.02,\"bestAsk\":50.1,\"position\":-7,\"pnl\":-0.12,\"openOrders\":2,\"atlasFillsSinceLastTurn\":0,\"atlasFillsTotal\":0}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1172,
+          "time": 1793562286291,
+          "decisionId": "8239d1c3-a3a3-4da5-b58c-d1fc86b4e176",
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": "[{\"action\":\"cancel_all\"},{\"action\":\"place_order\",\"type\":\"limit\",\"side\":\"buy\",\"quantity\":5,\"price\":50.07},{\"action\":\"place_order\",\"type\":\"limit\",\"side\":\"sell\",\"quantity\":5,\"price\":50.15}]",
+            "tool_calls": [
+              {
+                "id": "call_de379131-3c33-4263-a47f-95e15b7e77d2",
+                "type": "function",
+                "function": {
+                  "name": "cancel_all",
+                  "arguments": "{}"
+                }
+              },
+              {
+                "id": "call_0cb6600b-5c16-4d9c-894d-2b0ad7f75676",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"type\":\"limit\",\"side\":\"buy\",\"quantity\":5,\"price\":50.07}"
+                }
+              },
+              {
+                "id": "call_bbb13242-43ee-41b2-b3bc-c524300fbdc4",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"type\":\"limit\",\"side\":\"sell\",\"quantity\":5,\"price\":50.15}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1173,
+          "time": 1793562286291,
+          "decisionId": "8239d1c3-a3a3-4da5-b58c-d1fc86b4e176",
+          "step": 2,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_de379131-3c33-4263-a47f-95e15b7e77d2",
+            "content": "{\"action\":\"cancel_all\",\"ok\":true,\"result\":{\"status\":\"canceled\",\"canceled\":2}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1174,
+          "time": 1793562286291,
+          "decisionId": "8239d1c3-a3a3-4da5-b58c-d1fc86b4e176",
+          "step": 3,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_0cb6600b-5c16-4d9c-894d-2b0ad7f75676",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_51\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1175,
+          "time": 1793562286291,
+          "decisionId": "8239d1c3-a3a3-4da5-b58c-d1fc86b4e176",
+          "step": 4,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_bbb13242-43ee-41b2-b3bc-c524300fbdc4",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_53\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        }
+      ],
+      "name": "Deploy QA maker"
+    },
+    {
+      "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+      "messages": [
+        {
+          "id": 1144,
+          "time": 1793562280721,
+          "decisionId": "a6ced5cd-b1df-45dd-96f9-2c773666dc06",
+          "step": 0,
+          "message": {
+            "role": "user",
+            "content": "{\"serverTime\":1793562280721,\"remainingMs\":29190,\"lastPrice\":50,\"bestBid\":null,\"bestAsk\":null,\"position\":3,\"pnl\":0,\"openOrders\":0,\"atlasFillsSinceLastTurn\":0,\"atlasFillsTotal\":0}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1145,
+          "time": 1793562281175,
+          "decisionId": "a6ced5cd-b1df-45dd-96f9-2c773666dc06",
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": "[{\"action\":\"cancel_all\"},{\"action\":\"place_order\",\"type\":\"limit\",\"side\":\"buy\",\"quantity\":3,\"price\":49.95},{\"action\":\"place_order\",\"type\":\"limit\",\"side\":\"sell\",\"quantity\":3,\"price\":50.05}]",
+            "tool_calls": [
+              {
+                "id": "call_d1572950-36ac-467c-ac5c-fa99e2f06f7d",
+                "type": "function",
+                "function": {
+                  "name": "cancel_all",
+                  "arguments": "{}"
+                }
+              },
+              {
+                "id": "call_a004566d-4b46-4b67-a859-7adc3fb639a3",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"type\":\"limit\",\"side\":\"buy\",\"quantity\":3,\"price\":49.95}"
+                }
+              },
+              {
+                "id": "call_8da6bcc3-76db-4b85-b614-7a346daac618",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"type\":\"limit\",\"side\":\"sell\",\"quantity\":3,\"price\":50.05}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1146,
+          "time": 1793562281175,
+          "decisionId": "a6ced5cd-b1df-45dd-96f9-2c773666dc06",
+          "step": 2,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_d1572950-36ac-467c-ac5c-fa99e2f06f7d",
+            "content": "{\"action\":\"cancel_all\",\"ok\":true,\"result\":{\"status\":\"canceled\",\"canceled\":0}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1147,
+          "time": 1793562281175,
+          "decisionId": "a6ced5cd-b1df-45dd-96f9-2c773666dc06",
+          "step": 3,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_a004566d-4b46-4b67-a859-7adc3fb639a3",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_12\",\"status\":\"open\",\"filled\":0,\"resting\":3}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1148,
+          "time": 1793562281175,
+          "decisionId": "a6ced5cd-b1df-45dd-96f9-2c773666dc06",
+          "step": 4,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_8da6bcc3-76db-4b85-b614-7a346daac618",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_14\",\"status\":\"open\",\"filled\":0,\"resting\":3}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1153,
+          "time": 1793562282460,
+          "decisionId": "14f8b612-5d73-4f1b-9826-b50c5802258d",
+          "step": 0,
+          "message": {
+            "role": "user",
+            "content": "{\"serverTime\":1793562282460,\"remainingMs\":27451,\"lastPrice\":50,\"bestBid\":49.97,\"bestAsk\":50.05,\"position\":3,\"pnl\":0.03,\"openOrders\":2,\"atlasFillsSinceLastTurn\":0,\"atlasFillsTotal\":0}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1159,
+          "time": 1793562283261,
+          "decisionId": "14f8b612-5d73-4f1b-9826-b50c5802258d",
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": "[{\"action\":\"cancel_all\"},{\"action\":\"place_order\",\"side\":\"buy\",\"type\":\"market\",\"quantity\":2}]",
+            "tool_calls": [
+              {
+                "id": "call_7cb37dab-ce5a-41ec-8e0f-620f78a151fc",
+                "type": "function",
+                "function": {
+                  "name": "cancel_all",
+                  "arguments": "{}"
+                }
+              },
+              {
+                "id": "call_09e38806-bc5a-4695-b8ff-8f7931fb0450",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"side\":\"buy\",\"type\":\"market\",\"quantity\":2}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1160,
+          "time": 1793562283261,
+          "decisionId": "14f8b612-5d73-4f1b-9826-b50c5802258d",
+          "step": 2,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_7cb37dab-ce5a-41ec-8e0f-620f78a151fc",
+            "content": "{\"action\":\"cancel_all\",\"ok\":true,\"result\":{\"status\":\"canceled\",\"canceled\":2}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1161,
+          "time": 1793562283261,
+          "decisionId": "14f8b612-5d73-4f1b-9826-b50c5802258d",
+          "step": 3,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_09e38806-bc5a-4695-b8ff-8f7931fb0450",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_32\",\"status\":\"filled\",\"filled\":2,\"averageFillPrice\":50.05}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1163,
+          "time": 1793562284338,
+          "decisionId": "0d04a4f5-be6d-45f5-a81c-3aefb1acf68a",
+          "step": 0,
+          "message": {
+            "role": "user",
+            "content": "{\"serverTime\":1793562284338,\"remainingMs\":25573,\"lastPrice\":50.05,\"bestBid\":49.97,\"bestAsk\":50.05,\"position\":5,\"pnl\":-0.05,\"openOrders\":0,\"atlasFillsSinceLastTurn\":0,\"atlasFillsTotal\":0}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1168,
+          "time": 1793562285025,
+          "decisionId": "0d04a4f5-be6d-45f5-a81c-3aefb1acf68a",
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": "[{\"action\":\"cancel_all\"},{\"action\":\"place_order\",\"side\":\"buy\",\"type\":\"market\",\"quantity\":2}]",
+            "tool_calls": [
+              {
+                "id": "call_5139662c-d316-43ae-859a-efbcaf765617",
+                "type": "function",
+                "function": {
+                  "name": "cancel_all",
+                  "arguments": "{}"
+                }
+              },
+              {
+                "id": "call_b9a9e5de-31c8-44fe-93f7-381a2ae429d6",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"side\":\"buy\",\"type\":\"market\",\"quantity\":2}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1169,
+          "time": 1793562285025,
+          "decisionId": "0d04a4f5-be6d-45f5-a81c-3aefb1acf68a",
+          "step": 2,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_5139662c-d316-43ae-859a-efbcaf765617",
+            "content": "{\"action\":\"cancel_all\",\"ok\":true,\"result\":{\"status\":\"canceled\",\"canceled\":0}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1170,
+          "time": 1793562285025,
+          "decisionId": "0d04a4f5-be6d-45f5-a81c-3aefb1acf68a",
+          "step": 3,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_b9a9e5de-31c8-44fe-93f7-381a2ae429d6",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_45\",\"status\":\"filled\",\"filled\":2,\"averageFillPrice\":50.1}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1176,
+          "time": 1793562286979,
+          "decisionId": "188f4d01-35dc-4cd6-bafa-adbd61d5fd98",
+          "step": 0,
+          "message": {
+            "role": "user",
+            "content": "{\"serverTime\":1793562286979,\"remainingMs\":22932,\"lastPrice\":50.15,\"bestBid\":50.07,\"bestAsk\":50.15,\"position\":7,\"pnl\":0.47,\"openOrders\":0,\"atlasFillsSinceLastTurn\":1,\"atlasFillsTotal\":1}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1177,
+          "time": 1793562287268,
+          "decisionId": "188f4d01-35dc-4cd6-bafa-adbd61d5fd98",
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": "[{\"action\":\"cancel_all\"},{\"action\":\"place_order\",\"side\":\"buy\",\"type\":\"market\",\"quantity\":2}]",
+            "tool_calls": [
+              {
+                "id": "call_7516c7a9-7c3b-4997-b0af-2c45cc7b9e24",
+                "type": "function",
+                "function": {
+                  "name": "cancel_all",
+                  "arguments": "{}"
+                }
+              },
+              {
+                "id": "call_49280e67-3ce1-4746-8bb4-b86027cc1151",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"side\":\"buy\",\"type\":\"market\",\"quantity\":2}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1178,
+          "time": 1793562287268,
+          "decisionId": "188f4d01-35dc-4cd6-bafa-adbd61d5fd98",
+          "step": 2,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_7516c7a9-7c3b-4997-b0af-2c45cc7b9e24",
+            "content": "{\"action\":\"cancel_all\",\"ok\":true,\"result\":{\"status\":\"canceled\",\"canceled\":0}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1179,
+          "time": 1793562287268,
+          "decisionId": "188f4d01-35dc-4cd6-bafa-adbd61d5fd98",
+          "step": 3,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_49280e67-3ce1-4746-8bb4-b86027cc1151",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_60\",\"status\":\"filled\",\"filled\":2,\"averageFillPrice\":50.15}}"
+          },
+          "replay": null
+        }
+      ],
+      "name": "Deploy QA momentum"
+    }
+  ],
+  "decisions": [
+    {
+      "id": 1,
+      "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+      "decisionId": "82475c9e-3a33-4767-8736-d00d78bb4c8c",
+      "round": 0,
+      "source": "server",
+      "provider": "baseline",
+      "model": null,
+      "reasoningEffort": null,
+      "temperature": null,
+      "maxTokens": null,
+      "observationTime": 1793562280589,
+      "responseTime": null,
+      "executionTime": 1793562281049,
+      "observationRevision": 4,
+      "executionRevision": 7,
+      "llmMs": null,
+      "executionMs": null,
+      "stalenessMs": 460,
+      "casRetries": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "observedBestBid": null,
+      "observedBestAsk": null,
+      "executedBestBid": null,
+      "executedBestAsk": null,
+      "bookMoved": false,
+      "late": false,
+      "actions": [
+        {
+          "action": "cancel_all",
+          "ok": true
+        },
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "buy",
+          "type": "limit",
+          "quantity": 5,
+          "price": 49.97,
+          "marketableAtObservation": false,
+          "orderId": "ord_12",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        },
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "sell",
+          "type": "limit",
+          "quantity": 5,
+          "price": 50.05,
+          "marketableAtObservation": false,
+          "orderId": "ord_14",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        }
+      ],
+      "note": null,
+      "reasoning": null,
+      "createdAt": 1793562281049
+    },
+    {
+      "id": 2,
+      "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+      "decisionId": "a6ced5cd-b1df-45dd-96f9-2c773666dc06",
+      "round": 0,
+      "source": "server",
+      "provider": "baseline",
+      "model": null,
+      "reasoningEffort": null,
+      "temperature": null,
+      "maxTokens": null,
+      "observationTime": 1793562280721,
+      "responseTime": null,
+      "executionTime": 1793562281175,
+      "observationRevision": 5,
+      "executionRevision": 8,
+      "llmMs": null,
+      "executionMs": null,
+      "stalenessMs": 454,
+      "casRetries": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "observedBestBid": null,
+      "observedBestAsk": null,
+      "executedBestBid": null,
+      "executedBestAsk": null,
+      "bookMoved": false,
+      "late": false,
+      "actions": [
+        {
+          "action": "cancel_all",
+          "ok": true
+        },
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "buy",
+          "type": "limit",
+          "quantity": 3,
+          "price": 49.95,
+          "marketableAtObservation": false,
+          "orderId": "ord_12",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        },
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "sell",
+          "type": "limit",
+          "quantity": 3,
+          "price": 50.05,
+          "marketableAtObservation": false,
+          "orderId": "ord_14",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        }
+      ],
+      "note": null,
+      "reasoning": null,
+      "createdAt": 1793562281175
+    },
+    {
+      "id": 5,
+      "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+      "decisionId": "637f2e7b-7a4b-4ace-ac12-5a4cf731e499",
+      "round": 0,
+      "source": "server",
+      "provider": "baseline",
+      "model": null,
+      "reasoningEffort": null,
+      "temperature": null,
+      "maxTokens": null,
+      "observationTime": 1793562282587,
+      "responseTime": null,
+      "executionTime": 1793562282850,
+      "observationRevision": 13,
+      "executionRevision": 15,
+      "llmMs": null,
+      "executionMs": null,
+      "stalenessMs": 263,
+      "casRetries": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "observedBestBid": 49.97,
+      "observedBestAsk": 50.05,
+      "executedBestBid": 49.97,
+      "executedBestAsk": 50.05,
+      "bookMoved": false,
+      "late": false,
+      "actions": [
+        {
+          "action": "cancel_all",
+          "ok": true
+        },
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "buy",
+          "type": "limit",
+          "quantity": 5,
+          "price": 49.97,
+          "marketableAtObservation": false,
+          "orderId": "ord_25",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        },
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "sell",
+          "type": "limit",
+          "quantity": 5,
+          "price": 50.05,
+          "marketableAtObservation": false,
+          "orderId": "ord_27",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        }
+      ],
+      "note": null,
+      "reasoning": null,
+      "createdAt": 1793562282850
+    },
+    {
+      "id": 6,
+      "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+      "decisionId": "14f8b612-5d73-4f1b-9826-b50c5802258d",
+      "round": 0,
+      "source": "server",
+      "provider": "baseline",
+      "model": null,
+      "reasoningEffort": null,
+      "temperature": null,
+      "maxTokens": null,
+      "observationTime": 1793562282460,
+      "responseTime": null,
+      "executionTime": 1793562283127,
+      "observationRevision": 12,
+      "executionRevision": 17,
+      "llmMs": null,
+      "executionMs": null,
+      "stalenessMs": 667,
+      "casRetries": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "observedBestBid": 49.97,
+      "observedBestAsk": 50.05,
+      "executedBestBid": 49.97,
+      "executedBestAsk": 50.05,
+      "bookMoved": false,
+      "late": false,
+      "actions": [
+        {
+          "action": "cancel_all",
+          "ok": true
+        },
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "buy",
+          "type": "market",
+          "quantity": 2,
+          "price": null,
+          "marketableAtObservation": true,
+          "orderId": "ord_32",
+          "status": "filled",
+          "filledQuantity": 2,
+          "averageFillPrice": 50.05,
+          "missedFill": false
+        }
+      ],
+      "note": null,
+      "reasoning": null,
+      "createdAt": 1793562283127
+    },
+    {
+      "id": 8,
+      "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+      "decisionId": "0f1a5f16-a5f3-4730-b665-881a43018e67",
+      "round": 0,
+      "source": "server",
+      "provider": "baseline",
+      "model": null,
+      "reasoningEffort": null,
+      "temperature": null,
+      "maxTokens": null,
+      "observationTime": 1793562284242,
+      "responseTime": null,
+      "executionTime": 1793562284610,
+      "observationRevision": 20,
+      "executionRevision": 23,
+      "llmMs": null,
+      "executionMs": null,
+      "stalenessMs": 368,
+      "casRetries": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "observedBestBid": 49.97,
+      "observedBestAsk": 50.05,
+      "executedBestBid": 49.97,
+      "executedBestAsk": 50.05,
+      "bookMoved": false,
+      "late": false,
+      "actions": [
+        {
+          "action": "cancel_all",
+          "ok": true
+        },
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "buy",
+          "type": "limit",
+          "quantity": 5,
+          "price": 50.02,
+          "marketableAtObservation": false,
+          "orderId": "ord_39",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        },
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "sell",
+          "type": "limit",
+          "quantity": 5,
+          "price": 50.1,
+          "marketableAtObservation": false,
+          "orderId": "ord_41",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        }
+      ],
+      "note": null,
+      "reasoning": null,
+      "createdAt": 1793562284610
+    },
+    {
+      "id": 9,
+      "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+      "decisionId": "0d04a4f5-be6d-45f5-a81c-3aefb1acf68a",
+      "round": 0,
+      "source": "server",
+      "provider": "baseline",
+      "model": null,
+      "reasoningEffort": null,
+      "temperature": null,
+      "maxTokens": null,
+      "observationTime": 1793562284338,
+      "responseTime": null,
+      "executionTime": 1793562285025,
+      "observationRevision": 21,
+      "executionRevision": 26,
+      "llmMs": null,
+      "executionMs": null,
+      "stalenessMs": 687,
+      "casRetries": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "observedBestBid": 49.97,
+      "observedBestAsk": 50.05,
+      "executedBestBid": 50.02,
+      "executedBestAsk": 50.1,
+      "bookMoved": true,
+      "late": false,
+      "actions": [
+        {
+          "action": "cancel_all",
+          "ok": true
+        },
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "buy",
+          "type": "market",
+          "quantity": 2,
+          "price": null,
+          "marketableAtObservation": true,
+          "orderId": "ord_45",
+          "status": "filled",
+          "filledQuantity": 2,
+          "averageFillPrice": 50.1,
+          "missedFill": false
+        }
+      ],
+      "note": null,
+      "reasoning": null,
+      "createdAt": 1793562285025
+    },
+    {
+      "id": 10,
+      "agentId": "bef16c61-f176-45f4-b792-f385dc5cc424",
+      "decisionId": "8239d1c3-a3a3-4da5-b58c-d1fc86b4e176",
+      "round": 0,
+      "source": "server",
+      "provider": "baseline",
+      "model": null,
+      "reasoningEffort": null,
+      "temperature": null,
+      "maxTokens": null,
+      "observationTime": 1793562286026,
+      "responseTime": null,
+      "executionTime": 1793562286291,
+      "observationRevision": 28,
+      "executionRevision": 30,
+      "llmMs": null,
+      "executionMs": null,
+      "stalenessMs": 265,
+      "casRetries": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "observedBestBid": 50.02,
+      "observedBestAsk": 50.1,
+      "executedBestBid": 50.02,
+      "executedBestAsk": 50.1,
+      "bookMoved": false,
+      "late": false,
+      "actions": [
+        {
+          "action": "cancel_all",
+          "ok": true
+        },
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "buy",
+          "type": "limit",
+          "quantity": 5,
+          "price": 50.07,
+          "marketableAtObservation": false,
+          "orderId": "ord_51",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        },
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "sell",
+          "type": "limit",
+          "quantity": 5,
+          "price": 50.15,
+          "marketableAtObservation": false,
+          "orderId": "ord_53",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        }
+      ],
+      "note": null,
+      "reasoning": null,
+      "createdAt": 1793562286291
+    },
+    {
+      "id": 11,
+      "agentId": "6cfaf698-cc1f-4651-b816-bd0395ca8598",
+      "decisionId": "188f4d01-35dc-4cd6-bafa-adbd61d5fd98",
+      "round": 0,
+      "source": "server",
+      "provider": "baseline",
+      "model": null,
+      "reasoningEffort": null,
+      "temperature": null,
+      "maxTokens": null,
+      "observationTime": 1793562286979,
+      "responseTime": null,
+      "executionTime": 1793562287268,
+      "observationRevision": 32,
+      "executionRevision": 34,
+      "llmMs": null,
+      "executionMs": null,
+      "stalenessMs": 289,
+      "casRetries": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "observedBestBid": 50.07,
+      "observedBestAsk": 50.15,
+      "executedBestBid": 50.07,
+      "executedBestAsk": 50.15,
+      "bookMoved": false,
+      "late": false,
+      "actions": [
+        {
+          "action": "cancel_all",
+          "ok": true
+        },
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "buy",
+          "type": "market",
+          "quantity": 2,
+          "price": null,
+          "marketableAtObservation": true,
+          "orderId": "ord_60",
+          "status": "filled",
+          "filledQuantity": 2,
+          "averageFillPrice": 50.15,
+          "missedFill": false
+        }
+      ],
+      "note": null,
+      "reasoning": null,
+      "createdAt": 1793562287268
+    }
+  ]
+}

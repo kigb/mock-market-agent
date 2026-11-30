@@ -1,0 +1,15 @@
+{
+  "gameId": "game_78e0e647-7ef3-45de-951f-f5d550abe4a9",
+  "approvedTotalModelCalls": null,
+  "provider": "fireworks",
+  "authorizedAt": 1795745951301,
+  "fundedAtAuthorization": 958,
+  "initialPrivateCap": 3000,
+  "publicSiteDailyCap": 3000,
+  "accounting": "Private-game model call count limits removed with owner approval. Single uninterrupted ledger, original decision leases and real-time deadline. Public site unchanged.",
+  "continuationAt": 1795746507373,
+  "fundedAtContinuation": 2950,
+  "continuationErrors": {},
+  "completedAt": 1795747459054,
+  "finalFundedCalls": 6026
+}

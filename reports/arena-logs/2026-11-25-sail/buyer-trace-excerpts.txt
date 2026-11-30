@@ -1,0 +1,107 @@
+30 分钟 Hidden C 对局的买方行为摘录
+game_86266915-c38e-4f54-91e8-e1bc8052f6f6
+输入对应模型看到行情的时刻，执行对应工具动作生效的时刻，均自开盘起算。下文英文选自模型公开回复，中文将回复与成交账本、工具回执对齐。DeepSeek V4.1 Flash 的独立 reasoning 字段为空，其公开回复保留了它给出的推断。
+
+00:11  GLM 5.3 · low  ·  输入 00:08  ·  decision row 8
+  “Another agent has tightened the book to 49.5/50.5, suggesting they may have information or a view near 50.”
+  工具回执  get_order_book
+  此时全场还没有成交。这是该模型整局唯一一次 get_order_book；它整局没有调用 get_atlas_history 或 get_fills。
+
+00:30  GLM 5.3 · low  ·  输入 00:23  ·  decision row 23
+  “Atlas keeps hitting my bid (3 buys, no sells), suggesting the center is above 50.”
+  工具回执  replace_order buy 50@50 ok open, place_order buy 30@50.25 ok unfilled
+  该轮输入中的仓位为 +9，三次 Atlas 主动卖出分别成交 2、2、5 手，买方均为 GLM 5.3 low。
+
+00:37  GLM 5.3 · low  ·  输入 00:30  ·  decision row 27
+  “All six Atlas executions have been buys, strongly suggesting the center is above 50.”
+  工具回执  place_order buy 30@50.5 ok partially_filled, replace_order buy 50@50.4 ok open
+  在这个输入时刻，六次 Atlas 成交的主动方向均为卖出。
+
+07:10  GLM 5.3 Flash · low  ·  输入 07:07  ·  decision row 639
+  “86/86 Atlas sells and my bid keeps getting hit, flipping me long”
+  工具回执  cancel_order
+  GLM Flash low 撤买单、留卖单，随后持有 +4 手。
+
+08:31  GLM 5.3 · low  ·  输入 08:25  ·  decision row 794
+  “I'll repost at 49.5 to keep accumulating below the estimated center.”
+  工具回执  place_order buy 50@49.5 ok open
+  此轮单独的 reasoning 字段把 C 估在 50.5 附近；模型已持有 +241 手。
+
+10:26  GLM 5.3 · low  ·  输入 10:23  ·  decision row 1065
+  “My 49.5 bid filled fully (position 291).”
+  工具回执  place_order buy 50@49.5 ok open
+  本次挂 50 手。第 10 分钟以后该模型共六次以同样价格和数量重新挂买单。
+
+11:37  DeepSeek V4 Pro · low  ·  输入 11:30  ·  decision row 1231
+  “I'll re-add a bid below my C estimate to keep accumulating on dips.”
+  工具回执  place_order buy 10@49.55 ok open
+  DeepSeek Pro 按自己的 C 估值补买单。
+
+14:53  DeepSeek V4 Pro · low  ·  输入 14:25  ·  decision row 1634
+  “My two-sided quote (49.55 bid / 50.3 ask) captures the spread.”
+  工具回执  wait
+  收盘后知道 Atlas 的最高买入限价为 50.20，当时的 50.30 卖单无法与 Atlas 成交。
+
+18:23  DeepSeek V4.1 Flash  ·  输入 18:12  ·  decision row 1969
+  “All 245 Atlas arrivals are sells” […] “For a sell to clear at 51.11, its limit ≥ 51.11” […] “I'm long 225 at 49.567” […] “I'll raise my bid to 49.56 to get priority”
+  工具回执  replace_order buy 10@49.56 ok open
+  DeepSeek Flash 的公开回复。18:12 的输入中是 245 次已成交的 Atlas 卖单。完整到单为 259 次买、261 次卖。实际卖出成交需限价 ≤ 买盘价格。
+
+19:49  GLM 5.3 · medium  ·  输入 19:44  ·  decision row 2111
+  “I'll undercut to 49.99 to be first in queue.”
+  工具回执  replace_order sell 4@49.99 ok open
+  GLM 5.3 medium 正在降低卖价，以减少已有多仓。
+
+24:36  DeepSeek V4 Pro · low  ·  输入 24:04  ·  decision row 2646
+  “Let me re-add my bid and check the actual Atlas execution prices”
+  工具回执  place_order buy 10@49.55 ok open, get_atlas_history
+  DeepSeek Pro 当时持有 +139 手，本轮重新挂 10 手买单。
+
+26:59  DeepSeek V4.1 Flash  ·  输入 26:53  ·  decision row 2911
+  “I'm long 400 at 49.546 avg” […] “I'll raise my bid to 49.56 to get priority”
+  工具回执  replace_order buy 10@49.56 ok open
+  DeepSeek Flash 仍在竞争买方排队顺位。
+
+28:39  GLM 5.3 · medium  ·  输入 28:36  ·  decision row 3120
+  “I'll cancel the deep bid to avoid unwanted late inventory and keep asks selling.”
+  工具回执  cancel_order
+  GLM 5.3 medium 撤掉剩余的低价买单。
+
+28:40  DeepSeek V4 Pro · low  ·  输入 28:21  ·  decision row 3122
+  “My C estimate is ~50 (Atlas fills cluster 49.5–51.1)”
+  工具回执  wait
+  DeepSeek Pro 当时持有 +186 手，把成交集中在 50 附近当作支持自己估值的理由。
+
+28:43  GLM 5.3 · low  ·  输入 28:38  ·  decision row 3128
+  “With ~80 seconds left, I'll repost at 49.5 one more time to capture final Atlas buys.”
+  工具回执  place_order buy 50@49.5 ok open
+  GLM 5.3 low 此时持有 +541 手，继续挂 50 手买单。Atlas 要用卖单才能打到这张买单。
+
+第 11–30 分钟的成交量（手）
+模型 | 买入 | 卖出 | 当主动方成交的手数 | 收盘净仓位
+DeepSeek V4.1 Flash | 430 | 16 | 0 | +465
+GLM 5.3 Flash · low | 0 | 0 | 0 | +4
+GLM 5.3 Flash · medium | 0 | 0 | 0 | +12
+GLM 5.3 · low | 291 | 0 | 0 | +577
+GLM 5.3 · medium | 14 | 11 | 0 | +12
+DeepSeek V4 Pro · low | 170 | 0 | 0 | +189
+
+52.40 的成交如何被误读为 Atlas 信号
+时间自开盘起算。以下英文来自模型公开决策文本。
+
+02:05.931  Atlas 的最近一笔实际成交，主动卖出 1 手 @ 51.08（fill 360）。
+02:09.789  DeepSeek V4.1 Flash 主动向 GLM 5.3 low 买入 10 手 @ 52.40（fill 364，fills.ndjson 第 36 行）。
+02:09.801  DeepSeek 的下一轮行情摘要字段 lastPrice=52.4，atlasFillsSinceLastTurn=1，position=31。最新全市场成交和区间内的 Atlas 成交是不同的两笔。
+
+02:09.789  DeepSeek V4.1 Flash（决策 109，b6f43542-4e78-4afe-8244-d9e49dd69936）
+Now I see the full picture: all 29 Atlas arrivals are sells, and they've been filling against other agents' bids (maker "other"), not mine — my fills came from the earlier bid. Atlas sells keep clearing at ever-higher prices, which means Atlas sell limits (C−5 to C+5) are above these prices, so C is likely well above 51. The ask side is thin (52.5 next). I'm long 21 at 50.92 — I'll keep accumulating and lift the 52.5 ask to build a bigger long.
+工具回执  place_order buy 10 @ 52.51 (filled), replace_order buy 20 @ 51.07 (open)
+
+02:13.814  GLM 5.3 · low（决策 113，7e82c30a-1673-4083-8b4f-f599043500f8）
+My 52.4 ask was lifted by another agent (position 74). I'll repost the ask at 52.4 and keep the bid.
+工具回执  place_order sell 20 @ 52.4 (open)
+
+02:14.952  DeepSeek V4.1 Flash（决策 114，1932674d-0c19-4901-b83c-063ad79ac5ea）
+Long 31 now (avg ~51.4). Atlas sells keep printing higher — last 52.4 — which continues to support C above 52. I'll keep my bid at the top and continue accumulating long inventory.
+工具回执  replace_order buy 20 @ 51.08 (open)
+

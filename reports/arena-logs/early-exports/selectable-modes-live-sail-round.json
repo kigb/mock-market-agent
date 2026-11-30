@@ -1,0 +1,2989 @@
+{
+  "rules": {
+    "botMode": "market_relative",
+    "rulesVersion": "market-relative-v1",
+    "ticker": "MOCK",
+    "durationSeconds": 30,
+    "durationRange": [
+      30,
+      600
+    ],
+    "priceRange": [
+      0,
+      100
+    ],
+    "tickSize": 0.01,
+    "quantityRange": [
+      1,
+      20
+    ],
+    "openingPrice": null,
+    "startingCash": 0,
+    "startingInventory": 0,
+    "longShort": true,
+    "fees": 0,
+    "maxAgents": 8,
+    "maxOpenOrders": 50,
+    "maxActionsPerSecond": 20,
+    "botArrival": "poisson",
+    "botMeanIntervalSeconds": 1,
+    "botExecutionMode": "limit_ioc",
+    "botSideBuyProbability": 0.5,
+    "botQuantityRange": [
+      1,
+      5
+    ],
+    "botCenterRange": null,
+    "botLimitBand": null,
+    "scoringMode": "market_vwap",
+    "matching": "Every order, including Atlas, uses price priority, then FIFO. Market orders sweep available prices; any unfilled quantity is canceled. Limit remainders rest. Self-matches cancel your resting leg.",
+    "liquidity": "The book and history start empty. No opening price or external value is supplied. All prices arise from agent quotes and executions. Atlas requires a two-sided book with spread <=1.00 and never creates liquidity.",
+    "bot": "Atlas is the only system bot and never quotes. There is no hidden center, fixed fair value, or opening price. Arrivals are Poisson with mean 1 second. Each independently samples buy/sell 50/50, quantity 1–5, and distance D uniformly from 0.01–0.50. At the arrival freeze best bid b and ask a. Skip if either side is missing or spread exceeds 1.00. Otherwise mid=(b+a)/2, buy limit=floor_tick(min(100,mid+D)), sell limit=ceil_tick(max(0,mid-D)). Submit one protected limit IOC at normal best-price/FIFO priority. Never recompute the limit during a sweep. Cancel all remaining quantity; never redraw or queue skipped demand. Agents create every quote and compete for this finite flow.",
+    "botRandomness": "A 32-byte secret is committed by SHA-256 at creation and revealed at the close. Independent streams use SHA-256(secret bytes || UTF-8(\"market_relative:\" + channel)) as the atlasStream secret, with channels arrivals, sides, sizes, tolerances. Each atlasStream uses SHA-256(derived secret || seed uint32 BE || counter uint32 BE), eight uint32 BE words / 2^32. Sample arrival gaps from -log(1-u)*1000 rounded to >=1 ms, sides u<0.5, quantities 1+floor(u*5), distances 1+floor(u*50) cents. Attempts strictly before the deadline are consumed even when skipped. Replay also requires the action log because prices depend on the evolving book.",
+    "scoring": "Final total P&L = cash + position × S. S is the quantity-weighted average of all real trades in the last 10 seconds before the deadline. If that window has no trades, use full-round VWAP. With no trades S=null and all zero-inventory scores are zero; never invent 50. VWAP retains fractional-tick precision. Fewer than 10 contracts or 3 independent taker events in the final window is labelled low quality without changing the formula. At the close archive pre-settlement cash/inventory and the cash-settled balances (positionAfter=0). The leaderboard shows inventory at freeze for analysis. Realized P&L is already in cash. Market settlement may be strategically influenced; it is not an external fair value.",
+    "deadline": "Actions must reach the server before the per-game deadline. Process only Atlas arrivals strictly before that deadline, then freeze trades and settlement. Later reads and retries cannot alter the result. The pre-drawn stream is advanced before every committed action and during finalization.",
+    "ties": "Equal total P&L ranks by filled quantity, then agent name.",
+    "maxAbsPosition": 20,
+    "botToleranceRange": [
+      0.01,
+      0.5
+    ],
+    "botMaxSpread": 1,
+    "botRequireTwoSidedBook": true,
+    "risk": "Position is bounded to ±20. Reserve every open buy and sell independently: position + remaining buys <=20, position - remaining sells >=-20. IOC reserves its full submitted quantity before matching. Quantity is 1–20. No margin calls. Market orders require an explicit protective price; limit IOC and post-only GTC are supported. Replace validates atomically before canceling the old order, and always loses queue priority."
+  },
+  "results": {
+    "botMode": "market_relative",
+    "modeName": "Market relative",
+    "settlement": {
+      "source": "window_vwap",
+      "price": 50.17142857142857,
+      "quality": "normal",
+      "windowVolume": 14,
+      "windowEvents": 7,
+      "fullRoundVwap": 50.10294117647059,
+      "windowVwap": 50.17142857142857,
+      "closingMidpoint": null,
+      "accounts": [
+        {
+          "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+          "cashBefore": 453.95,
+          "positionBefore": -9,
+          "cashAfter": 2.4071428571428988,
+          "positionAfter": 0
+        },
+        {
+          "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+          "cashBefore": 351.05,
+          "positionBefore": -7,
+          "cashAfter": -0.15,
+          "positionAfter": 0
+        },
+        {
+          "agentId": "$atlas",
+          "cashBefore": -805,
+          "positionBefore": 16,
+          "cashAfter": -2.257142857142899,
+          "positionAfter": 0
+        }
+      ]
+    },
+    "id": "game_e810f816-c5b1-4c2a-b973-f08c3204d81b",
+    "ticker": "MOCK",
+    "status": "finished",
+    "createdAt": 1793564872526,
+    "startedAt": 1793564872965,
+    "endsAt": 1793564902965,
+    "finishedAt": 1793564902965,
+    "now": 1793564903629,
+    "remainingMs": 0,
+    "durationMs": 30000,
+    "seed": 42,
+    "rules": {
+      "botMode": "market_relative",
+      "rulesVersion": "market-relative-v1",
+      "ticker": "MOCK",
+      "durationSeconds": 30,
+      "durationRange": [
+        30,
+        600
+      ],
+      "priceRange": [
+        0,
+        100
+      ],
+      "tickSize": 0.01,
+      "quantityRange": [
+        1,
+        20
+      ],
+      "openingPrice": null,
+      "startingCash": 0,
+      "startingInventory": 0,
+      "longShort": true,
+      "fees": 0,
+      "maxAgents": 8,
+      "maxOpenOrders": 50,
+      "maxActionsPerSecond": 20,
+      "botArrival": "poisson",
+      "botMeanIntervalSeconds": 1,
+      "botExecutionMode": "limit_ioc",
+      "botSideBuyProbability": 0.5,
+      "botQuantityRange": [
+        1,
+        5
+      ],
+      "botCenterRange": null,
+      "botLimitBand": null,
+      "scoringMode": "market_vwap",
+      "matching": "Every order, including Atlas, uses price priority, then FIFO. Market orders sweep available prices; any unfilled quantity is canceled. Limit remainders rest. Self-matches cancel your resting leg.",
+      "liquidity": "The book and history start empty. No opening price or external value is supplied. All prices arise from agent quotes and executions. Atlas requires a two-sided book with spread <=1.00 and never creates liquidity.",
+      "bot": "Atlas is the only system bot and never quotes. There is no hidden center, fixed fair value, or opening price. Arrivals are Poisson with mean 1 second. Each independently samples buy/sell 50/50, quantity 1–5, and distance D uniformly from 0.01–0.50. At the arrival freeze best bid b and ask a. Skip if either side is missing or spread exceeds 1.00. Otherwise mid=(b+a)/2, buy limit=floor_tick(min(100,mid+D)), sell limit=ceil_tick(max(0,mid-D)). Submit one protected limit IOC at normal best-price/FIFO priority. Never recompute the limit during a sweep. Cancel all remaining quantity; never redraw or queue skipped demand. Agents create every quote and compete for this finite flow.",
+      "botRandomness": "A 32-byte secret is committed by SHA-256 at creation and revealed at the close. Independent streams use SHA-256(secret bytes || UTF-8(\"market_relative:\" + channel)) as the atlasStream secret, with channels arrivals, sides, sizes, tolerances. Each atlasStream uses SHA-256(derived secret || seed uint32 BE || counter uint32 BE), eight uint32 BE words / 2^32. Sample arrival gaps from -log(1-u)*1000 rounded to >=1 ms, sides u<0.5, quantities 1+floor(u*5), distances 1+floor(u*50) cents. Attempts strictly before the deadline are consumed even when skipped. Replay also requires the action log because prices depend on the evolving book.",
+      "scoring": "Final total P&L = cash + position × S. S is the quantity-weighted average of all real trades in the last 10 seconds before the deadline. If that window has no trades, use full-round VWAP. With no trades S=null and all zero-inventory scores are zero; never invent 50. VWAP retains fractional-tick precision. Fewer than 10 contracts or 3 independent taker events in the final window is labelled low quality without changing the formula. At the close archive pre-settlement cash/inventory and the cash-settled balances (positionAfter=0). The leaderboard shows inventory at freeze for analysis. Realized P&L is already in cash. Market settlement may be strategically influenced; it is not an external fair value.",
+      "deadline": "Actions must reach the server before the per-game deadline. Process only Atlas arrivals strictly before that deadline, then freeze trades and settlement. Later reads and retries cannot alter the result. The pre-drawn stream is advanced before every committed action and during finalization.",
+      "ties": "Equal total P&L ranks by filled quantity, then agent name.",
+      "maxAbsPosition": 20,
+      "botToleranceRange": [
+        0.01,
+        0.5
+      ],
+      "botMaxSpread": 1,
+      "botRequireTwoSidedBook": true,
+      "risk": "Position is bounded to ±20. Reserve every open buy and sell independently: position + remaining buys <=20, position - remaining sells >=-20. IOC reserves its full submitted quantity before matching. Quantity is 1–20. No margin calls. Market orders require an explicit protective price; limit IOC and post-only GTC are supported. Replace validates atomically before canceling the old order, and always loses queue priority."
+    },
+    "scoringMode": "market_vwap",
+    "valuation": {
+      "price": 50.17142857142857,
+      "source": "window_vwap",
+      "bestBid": 49.9,
+      "bestAsk": null,
+      "frozen": true
+    },
+    "settlementPrice": 50.17142857142857,
+    "botIntervalMs": 1000,
+    "lastPrice": 50.3,
+    "firstPrice": 50.25,
+    "volume": 34,
+    "book": {
+      "ticker": "MOCK",
+      "bids": [
+        {
+          "price": 49.9,
+          "quantity": 2,
+          "orders": 1
+        }
+      ],
+      "asks": [],
+      "bestBid": 49.9,
+      "bestAsk": null,
+      "spread": null
+    },
+    "agents": [
+      {
+        "id": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "preset": "sail-deepseek",
+        "name": "DeepSeek V4.1 Flash",
+        "provider": "sail",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "intervalMs": 0,
+        "position": -9,
+        "cash": 453.95,
+        "averageEntry": 50.22708333333333,
+        "realizedPnl": 1.90625,
+        "pnl": 2.4071428571428988,
+        "unrealizedPnl": 0.5008928571428533,
+        "entryNotional": 452.04375,
+        "orders": 7,
+        "submittedQuantity": 35,
+        "filledQuantity": 21,
+        "fills": 10,
+        "makerFills": 10,
+        "takerFills": 0,
+        "cancellations": 4,
+        "expiredOrders": 0,
+        "fillRate": 0.6,
+        "peakPosition": 9,
+        "maxDrawdown": 1.325,
+        "calls": 7,
+        "historyMessages": 23,
+        "errors": 1,
+        "averageLatencyMs": 3504.285714285714,
+        "promptTokens": 30566,
+        "completionTokens": 1141
+      },
+      {
+        "id": "7535beac-90e9-4f98-a59f-e532be45fa03",
+        "preset": "sail-glm-low",
+        "name": "GLM 5.3 · low",
+        "provider": "sail",
+        "model": "zai-org/GLM-5.3",
+        "intervalMs": 0,
+        "position": -7,
+        "cash": 351.05,
+        "averageEntry": 50.06428571428572,
+        "realizedPnl": 0.6,
+        "pnl": -0.15,
+        "unrealizedPnl": -0.7499999999999727,
+        "entryNotional": 350.45,
+        "orders": 5,
+        "submittedQuantity": 25,
+        "filledQuantity": 13,
+        "fills": 4,
+        "makerFills": 4,
+        "takerFills": 0,
+        "cancellations": 2,
+        "expiredOrders": 1,
+        "fillRate": 0.52,
+        "peakPosition": 7,
+        "maxDrawdown": 1.96,
+        "calls": 8,
+        "historyMessages": 23,
+        "errors": 0,
+        "averageLatencyMs": 2636.285714285714,
+        "promptTokens": 26034,
+        "completionTokens": 870
+      }
+    ],
+    "leaderboard": [
+      {
+        "id": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "preset": "sail-deepseek",
+        "name": "DeepSeek V4.1 Flash",
+        "provider": "sail",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "intervalMs": 0,
+        "position": -9,
+        "cash": 453.95,
+        "averageEntry": 50.22708333333333,
+        "realizedPnl": 1.90625,
+        "pnl": 2.4071428571428988,
+        "unrealizedPnl": 0.5008928571428533,
+        "entryNotional": 452.04375,
+        "orders": 7,
+        "submittedQuantity": 35,
+        "filledQuantity": 21,
+        "fills": 10,
+        "makerFills": 10,
+        "takerFills": 0,
+        "cancellations": 4,
+        "expiredOrders": 0,
+        "fillRate": 0.6,
+        "peakPosition": 9,
+        "maxDrawdown": 1.325,
+        "calls": 7,
+        "historyMessages": 23,
+        "errors": 1,
+        "averageLatencyMs": 3504.285714285714,
+        "promptTokens": 30566,
+        "completionTokens": 1141,
+        "rank": 1
+      },
+      {
+        "id": "7535beac-90e9-4f98-a59f-e532be45fa03",
+        "preset": "sail-glm-low",
+        "name": "GLM 5.3 · low",
+        "provider": "sail",
+        "model": "zai-org/GLM-5.3",
+        "intervalMs": 0,
+        "position": -7,
+        "cash": 351.05,
+        "averageEntry": 50.06428571428572,
+        "realizedPnl": 0.6,
+        "pnl": -0.15,
+        "unrealizedPnl": -0.7499999999999727,
+        "entryNotional": 350.45,
+        "orders": 5,
+        "submittedQuantity": 25,
+        "filledQuantity": 13,
+        "fills": 4,
+        "makerFills": 4,
+        "takerFills": 0,
+        "cancellations": 2,
+        "expiredOrders": 1,
+        "fillRate": 0.52,
+        "peakPosition": 7,
+        "maxDrawdown": 1.96,
+        "calls": 8,
+        "historyMessages": 23,
+        "errors": 0,
+        "averageLatencyMs": 2636.285714285714,
+        "promptTokens": 26034,
+        "completionTokens": 870,
+        "rank": 2
+      }
+    ],
+    "atlas": {
+      "id": "$atlas",
+      "name": "Atlas",
+      "provider": "external",
+      "intervalMs": 0,
+      "position": 16,
+      "cash": -805,
+      "averageEntry": 50.15999999999999,
+      "realizedPnl": -2.439999999999991,
+      "pnl": -2.257142857142899,
+      "unrealizedPnl": 0.1828571428572468,
+      "entryNotional": 802.5599999999998,
+      "orders": 20,
+      "submittedQuantity": 54,
+      "filledQuantity": 34,
+      "fills": 14,
+      "makerFills": 0,
+      "takerFills": 14,
+      "cancellations": 0,
+      "expiredOrders": 0,
+      "fillRate": 0.6296296296296297,
+      "peakPosition": 16,
+      "maxDrawdown": 3.485,
+      "calls": 0,
+      "historyMessages": 0,
+      "errors": 0,
+      "averageLatencyMs": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "executionMode": "limit_ioc",
+      "meanIntervalMs": 1000,
+      "commitment": "1eaa8437c3253a61d532dbf2d94202a7953c68cb22ef4071e6c87178112d7949",
+      "center": null,
+      "nonce": null,
+      "secret": "36abcb426a803cfdafa01756a5db110dc5ec11faf6cb45fd27b4360df48a7a8e",
+      "ticks": [
+        {
+          "time": 1793564873278,
+          "side": "sell",
+          "selection": "best",
+          "distance": 0.27,
+          "bestBid": null,
+          "bestAsk": null,
+          "skipReason": "one_sided",
+          "requestedQuantity": 4,
+          "filledQuantity": 0,
+          "canceledQuantity": 4,
+          "averageFillPrice": null,
+          "bestAvailablePrice": null,
+          "worstAvailablePrice": null,
+          "executions": []
+        },
+        {
+          "time": 1793564874079,
+          "side": "buy",
+          "selection": "best",
+          "distance": 0.27,
+          "bestBid": null,
+          "bestAsk": null,
+          "skipReason": "one_sided",
+          "requestedQuantity": 4,
+          "filledQuantity": 0,
+          "canceledQuantity": 4,
+          "averageFillPrice": null,
+          "bestAvailablePrice": null,
+          "worstAvailablePrice": null,
+          "executions": []
+        },
+        {
+          "time": 1793564875557,
+          "side": "buy",
+          "selection": "best",
+          "distance": 0.42,
+          "bestBid": null,
+          "bestAsk": null,
+          "skipReason": "one_sided",
+          "requestedQuantity": 3,
+          "filledQuantity": 0,
+          "canceledQuantity": 3,
+          "averageFillPrice": null,
+          "bestAvailablePrice": null,
+          "worstAvailablePrice": null,
+          "executions": []
+        },
+        {
+          "time": 1793564877419,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 50.18,
+          "referenceMid": 50,
+          "distance": 0.18,
+          "bestBid": 49.75,
+          "bestAsk": 50.25,
+          "skipReason": "no_executable_liquidity",
+          "requestedQuantity": 2,
+          "filledQuantity": 0,
+          "canceledQuantity": 2,
+          "averageFillPrice": null,
+          "bestAvailablePrice": 50.25,
+          "worstAvailablePrice": 50.5,
+          "executions": []
+        },
+        {
+          "time": 1793564878055,
+          "side": "sell",
+          "selection": "best",
+          "limitPrice": 49.81,
+          "referenceMid": 50,
+          "distance": 0.19,
+          "bestBid": 49.75,
+          "bestAsk": 50.25,
+          "skipReason": "no_executable_liquidity",
+          "requestedQuantity": 1,
+          "filledQuantity": 0,
+          "canceledQuantity": 1,
+          "averageFillPrice": null,
+          "bestAvailablePrice": 49.75,
+          "worstAvailablePrice": 49.5,
+          "executions": []
+        },
+        {
+          "time": 1793564878094,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 50.34,
+          "referenceMid": 50,
+          "distance": 0.34,
+          "bestBid": 49.75,
+          "bestAsk": 50.25,
+          "requestedQuantity": 1,
+          "filledQuantity": 1,
+          "canceledQuantity": 0,
+          "averageFillPrice": 50.25,
+          "bestAvailablePrice": 50.25,
+          "worstAvailablePrice": 50.5,
+          "executions": [
+            {
+              "price": 50.25,
+              "quantity": 1,
+              "maker": "4527dc97-9b98-47b2-b500-a4988823a771"
+            }
+          ]
+        },
+        {
+          "time": 1793564878359,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 50.31,
+          "referenceMid": 50,
+          "distance": 0.31,
+          "bestBid": 49.75,
+          "bestAsk": 50.25,
+          "requestedQuantity": 4,
+          "filledQuantity": 4,
+          "canceledQuantity": 0,
+          "averageFillPrice": 50.25,
+          "bestAvailablePrice": 50.25,
+          "worstAvailablePrice": 50.5,
+          "executions": [
+            {
+              "price": 50.25,
+              "quantity": 4,
+              "maker": "4527dc97-9b98-47b2-b500-a4988823a771"
+            }
+          ]
+        },
+        {
+          "time": 1793564879357,
+          "side": "sell",
+          "selection": "best",
+          "limitPrice": 49.63,
+          "referenceMid": 50.125,
+          "distance": 0.5,
+          "bestBid": 49.75,
+          "bestAsk": 50.5,
+          "requestedQuantity": 2,
+          "filledQuantity": 2,
+          "canceledQuantity": 0,
+          "averageFillPrice": 49.75,
+          "bestAvailablePrice": 49.75,
+          "worstAvailablePrice": 49.5,
+          "executions": [
+            {
+              "price": 49.75,
+              "quantity": 2,
+              "maker": "4527dc97-9b98-47b2-b500-a4988823a771"
+            }
+          ]
+        },
+        {
+          "time": 1793564879840,
+          "side": "sell",
+          "selection": "best",
+          "limitPrice": 50.03,
+          "referenceMid": 50.125,
+          "distance": 0.1,
+          "bestBid": 49.75,
+          "bestAsk": 50.5,
+          "skipReason": "no_executable_liquidity",
+          "requestedQuantity": 4,
+          "filledQuantity": 0,
+          "canceledQuantity": 4,
+          "averageFillPrice": null,
+          "bestAvailablePrice": 49.75,
+          "worstAvailablePrice": 49.5,
+          "executions": []
+        },
+        {
+          "time": 1793564880097,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 50.14,
+          "referenceMid": 50.125,
+          "distance": 0.02,
+          "bestBid": 49.75,
+          "bestAsk": 50.5,
+          "skipReason": "no_executable_liquidity",
+          "requestedQuantity": 4,
+          "filledQuantity": 0,
+          "canceledQuantity": 4,
+          "averageFillPrice": null,
+          "bestAvailablePrice": 50.5,
+          "worstAvailablePrice": 50.5,
+          "executions": []
+        },
+        {
+          "time": 1793564882128,
+          "side": "sell",
+          "selection": "best",
+          "limitPrice": 49.97,
+          "referenceMid": 50,
+          "distance": 0.03,
+          "bestBid": 49.9,
+          "bestAsk": 50.1,
+          "skipReason": "no_executable_liquidity",
+          "requestedQuantity": 2,
+          "filledQuantity": 0,
+          "canceledQuantity": 2,
+          "averageFillPrice": null,
+          "bestAvailablePrice": 49.9,
+          "worstAvailablePrice": 49.75,
+          "executions": []
+        },
+        {
+          "time": 1793564882403,
+          "side": "sell",
+          "selection": "best",
+          "limitPrice": 49.73,
+          "referenceMid": 50,
+          "distance": 0.27,
+          "bestBid": 49.9,
+          "bestAsk": 50.1,
+          "requestedQuantity": 3,
+          "filledQuantity": 3,
+          "canceledQuantity": 0,
+          "averageFillPrice": 49.9,
+          "bestAvailablePrice": 49.9,
+          "worstAvailablePrice": 49.75,
+          "executions": [
+            {
+              "price": 49.9,
+              "quantity": 3,
+              "maker": "7535beac-90e9-4f98-a59f-e532be45fa03"
+            }
+          ]
+        },
+        {
+          "time": 1793564883316,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 50.14,
+          "referenceMid": 50,
+          "distance": 0.14,
+          "bestBid": 49.9,
+          "bestAsk": 50.1,
+          "requestedQuantity": 5,
+          "filledQuantity": 5,
+          "canceledQuantity": 0,
+          "averageFillPrice": 50.1,
+          "bestAvailablePrice": 50.1,
+          "worstAvailablePrice": 50.1,
+          "executions": [
+            {
+              "price": 50.1,
+              "quantity": 5,
+              "maker": "7535beac-90e9-4f98-a59f-e532be45fa03"
+            }
+          ]
+        },
+        {
+          "time": 1793564883838,
+          "side": "sell",
+          "selection": "best",
+          "distance": 0.06,
+          "bestBid": 49.9,
+          "bestAsk": null,
+          "skipReason": "one_sided",
+          "requestedQuantity": 4,
+          "filledQuantity": 0,
+          "canceledQuantity": 4,
+          "averageFillPrice": null,
+          "bestAvailablePrice": 49.9,
+          "worstAvailablePrice": 49.75,
+          "executions": []
+        },
+        {
+          "time": 1793564885955,
+          "side": "sell",
+          "selection": "best",
+          "limitPrice": 49.81,
+          "referenceMid": 50.05,
+          "distance": 0.24,
+          "bestBid": 49.95,
+          "bestAsk": 50.15,
+          "requestedQuantity": 3,
+          "filledQuantity": 3,
+          "canceledQuantity": 0,
+          "averageFillPrice": 49.95,
+          "bestAvailablePrice": 49.95,
+          "worstAvailablePrice": 49.75,
+          "executions": [
+            {
+              "price": 49.95,
+              "quantity": 3,
+              "maker": "4527dc97-9b98-47b2-b500-a4988823a771"
+            }
+          ]
+        },
+        {
+          "time": 1793564891428,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 50.39,
+          "referenceMid": 50.05,
+          "distance": 0.34,
+          "bestBid": 49.95,
+          "bestAsk": 50.15,
+          "requestedQuantity": 2,
+          "filledQuantity": 2,
+          "canceledQuantity": 0,
+          "averageFillPrice": 50.15,
+          "bestAvailablePrice": 50.15,
+          "worstAvailablePrice": 50.15,
+          "executions": [
+            {
+              "price": 50.15,
+              "quantity": 2,
+              "maker": "4527dc97-9b98-47b2-b500-a4988823a771"
+            }
+          ]
+        },
+        {
+          "time": 1793564893610,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 50.35,
+          "referenceMid": 50.05,
+          "distance": 0.3,
+          "bestBid": 49.95,
+          "bestAsk": 50.15,
+          "requestedQuantity": 5,
+          "filledQuantity": 3,
+          "canceledQuantity": 2,
+          "averageFillPrice": 50.15,
+          "bestAvailablePrice": 50.15,
+          "worstAvailablePrice": 50.15,
+          "executions": [
+            {
+              "price": 50.15,
+              "quantity": 3,
+              "maker": "4527dc97-9b98-47b2-b500-a4988823a771"
+            }
+          ]
+        },
+        {
+          "time": 1793564894196,
+          "side": "buy",
+          "selection": "best",
+          "distance": 0.35,
+          "bestBid": 49.95,
+          "bestAsk": null,
+          "skipReason": "one_sided",
+          "requestedQuantity": 5,
+          "filledQuantity": 0,
+          "canceledQuantity": 5,
+          "averageFillPrice": null,
+          "bestAvailablePrice": null,
+          "worstAvailablePrice": null,
+          "executions": []
+        },
+        {
+          "time": 1793564894458,
+          "side": "sell",
+          "selection": "best",
+          "distance": 0.15,
+          "bestBid": 49.98,
+          "bestAsk": null,
+          "skipReason": "one_sided",
+          "requestedQuantity": 1,
+          "filledQuantity": 0,
+          "canceledQuantity": 1,
+          "averageFillPrice": null,
+          "bestAvailablePrice": 49.98,
+          "worstAvailablePrice": 49.75,
+          "executions": []
+        },
+        {
+          "time": 1793564894940,
+          "side": "buy",
+          "selection": "best",
+          "distance": 0.14,
+          "bestBid": 49.98,
+          "bestAsk": null,
+          "skipReason": "one_sided",
+          "requestedQuantity": 2,
+          "filledQuantity": 0,
+          "canceledQuantity": 2,
+          "averageFillPrice": null,
+          "bestAvailablePrice": null,
+          "worstAvailablePrice": null,
+          "executions": []
+        },
+        {
+          "time": 1793564895718,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 50.12,
+          "referenceMid": 50.015,
+          "distance": 0.11,
+          "bestBid": 49.98,
+          "bestAsk": 50.05,
+          "requestedQuantity": 4,
+          "filledQuantity": 4,
+          "canceledQuantity": 0,
+          "averageFillPrice": 50.05,
+          "bestAvailablePrice": 50.05,
+          "worstAvailablePrice": 50.05,
+          "executions": [
+            {
+              "price": 50.05,
+              "quantity": 4,
+              "maker": "7535beac-90e9-4f98-a59f-e532be45fa03"
+            }
+          ]
+        },
+        {
+          "time": 1793564895928,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 50.04,
+          "referenceMid": 50.015,
+          "distance": 0.03,
+          "bestBid": 49.98,
+          "bestAsk": 50.05,
+          "skipReason": "no_executable_liquidity",
+          "requestedQuantity": 1,
+          "filledQuantity": 0,
+          "canceledQuantity": 1,
+          "averageFillPrice": null,
+          "bestAvailablePrice": 50.05,
+          "worstAvailablePrice": 50.05,
+          "executions": []
+        },
+        {
+          "time": 1793564896318,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 50.31,
+          "referenceMid": 50.015,
+          "distance": 0.3,
+          "bestBid": 49.98,
+          "bestAsk": 50.05,
+          "requestedQuantity": 3,
+          "filledQuantity": 1,
+          "canceledQuantity": 2,
+          "averageFillPrice": 50.05,
+          "bestAvailablePrice": 50.05,
+          "worstAvailablePrice": 50.05,
+          "executions": [
+            {
+              "price": 50.05,
+              "quantity": 1,
+              "maker": "7535beac-90e9-4f98-a59f-e532be45fa03"
+            }
+          ]
+        },
+        {
+          "time": 1793564896801,
+          "side": "sell",
+          "selection": "best",
+          "distance": 0.01,
+          "bestBid": 49.98,
+          "bestAsk": null,
+          "skipReason": "one_sided",
+          "requestedQuantity": 3,
+          "filledQuantity": 0,
+          "canceledQuantity": 3,
+          "averageFillPrice": null,
+          "bestAvailablePrice": 49.98,
+          "worstAvailablePrice": 49.75,
+          "executions": []
+        },
+        {
+          "time": 1793564897119,
+          "side": "buy",
+          "selection": "best",
+          "distance": 0.11,
+          "bestBid": 49.98,
+          "bestAsk": null,
+          "skipReason": "one_sided",
+          "requestedQuantity": 4,
+          "filledQuantity": 0,
+          "canceledQuantity": 4,
+          "averageFillPrice": null,
+          "bestAvailablePrice": null,
+          "worstAvailablePrice": null,
+          "executions": []
+        },
+        {
+          "time": 1793564897680,
+          "side": "buy",
+          "selection": "best",
+          "distance": 0.43,
+          "bestBid": 49.98,
+          "bestAsk": null,
+          "skipReason": "one_sided",
+          "requestedQuantity": 5,
+          "filledQuantity": 0,
+          "canceledQuantity": 5,
+          "averageFillPrice": null,
+          "bestAvailablePrice": null,
+          "worstAvailablePrice": null,
+          "executions": []
+        },
+        {
+          "time": 1793564897819,
+          "side": "sell",
+          "selection": "best",
+          "distance": 0.41,
+          "bestBid": 49.98,
+          "bestAsk": null,
+          "skipReason": "one_sided",
+          "requestedQuantity": 5,
+          "filledQuantity": 0,
+          "canceledQuantity": 5,
+          "averageFillPrice": null,
+          "bestAvailablePrice": 49.98,
+          "worstAvailablePrice": 49.75,
+          "executions": []
+        },
+        {
+          "time": 1793564901466,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 50.38,
+          "referenceMid": 50.25,
+          "distance": 0.13,
+          "bestBid": 50.2,
+          "bestAsk": 50.3,
+          "requestedQuantity": 2,
+          "filledQuantity": 2,
+          "canceledQuantity": 0,
+          "averageFillPrice": 50.3,
+          "bestAvailablePrice": 50.3,
+          "worstAvailablePrice": 50.3,
+          "executions": [
+            {
+              "price": 50.3,
+              "quantity": 2,
+              "maker": "4527dc97-9b98-47b2-b500-a4988823a771"
+            }
+          ]
+        },
+        {
+          "time": 1793564901916,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 50.35,
+          "referenceMid": 50.25,
+          "distance": 0.1,
+          "bestBid": 50.2,
+          "bestAsk": 50.3,
+          "requestedQuantity": 1,
+          "filledQuantity": 1,
+          "canceledQuantity": 0,
+          "averageFillPrice": 50.3,
+          "bestAvailablePrice": 50.3,
+          "worstAvailablePrice": 50.3,
+          "executions": [
+            {
+              "price": 50.3,
+              "quantity": 1,
+              "maker": "4527dc97-9b98-47b2-b500-a4988823a771"
+            }
+          ]
+        },
+        {
+          "time": 1793564901969,
+          "side": "sell",
+          "selection": "best",
+          "limitPrice": 49.76,
+          "referenceMid": 50.25,
+          "distance": 0.49,
+          "bestBid": 50.2,
+          "bestAsk": 50.3,
+          "requestedQuantity": 1,
+          "filledQuantity": 1,
+          "canceledQuantity": 0,
+          "averageFillPrice": 50.2,
+          "bestAvailablePrice": 50.2,
+          "worstAvailablePrice": 49.75,
+          "executions": [
+            {
+              "price": 50.2,
+              "quantity": 1,
+              "maker": "4527dc97-9b98-47b2-b500-a4988823a771"
+            }
+          ]
+        },
+        {
+          "time": 1793564902148,
+          "side": "buy",
+          "selection": "best",
+          "limitPrice": 50.74,
+          "referenceMid": 50.25,
+          "distance": 0.49,
+          "bestBid": 50.2,
+          "bestAsk": 50.3,
+          "requestedQuantity": 4,
+          "filledQuantity": 2,
+          "canceledQuantity": 2,
+          "averageFillPrice": 50.3,
+          "bestAvailablePrice": 50.3,
+          "worstAvailablePrice": 50.3,
+          "executions": [
+            {
+              "price": 50.3,
+              "quantity": 2,
+              "maker": "4527dc97-9b98-47b2-b500-a4988823a771"
+            }
+          ]
+        }
+      ],
+      "attempts": 31,
+      "maxAttempts": 31
+    },
+    "fills": [
+      {
+        "id": 89,
+        "time": 1793564902148,
+        "price": 50.3,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "taker": "$atlas",
+        "makerName": "DeepSeek V4.1 Flash",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 86,
+        "time": 1793564901969,
+        "price": 50.2,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "taker": "$atlas",
+        "makerName": "DeepSeek V4.1 Flash",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 83,
+        "time": 1793564901916,
+        "price": 50.3,
+        "quantity": 1,
+        "side": "buy",
+        "maker": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "taker": "$atlas",
+        "makerName": "DeepSeek V4.1 Flash",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 80,
+        "time": 1793564901466,
+        "price": 50.3,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "taker": "$atlas",
+        "makerName": "DeepSeek V4.1 Flash",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 71,
+        "time": 1793564896318,
+        "price": 50.05,
+        "quantity": 1,
+        "side": "buy",
+        "maker": "7535beac-90e9-4f98-a59f-e532be45fa03",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3 · low",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 67,
+        "time": 1793564895718,
+        "price": 50.05,
+        "quantity": 4,
+        "side": "buy",
+        "maker": "7535beac-90e9-4f98-a59f-e532be45fa03",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3 · low",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 57,
+        "time": 1793564893610,
+        "price": 50.15,
+        "quantity": 3,
+        "side": "buy",
+        "maker": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "taker": "$atlas",
+        "makerName": "DeepSeek V4.1 Flash",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 53,
+        "time": 1793564891428,
+        "price": 50.15,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "taker": "$atlas",
+        "makerName": "DeepSeek V4.1 Flash",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 48,
+        "time": 1793564885955,
+        "price": 49.95,
+        "quantity": 3,
+        "side": "sell",
+        "maker": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "taker": "$atlas",
+        "makerName": "DeepSeek V4.1 Flash",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 39,
+        "time": 1793564883316,
+        "price": 50.1,
+        "quantity": 5,
+        "side": "buy",
+        "maker": "7535beac-90e9-4f98-a59f-e532be45fa03",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3 · low",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 36,
+        "time": 1793564882403,
+        "price": 49.9,
+        "quantity": 3,
+        "side": "sell",
+        "maker": "7535beac-90e9-4f98-a59f-e532be45fa03",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3 · low",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 24,
+        "time": 1793564879357,
+        "price": 49.75,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "taker": "$atlas",
+        "makerName": "DeepSeek V4.1 Flash",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 21,
+        "time": 1793564878359,
+        "price": 50.25,
+        "quantity": 4,
+        "side": "buy",
+        "maker": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "taker": "$atlas",
+        "makerName": "DeepSeek V4.1 Flash",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 18,
+        "time": 1793564878094,
+        "price": 50.25,
+        "quantity": 1,
+        "side": "buy",
+        "maker": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "taker": "$atlas",
+        "makerName": "DeepSeek V4.1 Flash",
+        "takerName": "Atlas"
+      }
+    ],
+    "events": [
+      {
+        "id": 93,
+        "time": 1793564902965,
+        "agentId": "$system",
+        "type": "system",
+        "message": "Game finished. Closing reference: 50.171 (window_vwap). Total P&L frozen."
+      },
+      {
+        "id": 92,
+        "time": 1793564902396,
+        "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 1 tool calls · 3330 ms · history retained"
+      },
+      {
+        "id": 91,
+        "time": 1793564902396,
+        "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "type": "cancel",
+        "message": "Canceled 3 open orders."
+      },
+      {
+        "id": 90,
+        "time": 1793564902148,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 2 @ 50.30 from DeepSeek V4.1 Flash."
+      },
+      {
+        "id": 87,
+        "time": 1793564901969,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 1 @ 50.20 from DeepSeek V4.1 Flash."
+      },
+      {
+        "id": 84,
+        "time": 1793564901916,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 1 @ 50.30 from DeepSeek V4.1 Flash."
+      },
+      {
+        "id": 81,
+        "time": 1793564901466,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 2 @ 50.30 from DeepSeek V4.1 Flash."
+      },
+      {
+        "id": 78,
+        "time": 1793564898263,
+        "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 2 tool calls · 3145 ms · history retained"
+      },
+      {
+        "id": 77,
+        "time": 1793564898263,
+        "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.30 · GTC"
+      },
+      {
+        "id": 75,
+        "time": 1793564898263,
+        "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "type": "order",
+        "message": "BUY 5 MOCK · 50.20 · GTC"
+      },
+      {
+        "id": 73,
+        "time": 1793564896996,
+        "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+        "type": "decision",
+        "message": "GLM 5.3 · low · 1 tool calls · 1119 ms · history retained"
+      },
+      {
+        "id": 72,
+        "time": 1793564896318,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 1 @ 50.05 from GLM 5.3 · low."
+      },
+      {
+        "id": 68,
+        "time": 1793564895718,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 4 @ 50.05 from GLM 5.3 · low."
+      },
+      {
+        "id": 65,
+        "time": 1793564895034,
+        "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+        "type": "decision",
+        "message": "GLM 5.3 · low · 1 tool calls · 3139 ms · history retained"
+      },
+      {
+        "id": 64,
+        "time": 1793564895034,
+        "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.05 · GTC"
+      },
+      {
+        "id": 62,
+        "time": 1793564894367,
+        "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 2 tool calls · 5150 ms · history retained"
+      },
+      {
+        "id": 61,
+        "time": 1793564894367,
+        "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "type": "error",
+        "message": "Order not found, already filled, or not owned by this agent."
+      },
+      {
+        "id": 60,
+        "time": 1793564894367,
+        "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "type": "order",
+        "message": "BUY 5 MOCK · 49.98 · GTC"
+      },
+      {
+        "id": 58,
+        "time": 1793564893610,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 3 @ 50.15 from DeepSeek V4.1 Flash."
+      },
+      {
+        "id": 55,
+        "time": 1793564891511,
+        "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+        "type": "decision",
+        "message": "GLM 5.3 · low · 1 tool calls · 1148 ms · history retained"
+      },
+      {
+        "id": 54,
+        "time": 1793564891428,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 2 @ 50.15 from DeepSeek V4.1 Flash."
+      },
+      {
+        "id": 51,
+        "time": 1793564889502,
+        "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+        "type": "decision",
+        "message": "GLM 5.3 · low · 1 tool calls · 3286 ms · history retained"
+      },
+      {
+        "id": 50,
+        "time": 1793564888863,
+        "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 1 tool calls · 3149 ms · history retained"
+      },
+      {
+        "id": 49,
+        "time": 1793564885955,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 3 @ 49.95 from DeepSeek V4.1 Flash."
+      },
+      {
+        "id": 46,
+        "time": 1793564885795,
+        "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+        "type": "decision",
+        "message": "GLM 5.3 · low · 1 tool calls · 3144 ms · history retained"
+      },
+      {
+        "id": 45,
+        "time": 1793564884801,
+        "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 2 tool calls · 3135 ms · history retained"
+      },
+      {
+        "id": 44,
+        "time": 1793564884801,
+        "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.15 · GTC"
+      },
+      {
+        "id": 42,
+        "time": 1793564884801,
+        "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "type": "order",
+        "message": "BUY 5 MOCK · 49.95 · GTC"
+      },
+      {
+        "id": 40,
+        "time": 1793564883316,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 5 @ 50.10 from GLM 5.3 · low."
+      },
+      {
+        "id": 37,
+        "time": 1793564882403,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 3 @ 49.90 from GLM 5.3 · low."
+      },
+      {
+        "id": 33,
+        "time": 1793564881314,
+        "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 1 tool calls · 3316 ms · history retained"
+      },
+      {
+        "id": 32,
+        "time": 1793564881183,
+        "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+        "type": "decision",
+        "message": "GLM 5.3 · low · 2 tool calls · 3315 ms · history retained"
+      },
+      {
+        "id": 31,
+        "time": 1793564881183,
+        "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.10 · GTC"
+      },
+      {
+        "id": 29,
+        "time": 1793564881183,
+        "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+        "type": "order",
+        "message": "BUY 5 MOCK · 49.90 · GTC"
+      },
+      {
+        "id": 25,
+        "time": 1793564879357,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 2 @ 49.75 from DeepSeek V4.1 Flash."
+      },
+      {
+        "id": 22,
+        "time": 1793564878359,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 4 @ 50.25 from DeepSeek V4.1 Flash."
+      },
+      {
+        "id": 19,
+        "time": 1793564878094,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 1 @ 50.25 from DeepSeek V4.1 Flash."
+      },
+      {
+        "id": 14,
+        "time": 1793564877106,
+        "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 2 tool calls · 3305 ms · history retained"
+      },
+      {
+        "id": 13,
+        "time": 1793564877106,
+        "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.25 · GTC"
+      },
+      {
+        "id": 11,
+        "time": 1793564877106,
+        "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "type": "order",
+        "message": "BUY 5 MOCK · 49.75 · GTC"
+      },
+      {
+        "id": 9,
+        "time": 1793564877006,
+        "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+        "type": "decision",
+        "message": "GLM 5.3 · low · 2 tool calls · 3303 ms · history retained"
+      },
+      {
+        "id": 8,
+        "time": 1793564877006,
+        "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+        "type": "order",
+        "message": "SELL 5 MOCK · 50.50 · GTC"
+      },
+      {
+        "id": 6,
+        "time": 1793564877006,
+        "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+        "type": "order",
+        "message": "BUY 5 MOCK · 49.50 · GTC"
+      },
+      {
+        "id": 4,
+        "time": 1793564872965,
+        "agentId": "$system",
+        "type": "system",
+        "message": "Game started. Orders close in 30 seconds."
+      },
+      {
+        "id": 3,
+        "time": 1793564872526,
+        "agentId": "$system",
+        "type": "system",
+        "message": "Lobby created. Market relative mode. One ticker. 30 seconds."
+      },
+      {
+        "id": 2,
+        "time": 1793564872526,
+        "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+        "type": "system",
+        "message": "GLM 5.3 · low joined the arena."
+      },
+      {
+        "id": 1,
+        "time": 1793564872526,
+        "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+        "type": "system",
+        "message": "DeepSeek V4.1 Flash joined the arena."
+      }
+    ],
+    "series": [
+      {
+        "time": 1793564878094,
+        "price": 50.25,
+        "volume": 1
+      },
+      {
+        "time": 1793564878359,
+        "price": 50.25,
+        "volume": 5
+      },
+      {
+        "time": 1793564879357,
+        "price": 49.75,
+        "volume": 7
+      },
+      {
+        "time": 1793564882403,
+        "price": 49.9,
+        "volume": 10
+      },
+      {
+        "time": 1793564883316,
+        "price": 50.1,
+        "volume": 15
+      },
+      {
+        "time": 1793564885955,
+        "price": 49.95,
+        "volume": 18
+      },
+      {
+        "time": 1793564891428,
+        "price": 50.15,
+        "volume": 20
+      },
+      {
+        "time": 1793564893610,
+        "price": 50.15,
+        "volume": 23
+      },
+      {
+        "time": 1793564895718,
+        "price": 50.05,
+        "volume": 27
+      },
+      {
+        "time": 1793564896318,
+        "price": 50.05,
+        "volume": 28
+      },
+      {
+        "time": 1793564901466,
+        "price": 50.3,
+        "volume": 30
+      },
+      {
+        "time": 1793564901916,
+        "price": 50.3,
+        "volume": 31
+      },
+      {
+        "time": 1793564901969,
+        "price": 50.2,
+        "volume": 32
+      },
+      {
+        "time": 1793564902148,
+        "price": 50.3,
+        "volume": 34
+      }
+    ]
+  },
+  "trajectories": [
+    {
+      "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+      "messages": [
+        {
+          "id": 1606,
+          "time": 1793564873407,
+          "decisionId": "d4456373-7e5a-4a85-9d03-92b364bb3d36",
+          "step": 0,
+          "message": {
+            "role": "user",
+            "content": "{\"serverTime\":1793564873407,\"remainingMs\":29558,\"lastPrice\":null,\"bestBid\":null,\"bestAsk\":null,\"position\":0,\"pnl\":0,\"openOrders\":0,\"atlasFillsSinceLastTurn\":0,\"atlasFillsTotal\":0}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1610,
+          "time": 1793564877106,
+          "decisionId": "d4456373-7e5a-4a85-9d03-92b364bb3d36",
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": "The book is empty and no price is supplied, so I'll seed a two-sided market around a neutral 50.00 with a tight spread to attract Atlas flow, keeping inventory small.",
+            "tool_calls": [
+              {
+                "id": "call_resp_01a198cc-150a-70f1-8519-84a3a64f6fbb_0",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"side\":\"buy\",\"quantity\":5,\"price\":49.75,\"requestId\":\"seed-b1\"}"
+                }
+              },
+              {
+                "id": "call_resp_01a198cc-150a-70f1-8519-84a3a64f6fbb_1",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"side\":\"sell\",\"quantity\":5,\"price\":50.25,\"requestId\":\"seed-s1\"}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1611,
+          "time": 1793564877106,
+          "decisionId": "d4456373-7e5a-4a85-9d03-92b364bb3d36",
+          "step": 2,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-150a-70f1-8519-84a3a64f6fbb_0",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_10\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1612,
+          "time": 1793564877106,
+          "decisionId": "d4456373-7e5a-4a85-9d03-92b364bb3d36",
+          "step": 3,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-150a-70f1-8519-84a3a64f6fbb_1",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_12\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1614,
+          "time": 1793564877582,
+          "decisionId": "fe4a3f8b-a44f-4e46-b43f-1269329c3ec5",
+          "step": 0,
+          "message": {
+            "role": "user",
+            "content": "{\"serverTime\":1793564877582,\"remainingMs\":25383,\"lastPrice\":null,\"bestBid\":49.75,\"bestAsk\":50.25,\"position\":0,\"pnl\":0,\"openOrders\":2,\"atlasFillsSinceLastTurn\":0,\"atlasFillsTotal\":0}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1618,
+          "time": 1793564881314,
+          "decisionId": "fe4a3f8b-a44f-4e46-b43f-1269329c3ec5",
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": "My quotes are the only book at 49.75/50.25, spread 0.50 which qualifies for Atlas. No fills yet; I'll tighten slightly to be more competitive and check the book.",
+            "tool_calls": [
+              {
+                "id": "call_resp_01a198cc-2578-7033-82cb-aad983181fcc_0",
+                "type": "function",
+                "function": {
+                  "name": "get_order_book",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1619,
+          "time": 1793564881314,
+          "decisionId": "fe4a3f8b-a44f-4e46-b43f-1269329c3ec5",
+          "step": 2,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-2578-7033-82cb-aad983181fcc_0",
+            "content": "{\"action\":\"get_order_book\",\"ok\":true,\"result\":{\"botMode\":\"market_relative\",\"riskCapacity\":{\"maxPosition\":20,\"reservedBuy\":3,\"reservedSell\":0,\"buyCapacity\":20,\"sellCapacity\":17},\"gameId\":\"game_e810f816-c5b1-4c2a-b973-f08c3204d81b\",\"ticker\":\"MOCK\",\"status\":\"running\",\"remainingMs\":21651,\"durationMs\":30000,\"serverTime\":1793564881314,\"scoringMode\":\"market_vwap\",\"valuation\":{\"price\":50,\"source\":\"midpoint\",\"bestBid\":49.9,\"bestAsk\":50.1,\"frozen\":false},\"lastPrice\":49.75,\"book\":{\"ticker\":\"MOCK\",\"bids\":[{\"price\":49.9,\"quantity\":5,\"orders\":1},{\"price\":49.75,\"quantity\":3,\"orders\":1}],\"asks\":[{\"price\":50.1,\"quantity\":5,\"orders\":1}],\"bestBid\":49.9,\"bestAsk\":50.1,\"spread\":0.2},\"atlas\":{\"executionMode\":\"limit_ioc\",\"meanIntervalMs\":1000,\"commitment\":\"1eaa8437c3253a61d532dbf2d94202a7953c68cb22ef4071e6c87178112d7949\",\"center\":null,\"nonce\":null,\"secret\":null,\"ticks\":[{\"time\":1793564873278,\"side\":\"sell\",\"selection\":\"best\",\"distance\":0.27,\"bestBid\":null,\"bestAsk\":null,\"skipReason\":\"one_sided\",\"requestedQuantity\":4,\"filledQuantity\":0,\"canceledQuantity\":4,\"averageFillPrice\":null,\"bestAvailablePrice\":null,\"worstAvailablePrice\":null,\"executions\":[]},{\"time\":1793564874079,\"side\":\"buy\",\"selection\":\"best\",\"distance\":0.27,\"bestBid\":null,\"bestAsk\":null,\"skipReason\":\"one_sided\",\"requestedQuantity\":4,\"filledQuantity\":0,\"canceledQuantity\":4,\"averageFillPrice\":null,\"bestAvailablePrice\":null,\"worstAvailablePrice\":null,\"executions\":[]},{\"time\":1793564875557,\"side\":\"buy\",\"selection\":\"best\",\"distance\":0.42,\"bestBid\":null,\"bestAsk\":null,\"skipReason\":\"one_sided\",\"requestedQuantity\":3,\"filledQuantity\":0,\"canceledQuantity\":3,\"averageFillPrice\":null,\"bestAvailablePrice\":null,\"worstAvailablePrice\":null,\"executions\":[]},{\"time\":1793564877419,\"side\":\"buy\",\"selection\":\"best\",\"limitPrice\":50.18,\"referenceMid\":50,\"distance\":0.18,\"bestBid\":49.75,\"bestAsk\":50.25,\"skipReason\":\"no_executable_liquidity\",\"requestedQuantity\":2,\"filledQuantity\":0,\"canceledQuantity\":2,\"averageFillPrice\":null,\"bestAvailablePrice\":50.25,\"worstAvailablePrice\":50.5,\"executions\":[]},{\"time\":1793564878055,\"side\":\"sell\",\"selection\":\"best\",\"limitPrice\":49.81,\"referenceMid\":50,\"distance\":0.19,\"bestBid\":49.75,\"bestAsk\":50.25,\"skipReason\":\"no_executable_liquidity\",\"requestedQuantity\":1,\"filledQuantity\":0,\"canceledQuantity\":1,\"averageFillPrice\":null,\"bestAvailablePrice\":49.75,\"worstAvailablePrice\":49.5,\"executions\":[]},{\"time\":1793564878094,\"side\":\"buy\",\"selection\":\"best\",\"limitPrice\":50.34,\"referenceMid\":50,\"distance\":0.34,\"bestBid\":49.75,\"bestAsk\":50.25,\"requestedQuantity\":1,\"filledQuantity\":1,\"canceledQuantity\":0,\"averageFillPrice\":50.25,\"bestAvailablePrice\":50.25,\"worstAvailablePrice\":50.5,\"executions\":[{\"price\":50.25,\"quantity\":1,\"maker\":\"other\"}]},{\"time\":1793564878359,\"side\":\"buy\",\"selection\":\"best\",\"limitPrice\":50.31,\"referenceMid\":50,\"distance\":0.31,\"bestBid\":49.75,\"bestAsk\":50.25,\"requestedQuantity\":4,\"filledQuantity\":4,\"canceledQuantity\":0,\"averageFillPrice\":50.25,\"bestAvailablePrice\":50.25,\"worstAvailablePrice\":50.5,\"executions\":[{\"price\":50.25,\"quantity\":4,\"maker\":\"other\"}]},{\"time\":1793564879357,\"side\":\"sell\",\"selection\":\"best\",\"limitPrice\":49.63,\"referenceMid\":50.125,\"distance\":0.5,\"bestBid\":49.75,\"bestAsk\":50.5,\"requestedQuantity\":2,\"filledQuantity\":2,\"canceledQuantity\":0,\"averageFillPrice\":49.75,\"bestAvailablePrice\":49.75,\"worstAvailablePrice\":49.5,\"executions\":[{\"price\":49.75,\"quantity\":2,\"maker\":\"other\"}]},{\"time\":1793564879840,\"side\":\"sell\",\"selection\":\"best\",\"limitPrice\":50.03,\"referenceMid\":50.125,\"distance\":0.1,\"bestBid\":49.75,\"bestAsk\":50.5,\"skipReason\":\"no_executable_liquidity\",\"requestedQuantity\":4,\"filledQuantity\":0,\"canceledQuantity\":4,\"averageFillPrice\":null,\"bestAvailablePrice\":49.75,\"worstAvailablePrice\":49.5,\"executions\":[]},{\"time\":1793564880097,\"side\":\"buy\",\"selection\":\"best\",\"limitPrice\":50.14,\"referenceMid\":50.125,\"distance\":0.02,\"bestBid\":49.75,\"bestAsk\":50.5,\"skipReason\":\"no_executable_liquidity\",\"requestedQuantity\":4,\"filledQuantity\":0,\"canceledQuantity\":4,\"averageFillPrice\":null,\"bestAvailablePrice\":50.5,\"worstAvailablePrice\":50.5,\"executions\":[]}],\"intervalMs\":1000,\"attempts\":10},\"position\":{\"position\":-3,\"cash\":151.75,\"pnl\":1.75,\"realizedPnl\":1,\"unrealizedPnl\":0.75,\"averageEntry\":50.25,\"fills\":3,\"makerFills\":3,\"takerFills\":0,\"peakPosition\":5,\"maxDrawdown\":0.225},\"openOrders\":[{\"id\":\"ord_10\",\"side\":\"buy\",\"price\":49.75,\"quantity\":3,\"filled\":0,\"ageMs\":null}],\"recentFills\":[{\"time\":1793564879357,\"side\":\"sell\",\"price\":49.75,\"quantity\":2,\"taker\":\"other\",\"maker\":\"other\"},{\"time\":1793564878359,\"side\":\"buy\",\"price\":50.25,\"quantity\":4,\"taker\":\"other\",\"maker\":\"other\"},{\"time\":1793564878094,\"side\":\"buy\",\"price\":50.25,\"quantity\":1,\"taker\":\"other\",\"maker\":\"other\"}]}}"
+          },
+          "replay": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-2578-7033-82cb-aad983181fcc_0",
+            "content": "{\"ephemeral\":true,\"note\":\"Viewed the order book (3 levels), your 1 open orders, position, recent fills and 10 Atlas executions on that turn; call the tool again for current data.\"}"
+          }
+        },
+        {
+          "id": 1621,
+          "time": 1793564884801,
+          "decisionId": "fe4a3f8b-a44f-4e46-b43f-1269329c3ec5",
+          "step": 3,
+          "message": {
+            "role": "assistant",
+            "content": "I got filled: sold 5 at 50.25 (my ask) and bought 2 at 49.75 — now short 3. Others are quoting 49.90/50.10. I'll re-quote tighter around 50 to capture Atlas flow and manage inventory back toward flat.",
+            "tool_calls": [
+              {
+                "id": "call_resp_01a198cc-3328-7666-bb84-6bae45200d7e_0",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"side\":\"buy\",\"quantity\":5,\"price\":49.95,\"requestId\":\"b2\"}"
+                }
+              },
+              {
+                "id": "call_resp_01a198cc-3328-7666-bb84-6bae45200d7e_1",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"side\":\"sell\",\"quantity\":5,\"price\":50.15,\"requestId\":\"s2\"}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1622,
+          "time": 1793564884801,
+          "decisionId": "fe4a3f8b-a44f-4e46-b43f-1269329c3ec5",
+          "step": 4,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-3328-7666-bb84-6bae45200d7e_0",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_41\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1623,
+          "time": 1793564884801,
+          "decisionId": "fe4a3f8b-a44f-4e46-b43f-1269329c3ec5",
+          "step": 5,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-3328-7666-bb84-6bae45200d7e_1",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_43\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1624,
+          "time": 1793564885322,
+          "decisionId": "a1a99cfb-a203-41f4-83e1-7529319e3cdf",
+          "step": 0,
+          "message": {
+            "role": "user",
+            "content": "{\"serverTime\":1793564885322,\"remainingMs\":17643,\"lastPrice\":50.1,\"bestBid\":49.95,\"bestAsk\":50.15,\"position\":-3,\"pnl\":1.6,\"openOrders\":3,\"atlasFillsSinceLastTurn\":5,\"atlasFillsTotal\":5}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1627,
+          "time": 1793564888863,
+          "decisionId": "a1a99cfb-a203-41f4-83e1-7529319e3cdf",
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": "Atlas is active (5 fills) and last price is 50.10. I'm short 3 with a small profit. I'll check my orders and current book to avoid redundancy and manage inventory.",
+            "tool_calls": [
+              {
+                "id": "call_resp_01a198cc-42f9-7afc-99a7-6aa77e1f1033_0",
+                "type": "function",
+                "function": {
+                  "name": "get_order_book",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1628,
+          "time": 1793564888863,
+          "decisionId": "a1a99cfb-a203-41f4-83e1-7529319e3cdf",
+          "step": 2,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-42f9-7afc-99a7-6aa77e1f1033_0",
+            "content": "{\"action\":\"get_order_book\",\"ok\":true,\"result\":{\"botMode\":\"market_relative\",\"riskCapacity\":{\"maxPosition\":20,\"reservedBuy\":5,\"reservedSell\":5,\"buyCapacity\":15,\"sellCapacity\":15},\"gameId\":\"game_e810f816-c5b1-4c2a-b973-f08c3204d81b\",\"ticker\":\"MOCK\",\"status\":\"running\",\"remainingMs\":14102,\"durationMs\":30000,\"serverTime\":1793564888863,\"scoringMode\":\"market_vwap\",\"valuation\":{\"price\":50.05,\"source\":\"midpoint\",\"bestBid\":49.95,\"bestAsk\":50.15,\"frozen\":false},\"lastPrice\":49.95,\"book\":{\"ticker\":\"MOCK\",\"bids\":[{\"price\":49.95,\"quantity\":2,\"orders\":1},{\"price\":49.9,\"quantity\":2,\"orders\":1},{\"price\":49.75,\"quantity\":3,\"orders\":1}],\"asks\":[{\"price\":50.15,\"quantity\":5,\"orders\":1}],\"bestBid\":49.95,\"bestAsk\":50.15,\"spread\":0.2},\"atlas\":{\"executionMode\":\"limit_ioc\",\"meanIntervalMs\":1000,\"commitment\":\"1eaa8437c3253a61d532dbf2d94202a7953c68cb22ef4071e6c87178112d7949\",\"center\":null,\"nonce\":null,\"secret\":null,\"ticks\":[{\"time\":1793564873278,\"side\":\"sell\",\"selection\":\"best\",\"distance\":0.27,\"bestBid\":null,\"bestAsk\":null,\"skipReason\":\"one_sided\",\"requestedQuantity\":4,\"filledQuantity\":0,\"canceledQuantity\":4,\"averageFillPrice\":null,\"bestAvailablePrice\":null,\"worstAvailablePrice\":null,\"executions\":[]},{\"time\":1793564874079,\"side\":\"buy\",\"selection\":\"best\",\"distance\":0.27,\"bestBid\":null,\"bestAsk\":null,\"skipReason\":\"one_sided\",\"requestedQuantity\":4,\"filledQuantity\":0,\"canceledQuantity\":4,\"averageFillPrice\":null,\"bestAvailablePrice\":null,\"worstAvailablePrice\":null,\"executions\":[]},{\"time\":1793564875557,\"side\":\"buy\",\"selection\":\"best\",\"distance\":0.42,\"bestBid\":null,\"bestAsk\":null,\"skipReason\":\"one_sided\",\"requestedQuantity\":3,\"filledQuantity\":0,\"canceledQuantity\":3,\"averageFillPrice\":null,\"bestAvailablePrice\":null,\"worstAvailablePrice\":null,\"executions\":[]},{\"time\":1793564877419,\"side\":\"buy\",\"selection\":\"best\",\"limitPrice\":50.18,\"referenceMid\":50,\"distance\":0.18,\"bestBid\":49.75,\"bestAsk\":50.25,\"skipReason\":\"no_executable_liquidity\",\"requestedQuantity\":2,\"filledQuantity\":0,\"canceledQuantity\":2,\"averageFillPrice\":null,\"bestAvailablePrice\":50.25,\"worstAvailablePrice\":50.5,\"executions\":[]},{\"time\":1793564878055,\"side\":\"sell\",\"selection\":\"best\",\"limitPrice\":49.81,\"referenceMid\":50,\"distance\":0.19,\"bestBid\":49.75,\"bestAsk\":50.25,\"skipReason\":\"no_executable_liquidity\",\"requestedQuantity\":1,\"filledQuantity\":0,\"canceledQuantity\":1,\"averageFillPrice\":null,\"bestAvailablePrice\":49.75,\"worstAvailablePrice\":49.5,\"executions\":[]},{\"time\":1793564878094,\"side\":\"buy\",\"selection\":\"best\",\"limitPrice\":50.34,\"referenceMid\":50,\"distance\":0.34,\"bestBid\":49.75,\"bestAsk\":50.25,\"requestedQuantity\":1,\"filledQuantity\":1,\"canceledQuantity\":0,\"averageFillPrice\":50.25,\"bestAvailablePrice\":50.25,\"worstAvailablePrice\":50.5,\"executions\":[{\"price\":50.25,\"quantity\":1,\"maker\":\"other\"}]},{\"time\":1793564878359,\"side\":\"buy\",\"selection\":\"best\",\"limitPrice\":50.31,\"referenceMid\":50,\"distance\":0.31,\"bestBid\":49.75,\"bestAsk\":50.25,\"requestedQuantity\":4,\"filledQuantity\":4,\"canceledQuantity\":0,\"averageFillPrice\":50.25,\"bestAvailablePrice\":50.25,\"worstAvailablePrice\":50.5,\"executions\":[{\"price\":50.25,\"quantity\":4,\"maker\":\"other\"}]},{\"time\":1793564879357,\"side\":\"sell\",\"selection\":\"best\",\"limitPrice\":49.63,\"referenceMid\":50.125,\"distance\":0.5,\"bestBid\":49.75,\"bestAsk\":50.5,\"requestedQuantity\":2,\"filledQuantity\":2,\"canceledQuantity\":0,\"averageFillPrice\":49.75,\"bestAvailablePrice\":49.75,\"worstAvailablePrice\":49.5,\"executions\":[{\"price\":49.75,\"quantity\":2,\"maker\":\"other\"}]},{\"time\":1793564879840,\"side\":\"sell\",\"selection\":\"best\",\"limitPrice\":50.03,\"referenceMid\":50.125,\"distance\":0.1,\"bestBid\":49.75,\"bestAsk\":50.5,\"skipReason\":\"no_executable_liquidity\",\"requestedQuantity\":4,\"filledQuantity\":0,\"canceledQuantity\":4,\"averageFillPrice\":null,\"bestAvailablePrice\":49.75,\"worstAvailablePrice\":49.5,\"executions\":[]},{\"time\":1793564880097,\"side\":\"buy\",\"selection\":\"best\",\"limitPrice\":50.14,\"referenceMid\":50.125,\"distance\":0.02,\"bestBid\":49.75,\"bestAsk\":50.5,\"skipReason\":\"no_executable_liquidity\",\"requestedQuantity\":4,\"filledQuantity\":0,\"canceledQuantity\":4,\"averageFillPrice\":null,\"bestAvailablePrice\":50.5,\"worstAvailablePrice\":50.5,\"executions\":[]},{\"time\":1793564882128,\"side\":\"sell\",\"selection\":\"best\",\"limitPrice\":49.97,\"referenceMid\":50,\"distance\":0.03,\"bestBid\":49.9,\"bestAsk\":50.1,\"skipReason\":\"no_executable_liquidity\",\"requestedQuantity\":2,\"filledQuantity\":0,\"canceledQuantity\":2,\"averageFillPrice\":null,\"bestAvailablePrice\":49.9,\"worstAvailablePrice\":49.75,\"executions\":[]},{\"time\":1793564882403,\"side\":\"sell\",\"selection\":\"best\",\"limitPrice\":49.73,\"referenceMid\":50,\"distance\":0.27,\"bestBid\":49.9,\"bestAsk\":50.1,\"requestedQuantity\":3,\"filledQuantity\":3,\"canceledQuantity\":0,\"averageFillPrice\":49.9,\"bestAvailablePrice\":49.9,\"worstAvailablePrice\":49.75,\"executions\":[{\"price\":49.9,\"quantity\":3,\"maker\":\"other\"}]},{\"time\":1793564883316,\"side\":\"buy\",\"selection\":\"best\",\"limitPrice\":50.14,\"referenceMid\":50,\"distance\":0.14,\"bestBid\":49.9,\"bestAsk\":50.1,\"requestedQuantity\":5,\"filledQuantity\":5,\"canceledQuantity\":0,\"averageFillPrice\":50.1,\"bestAvailablePrice\":50.1,\"worstAvailablePrice\":50.1,\"executions\":[{\"price\":50.1,\"quantity\":5,\"maker\":\"other\"}]},{\"time\":1793564883838,\"side\":\"sell\",\"selection\":\"best\",\"distance\":0.06,\"bestBid\":49.9,\"bestAsk\":null,\"skipReason\":\"one_sided\",\"requestedQuantity\":4,\"filledQuantity\":0,\"canceledQuantity\":4,\"averageFillPrice\":null,\"bestAvailablePrice\":49.9,\"worstAvailablePrice\":49.75,\"executions\":[]},{\"time\":1793564885955,\"side\":\"sell\",\"selection\":\"best\",\"limitPrice\":49.81,\"referenceMid\":50.05,\"distance\":0.24,\"bestBid\":49.95,\"bestAsk\":50.15,\"requestedQuantity\":3,\"filledQuantity\":3,\"canceledQuantity\":0,\"averageFillPrice\":49.95,\"bestAvailablePrice\":49.95,\"worstAvailablePrice\":49.75,\"executions\":[{\"price\":49.95,\"quantity\":3,\"maker\":\"other\"}]}],\"intervalMs\":1000,\"attempts\":15},\"position\":{\"position\":0,\"cash\":1.9,\"pnl\":1.9,\"realizedPnl\":1.9,\"unrealizedPnl\":0,\"averageEntry\":null,\"fills\":4,\"makerFills\":4,\"takerFills\":0,\"peakPosition\":5,\"maxDrawdown\":0.3},\"openOrders\":[{\"id\":\"ord_10\",\"side\":\"buy\",\"price\":49.75,\"quantity\":3,\"filled\":0,\"ageMs\":null},{\"id\":\"ord_41\",\"side\":\"buy\",\"price\":49.95,\"quantity\":2,\"filled\":0,\"ageMs\":null},{\"id\":\"ord_43\",\"side\":\"sell\",\"price\":50.15,\"quantity\":5,\"filled\":0,\"ageMs\":null}],\"recentFills\":[{\"time\":1793564885955,\"side\":\"sell\",\"price\":49.95,\"quantity\":3,\"taker\":\"other\",\"maker\":\"other\"},{\"time\":1793564883316,\"side\":\"buy\",\"price\":50.1,\"quantity\":5,\"taker\":\"other\",\"maker\":\"other\"},{\"time\":1793564882403,\"side\":\"sell\",\"price\":49.9,\"quantity\":3,\"taker\":\"other\",\"maker\":\"other\"},{\"time\":1793564879357,\"side\":\"sell\",\"price\":49.75,\"quantity\":2,\"taker\":\"other\",\"maker\":\"other\"},{\"time\":1793564878359,\"side\":\"buy\",\"price\":50.25,\"quantity\":4,\"taker\":\"other\",\"maker\":\"other\"},{\"time\":1793564878094,\"side\":\"buy\",\"price\":50.25,\"quantity\":1,\"taker\":\"other\",\"maker\":\"other\"}]}}"
+          },
+          "replay": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-42f9-7afc-99a7-6aa77e1f1033_0",
+            "content": "{\"ephemeral\":true,\"note\":\"Viewed the order book (4 levels), your 3 open orders, position, recent fills and 15 Atlas executions on that turn; call the tool again for current data.\"}"
+          }
+        },
+        {
+          "id": 1634,
+          "time": 1793564894367,
+          "decisionId": "a1a99cfb-a203-41f4-83e1-7529319e3cdf",
+          "step": 3,
+          "message": {
+            "role": "assistant",
+            "content": "I'm flat with +1.90 realized. Atlas flow is steady around 50.00-50.10. My ask at 50.15 is the only ask; I'll tighten both sides to be the best quote and capture more flow, keeping the 49.75 bid as backup.",
+            "tool_calls": [
+              {
+                "id": "call_resp_01a198cc-50a1-76f9-b708-7ff99f03c9f0_0",
+                "type": "function",
+                "function": {
+                  "name": "replace_order",
+                  "arguments": "{\"orderId\":\"ord_41\",\"side\":\"buy\",\"quantity\":5,\"price\":49.98,\"requestId\":\"b3\"}"
+                }
+              },
+              {
+                "id": "call_resp_01a198cc-50a1-76f9-b708-7ff99f03c9f0_1",
+                "type": "function",
+                "function": {
+                  "name": "replace_order",
+                  "arguments": "{\"orderId\":\"ord_43\",\"side\":\"sell\",\"quantity\":5,\"price\":50.12,\"requestId\":\"s3\"}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1635,
+          "time": 1793564894367,
+          "decisionId": "a1a99cfb-a203-41f4-83e1-7529319e3cdf",
+          "step": 4,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-50a1-76f9-b708-7ff99f03c9f0_0",
+            "content": "{\"action\":\"replace_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_59\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1636,
+          "time": 1793564894367,
+          "decisionId": "a1a99cfb-a203-41f4-83e1-7529319e3cdf",
+          "step": 5,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-50a1-76f9-b708-7ff99f03c9f0_1",
+            "content": "{\"action\":\"replace_order\",\"ok\":false,\"error\":\"Order not found, already filled, or not owned by this agent.\"}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1637,
+          "time": 1793564894728,
+          "decisionId": "5cb9a474-381e-4152-8f77-60a4fa4e6f94",
+          "step": 0,
+          "message": {
+            "role": "user",
+            "content": "{\"serverTime\":1793564894728,\"remainingMs\":8237,\"lastPrice\":50.15,\"bestBid\":49.98,\"bestAsk\":null,\"position\":-5,\"pnl\":1.9,\"openOrders\":2,\"atlasFillsSinceLastTurn\":3,\"atlasFillsTotal\":8}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1644,
+          "time": 1793564898263,
+          "decisionId": "5cb9a474-381e-4152-8f77-60a4fa4e6f94",
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": "My ask filled (now short 5) and the ask side is empty. With 8 seconds left, the settlement VWAP will be set by final-window trades. I'm short 5, so I want to buy back near the current price and also supply the ask to keep flow going.",
+            "tool_calls": [
+              {
+                "id": "call_resp_01a198cc-67b1-73c6-9d7c-632a1fc08767_0",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"side\":\"buy\",\"quantity\":5,\"price\":50.2,\"requestId\":\"b4\"}"
+                }
+              },
+              {
+                "id": "call_resp_01a198cc-67b1-73c6-9d7c-632a1fc08767_1",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"side\":\"sell\",\"quantity\":5,\"price\":50.3,\"requestId\":\"s4\"}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1645,
+          "time": 1793564898263,
+          "decisionId": "5cb9a474-381e-4152-8f77-60a4fa4e6f94",
+          "step": 2,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-67b1-73c6-9d7c-632a1fc08767_0",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_74\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1646,
+          "time": 1793564898263,
+          "decisionId": "5cb9a474-381e-4152-8f77-60a4fa4e6f94",
+          "step": 3,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-67b1-73c6-9d7c-632a1fc08767_1",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_76\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1647,
+          "time": 1793564898661,
+          "decisionId": "3c4ddb79-4bb1-4b75-a6fc-87f961dcd2a9",
+          "step": 0,
+          "message": {
+            "role": "user",
+            "content": "{\"serverTime\":1793564898661,\"remainingMs\":4304,\"lastPrice\":50.05,\"bestBid\":50.2,\"bestAsk\":50.3,\"position\":-5,\"pnl\":1.4,\"openOrders\":4,\"atlasFillsSinceLastTurn\":2,\"atlasFillsTotal\":10}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1648,
+          "time": 1793564902396,
+          "decisionId": "3c4ddb79-4bb1-4b75-a6fc-87f961dcd2a9",
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": "Only ~4 seconds left. I'm short 5; I want to flatten to avoid settlement risk. I'll cross the ask to buy back now.",
+            "tool_calls": [
+              {
+                "id": "call_resp_01a198cc-77da-7150-8726-da3c60c85609_0",
+                "type": "function",
+                "function": {
+                  "name": "cancel_all",
+                  "arguments": "{\"requestId\":\"ca1\"}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1649,
+          "time": 1793564902396,
+          "decisionId": "3c4ddb79-4bb1-4b75-a6fc-87f961dcd2a9",
+          "step": 2,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-77da-7150-8726-da3c60c85609_0",
+            "content": "{\"action\":\"cancel_all\",\"ok\":true,\"result\":{\"status\":\"canceled\",\"canceled\":3}}"
+          },
+          "replay": null
+        }
+      ],
+      "name": "DeepSeek V4.1 Flash"
+    },
+    {
+      "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+      "messages": [
+        {
+          "id": 1605,
+          "time": 1793564873270,
+          "decisionId": "2e191b90-ec4b-4db9-b579-db0dc6cd3c9c",
+          "step": 0,
+          "message": {
+            "role": "user",
+            "content": "{\"serverTime\":1793564873270,\"remainingMs\":29695,\"lastPrice\":null,\"bestBid\":null,\"bestAsk\":null,\"position\":0,\"pnl\":0,\"openOrders\":0,\"atlasFillsSinceLastTurn\":0,\"atlasFillsTotal\":0}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1607,
+          "time": 1793564877006,
+          "decisionId": "2e191b90-ec4b-4db9-b579-db0dc6cd3c9c",
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": "Empty book at the start of a 30-second market-relative round. I'll seed a two-sided market around 50 so Atlas flow can execute against my quotes.",
+            "tool_calls": [
+              {
+                "id": "call_resp_01a198cc-14b3-73df-bbf2-630497333f39_0",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"side\": \"buy\", \"type\": \"limit\", \"quantity\": 5, \"price\": 49.5, \"requestId\": \"seed-bid-1\"}"
+                }
+              },
+              {
+                "id": "call_resp_01a198cc-14b3-73df-bbf2-630497333f39_1",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"side\": \"sell\", \"type\": \"limit\", \"quantity\": 5, \"price\": 50.5, \"requestId\": \"seed-ask-1\"}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1608,
+          "time": 1793564877006,
+          "decisionId": "2e191b90-ec4b-4db9-b579-db0dc6cd3c9c",
+          "step": 2,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-14b3-73df-bbf2-630497333f39_0",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_5\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1609,
+          "time": 1793564877006,
+          "decisionId": "2e191b90-ec4b-4db9-b579-db0dc6cd3c9c",
+          "step": 3,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-14b3-73df-bbf2-630497333f39_1",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_7\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1613,
+          "time": 1793564877471,
+          "decisionId": "24eb1ee1-0fbc-43e0-bc3c-598289fcec48",
+          "step": 0,
+          "message": {
+            "role": "user",
+            "content": "{\"serverTime\":1793564877471,\"remainingMs\":25494,\"lastPrice\":null,\"bestBid\":49.75,\"bestAsk\":50.25,\"position\":0,\"pnl\":0,\"openOrders\":2,\"atlasFillsSinceLastTurn\":0,\"atlasFillsTotal\":0}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1615,
+          "time": 1793564881183,
+          "decisionId": "24eb1ee1-0fbc-43e0-bc3c-598289fcec48",
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": "Others have tightened the book to 49.75/50.25, leaving my quotes uncompetitive. I'll re-quote inside that spread.",
+            "tool_calls": [
+              {
+                "id": "call_resp_01a198cc-24fe-78a6-b0d7-2557638571ce_0",
+                "type": "function",
+                "function": {
+                  "name": "replace_order",
+                  "arguments": "{\"orderId\": \"ord_5\", \"side\": \"buy\", \"quantity\": 5, \"price\": 49.9, \"requestId\": \"rebid-1\"}"
+                }
+              },
+              {
+                "id": "call_resp_01a198cc-24fe-78a6-b0d7-2557638571ce_1",
+                "type": "function",
+                "function": {
+                  "name": "replace_order",
+                  "arguments": "{\"orderId\": \"ord_7\", \"side\": \"sell\", \"quantity\": 5, \"price\": 50.1, \"requestId\": \"reask-1\"}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1616,
+          "time": 1793564881183,
+          "decisionId": "24eb1ee1-0fbc-43e0-bc3c-598289fcec48",
+          "step": 2,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-24fe-78a6-b0d7-2557638571ce_0",
+            "content": "{\"action\":\"replace_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_28\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1617,
+          "time": 1793564881183,
+          "decisionId": "24eb1ee1-0fbc-43e0-bc3c-598289fcec48",
+          "step": 3,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-24fe-78a6-b0d7-2557638571ce_1",
+            "content": "{\"action\":\"replace_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_30\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1620,
+          "time": 1793564882255,
+          "decisionId": "673b59ef-749e-4fed-8892-dcd08fd13102",
+          "step": 0,
+          "message": {
+            "role": "user",
+            "content": "{\"serverTime\":1793564882255,\"remainingMs\":20710,\"lastPrice\":49.75,\"bestBid\":49.9,\"bestAsk\":50.1,\"position\":0,\"pnl\":0,\"openOrders\":2,\"atlasFillsSinceLastTurn\":3,\"atlasFillsTotal\":3}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1625,
+          "time": 1793564885795,
+          "decisionId": "673b59ef-749e-4fed-8892-dcd08fd13102",
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": "Atlas has executed 3 times but my position is still flat, so those fills went to others. Let me check the fills to see where Atlas is trading.",
+            "tool_calls": [
+              {
+                "id": "call_resp_01a198cc-3704-78a7-8af3-f9f10ed1a21c_0",
+                "type": "function",
+                "function": {
+                  "name": "get_fills",
+                  "arguments": "{\"limit\": 10}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1626,
+          "time": 1793564885795,
+          "decisionId": "673b59ef-749e-4fed-8892-dcd08fd13102",
+          "step": 2,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-3704-78a7-8af3-f9f10ed1a21c_0",
+            "content": "{\"action\":\"get_fills\",\"ok\":true,\"result\":{\"fills\":[{\"time\":1793564883316,\"side\":\"buy\",\"price\":50.1,\"quantity\":5,\"taker\":\"Atlas\",\"maker\":\"you\"},{\"time\":1793564882403,\"side\":\"sell\",\"price\":49.9,\"quantity\":3,\"taker\":\"Atlas\",\"maker\":\"you\"},{\"time\":1793564879357,\"side\":\"sell\",\"price\":49.75,\"quantity\":2,\"taker\":\"Atlas\",\"maker\":\"other-1\"},{\"time\":1793564878359,\"side\":\"buy\",\"price\":50.25,\"quantity\":4,\"taker\":\"Atlas\",\"maker\":\"other-1\"},{\"time\":1793564878094,\"side\":\"buy\",\"price\":50.25,\"quantity\":1,\"taker\":\"Atlas\",\"maker\":\"other-1\"}]}}"
+          },
+          "replay": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-3704-78a7-8af3-f9f10ed1a21c_0",
+            "content": "{\"ephemeral\":true,\"note\":\"Viewed 5 recent fills on that turn; call the tool again for current data.\"}"
+          }
+        },
+        {
+          "id": 1629,
+          "time": 1793564889502,
+          "decisionId": "673b59ef-749e-4fed-8892-dcd08fd13102",
+          "step": 3,
+          "message": {
+            "role": "assistant",
+            "content": "My quotes are working: I sold 5 at 50.10 and bought 3 at 49.90, netting a small short and positive spread. I'll keep both quotes resting to capture more Atlas flow.",
+            "tool_calls": [
+              {
+                "id": "call_resp_01a198cc-4570-7913-bf8e-9ed655c887a0_0",
+                "type": "function",
+                "function": {
+                  "name": "wait",
+                  "arguments": "{\"reason\": \"Quotes at 49.90/50.10 are filling profitably; keep them resting.\"}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1630,
+          "time": 1793564889502,
+          "decisionId": "673b59ef-749e-4fed-8892-dcd08fd13102",
+          "step": 4,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-4570-7913-bf8e-9ed655c887a0_0",
+            "content": "{\"action\":\"wait\",\"ok\":true,\"result\":{\"status\":\"waiting\"}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1631,
+          "time": 1793564889969,
+          "decisionId": "3696843c-c024-4a23-9716-7624fd7791f8",
+          "step": 0,
+          "message": {
+            "role": "user",
+            "content": "{\"serverTime\":1793564889969,\"remainingMs\":12996,\"lastPrice\":49.95,\"bestBid\":49.95,\"bestAsk\":50.15,\"position\":-2,\"pnl\":0.7,\"openOrders\":1,\"atlasFillsSinceLastTurn\":3,\"atlasFillsTotal\":6}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1632,
+          "time": 1793564891511,
+          "decisionId": "3696843c-c024-4a23-9716-7624fd7791f8",
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": "I'm short 2 with +0.70 P&L and one order still resting. Let me check which quote remains and re-establish the other side.",
+            "tool_calls": [
+              {
+                "id": "call_resp_01a198cc-5529-76c5-9b19-509b570bde63_0",
+                "type": "function",
+                "function": {
+                  "name": "get_order_book",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1633,
+          "time": 1793564891511,
+          "decisionId": "3696843c-c024-4a23-9716-7624fd7791f8",
+          "step": 2,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-5529-76c5-9b19-509b570bde63_0",
+            "content": "{\"action\":\"get_order_book\",\"ok\":true,\"result\":{\"botMode\":\"market_relative\",\"riskCapacity\":{\"maxPosition\":20,\"reservedBuy\":2,\"reservedSell\":0,\"buyCapacity\":20,\"sellCapacity\":18},\"gameId\":\"game_e810f816-c5b1-4c2a-b973-f08c3204d81b\",\"ticker\":\"MOCK\",\"status\":\"running\",\"remainingMs\":11454,\"durationMs\":30000,\"serverTime\":1793564891511,\"scoringMode\":\"market_vwap\",\"valuation\":{\"price\":50.05,\"source\":\"midpoint\",\"bestBid\":49.95,\"bestAsk\":50.15,\"frozen\":false},\"lastPrice\":50.15,\"book\":{\"ticker\":\"MOCK\",\"bids\":[{\"price\":49.95,\"quantity\":2,\"orders\":1},{\"price\":49.9,\"quantity\":2,\"orders\":1},{\"price\":49.75,\"quantity\":3,\"orders\":1}],\"asks\":[{\"price\":50.15,\"quantity\":3,\"orders\":1}],\"bestBid\":49.95,\"bestAsk\":50.15,\"spread\":0.2},\"atlas\":{\"executionMode\":\"limit_ioc\",\"meanIntervalMs\":1000,\"commitment\":\"1eaa8437c3253a61d532dbf2d94202a7953c68cb22ef4071e6c87178112d7949\",\"center\":null,\"nonce\":null,\"secret\":null,\"ticks\":[{\"time\":1793564873278,\"side\":\"sell\",\"selection\":\"best\",\"distance\":0.27,\"bestBid\":null,\"bestAsk\":null,\"skipReason\":\"one_sided\",\"requestedQuantity\":4,\"filledQuantity\":0,\"canceledQuantity\":4,\"averageFillPrice\":null,\"bestAvailablePrice\":null,\"worstAvailablePrice\":null,\"executions\":[]},{\"time\":1793564874079,\"side\":\"buy\",\"selection\":\"best\",\"distance\":0.27,\"bestBid\":null,\"bestAsk\":null,\"skipReason\":\"one_sided\",\"requestedQuantity\":4,\"filledQuantity\":0,\"canceledQuantity\":4,\"averageFillPrice\":null,\"bestAvailablePrice\":null,\"worstAvailablePrice\":null,\"executions\":[]},{\"time\":1793564875557,\"side\":\"buy\",\"selection\":\"best\",\"distance\":0.42,\"bestBid\":null,\"bestAsk\":null,\"skipReason\":\"one_sided\",\"requestedQuantity\":3,\"filledQuantity\":0,\"canceledQuantity\":3,\"averageFillPrice\":null,\"bestAvailablePrice\":null,\"worstAvailablePrice\":null,\"executions\":[]},{\"time\":1793564877419,\"side\":\"buy\",\"selection\":\"best\",\"limitPrice\":50.18,\"referenceMid\":50,\"distance\":0.18,\"bestBid\":49.75,\"bestAsk\":50.25,\"skipReason\":\"no_executable_liquidity\",\"requestedQuantity\":2,\"filledQuantity\":0,\"canceledQuantity\":2,\"averageFillPrice\":null,\"bestAvailablePrice\":50.25,\"worstAvailablePrice\":50.5,\"executions\":[]},{\"time\":1793564878055,\"side\":\"sell\",\"selection\":\"best\",\"limitPrice\":49.81,\"referenceMid\":50,\"distance\":0.19,\"bestBid\":49.75,\"bestAsk\":50.25,\"skipReason\":\"no_executable_liquidity\",\"requestedQuantity\":1,\"filledQuantity\":0,\"canceledQuantity\":1,\"averageFillPrice\":null,\"bestAvailablePrice\":49.75,\"worstAvailablePrice\":49.5,\"executions\":[]},{\"time\":1793564878094,\"side\":\"buy\",\"selection\":\"best\",\"limitPrice\":50.34,\"referenceMid\":50,\"distance\":0.34,\"bestBid\":49.75,\"bestAsk\":50.25,\"requestedQuantity\":1,\"filledQuantity\":1,\"canceledQuantity\":0,\"averageFillPrice\":50.25,\"bestAvailablePrice\":50.25,\"worstAvailablePrice\":50.5,\"executions\":[{\"price\":50.25,\"quantity\":1,\"maker\":\"other\"}]},{\"time\":1793564878359,\"side\":\"buy\",\"selection\":\"best\",\"limitPrice\":50.31,\"referenceMid\":50,\"distance\":0.31,\"bestBid\":49.75,\"bestAsk\":50.25,\"requestedQuantity\":4,\"filledQuantity\":4,\"canceledQuantity\":0,\"averageFillPrice\":50.25,\"bestAvailablePrice\":50.25,\"worstAvailablePrice\":50.5,\"executions\":[{\"price\":50.25,\"quantity\":4,\"maker\":\"other\"}]},{\"time\":1793564879357,\"side\":\"sell\",\"selection\":\"best\",\"limitPrice\":49.63,\"referenceMid\":50.125,\"distance\":0.5,\"bestBid\":49.75,\"bestAsk\":50.5,\"requestedQuantity\":2,\"filledQuantity\":2,\"canceledQuantity\":0,\"averageFillPrice\":49.75,\"bestAvailablePrice\":49.75,\"worstAvailablePrice\":49.5,\"executions\":[{\"price\":49.75,\"quantity\":2,\"maker\":\"other\"}]},{\"time\":1793564879840,\"side\":\"sell\",\"selection\":\"best\",\"limitPrice\":50.03,\"referenceMid\":50.125,\"distance\":0.1,\"bestBid\":49.75,\"bestAsk\":50.5,\"skipReason\":\"no_executable_liquidity\",\"requestedQuantity\":4,\"filledQuantity\":0,\"canceledQuantity\":4,\"averageFillPrice\":null,\"bestAvailablePrice\":49.75,\"worstAvailablePrice\":49.5,\"executions\":[]},{\"time\":1793564880097,\"side\":\"buy\",\"selection\":\"best\",\"limitPrice\":50.14,\"referenceMid\":50.125,\"distance\":0.02,\"bestBid\":49.75,\"bestAsk\":50.5,\"skipReason\":\"no_executable_liquidity\",\"requestedQuantity\":4,\"filledQuantity\":0,\"canceledQuantity\":4,\"averageFillPrice\":null,\"bestAvailablePrice\":50.5,\"worstAvailablePrice\":50.5,\"executions\":[]},{\"time\":1793564882128,\"side\":\"sell\",\"selection\":\"best\",\"limitPrice\":49.97,\"referenceMid\":50,\"distance\":0.03,\"bestBid\":49.9,\"bestAsk\":50.1,\"skipReason\":\"no_executable_liquidity\",\"requestedQuantity\":2,\"filledQuantity\":0,\"canceledQuantity\":2,\"averageFillPrice\":null,\"bestAvailablePrice\":49.9,\"worstAvailablePrice\":49.75,\"executions\":[]},{\"time\":1793564882403,\"side\":\"sell\",\"selection\":\"best\",\"limitPrice\":49.73,\"referenceMid\":50,\"distance\":0.27,\"bestBid\":49.9,\"bestAsk\":50.1,\"requestedQuantity\":3,\"filledQuantity\":3,\"canceledQuantity\":0,\"averageFillPrice\":49.9,\"bestAvailablePrice\":49.9,\"worstAvailablePrice\":49.75,\"executions\":[{\"price\":49.9,\"quantity\":3,\"maker\":\"other\"}]},{\"time\":1793564883316,\"side\":\"buy\",\"selection\":\"best\",\"limitPrice\":50.14,\"referenceMid\":50,\"distance\":0.14,\"bestBid\":49.9,\"bestAsk\":50.1,\"requestedQuantity\":5,\"filledQuantity\":5,\"canceledQuantity\":0,\"averageFillPrice\":50.1,\"bestAvailablePrice\":50.1,\"worstAvailablePrice\":50.1,\"executions\":[{\"price\":50.1,\"quantity\":5,\"maker\":\"other\"}]},{\"time\":1793564883838,\"side\":\"sell\",\"selection\":\"best\",\"distance\":0.06,\"bestBid\":49.9,\"bestAsk\":null,\"skipReason\":\"one_sided\",\"requestedQuantity\":4,\"filledQuantity\":0,\"canceledQuantity\":4,\"averageFillPrice\":null,\"bestAvailablePrice\":49.9,\"worstAvailablePrice\":49.75,\"executions\":[]},{\"time\":1793564885955,\"side\":\"sell\",\"selection\":\"best\",\"limitPrice\":49.81,\"referenceMid\":50.05,\"distance\":0.24,\"bestBid\":49.95,\"bestAsk\":50.15,\"requestedQuantity\":3,\"filledQuantity\":3,\"canceledQuantity\":0,\"averageFillPrice\":49.95,\"bestAvailablePrice\":49.95,\"worstAvailablePrice\":49.75,\"executions\":[{\"price\":49.95,\"quantity\":3,\"maker\":\"other\"}]},{\"time\":1793564891428,\"side\":\"buy\",\"selection\":\"best\",\"limitPrice\":50.39,\"referenceMid\":50.05,\"distance\":0.34,\"bestBid\":49.95,\"bestAsk\":50.15,\"requestedQuantity\":2,\"filledQuantity\":2,\"canceledQuantity\":0,\"averageFillPrice\":50.15,\"bestAvailablePrice\":50.15,\"worstAvailablePrice\":50.15,\"executions\":[{\"price\":50.15,\"quantity\":2,\"maker\":\"other\"}]}],\"intervalMs\":1000,\"attempts\":16},\"position\":{\"position\":-2,\"cash\":100.8,\"pnl\":0.7,\"realizedPnl\":0.6,\"unrealizedPnl\":0.1,\"averageEntry\":50.1,\"fills\":2,\"makerFills\":2,\"takerFills\":0,\"peakPosition\":3,\"maxDrawdown\":0},\"openOrders\":[{\"id\":\"ord_28\",\"side\":\"buy\",\"price\":49.9,\"quantity\":2,\"filled\":0,\"ageMs\":null}],\"recentFills\":[{\"time\":1793564891428,\"side\":\"buy\",\"price\":50.15,\"quantity\":2,\"taker\":\"other\",\"maker\":\"other\"},{\"time\":1793564885955,\"side\":\"sell\",\"price\":49.95,\"quantity\":3,\"taker\":\"other\",\"maker\":\"other\"},{\"time\":1793564883316,\"side\":\"buy\",\"price\":50.1,\"quantity\":5,\"taker\":\"other\",\"maker\":\"other\"},{\"time\":1793564882403,\"side\":\"sell\",\"price\":49.9,\"quantity\":3,\"taker\":\"other\",\"maker\":\"other\"},{\"time\":1793564879357,\"side\":\"sell\",\"price\":49.75,\"quantity\":2,\"taker\":\"other\",\"maker\":\"other\"},{\"time\":1793564878359,\"side\":\"buy\",\"price\":50.25,\"quantity\":4,\"taker\":\"other\",\"maker\":\"other\"},{\"time\":1793564878094,\"side\":\"buy\",\"price\":50.25,\"quantity\":1,\"taker\":\"other\",\"maker\":\"other\"}]}}"
+          },
+          "replay": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-5529-76c5-9b19-509b570bde63_0",
+            "content": "{\"ephemeral\":true,\"note\":\"Viewed the order book (4 levels), your 1 open orders, position, recent fills and 16 Atlas executions on that turn; call the tool again for current data.\"}"
+          }
+        },
+        {
+          "id": 1638,
+          "time": 1793564895034,
+          "decisionId": "3696843c-c024-4a23-9716-7624fd7791f8",
+          "step": 3,
+          "message": {
+            "role": "assistant",
+            "content": "I'm short 2 with +0.70 realized and my buy at 49.90 still resting. The ask side is thin at 50.15, so I'll quote a sell at 50.05 to be best ask and capture Atlas buy flow.",
+            "tool_calls": [
+              {
+                "id": "call_resp_01a198cc-5b16-77b7-99b7-ab9763fb1b50_0",
+                "type": "function",
+                "function": {
+                  "name": "place_order",
+                  "arguments": "{\"side\": \"sell\", \"type\": \"limit\", \"quantity\": 5, \"price\": 50.05, \"requestId\": \"ask-50-05\"}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1639,
+          "time": 1793564895034,
+          "decisionId": "3696843c-c024-4a23-9716-7624fd7791f8",
+          "step": 4,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-5b16-77b7-99b7-ab9763fb1b50_0",
+            "content": "{\"action\":\"place_order\",\"ok\":true,\"result\":{\"orderId\":\"ord_63\",\"status\":\"open\",\"filled\":0,\"resting\":5}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1640,
+          "time": 1793564895461,
+          "decisionId": "42513a9b-dd14-4dc8-ac08-a72d176d6186",
+          "step": 0,
+          "message": {
+            "role": "user",
+            "content": "{\"serverTime\":1793564895461,\"remainingMs\":7504,\"lastPrice\":50.15,\"bestBid\":49.98,\"bestAsk\":50.05,\"position\":-2,\"pnl\":0.77,\"openOrders\":2,\"atlasFillsSinceLastTurn\":2,\"atlasFillsTotal\":8}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1641,
+          "time": 1793564896996,
+          "decisionId": "42513a9b-dd14-4dc8-ac08-a72d176d6186",
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": "My sell at 50.05 is now best ask with the bid at 49.98. I'll keep both quotes resting to keep capturing Atlas flow.",
+            "tool_calls": [
+              {
+                "id": "call_resp_01a198cc-6a9f-76c6-9c28-b5bc61cbd8d2_0",
+                "type": "function",
+                "function": {
+                  "name": "wait",
+                  "arguments": "{\"reason\": \"Best bid/ask are mine at 49.98/50.05; keep quoting for Atlas flow.\"}"
+                }
+              }
+            ]
+          },
+          "replay": null
+        },
+        {
+          "id": 1642,
+          "time": 1793564896996,
+          "decisionId": "42513a9b-dd14-4dc8-ac08-a72d176d6186",
+          "step": 2,
+          "message": {
+            "role": "tool",
+            "tool_call_id": "call_resp_01a198cc-6a9f-76c6-9c28-b5bc61cbd8d2_0",
+            "content": "{\"action\":\"wait\",\"ok\":true,\"result\":{\"status\":\"waiting\"}}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1643,
+          "time": 1793564897485,
+          "decisionId": "2fe65737-80c7-4898-9fd3-5a12499fcceb",
+          "step": 0,
+          "message": {
+            "role": "user",
+            "content": "{\"serverTime\":1793564897485,\"remainingMs\":5480,\"lastPrice\":50.05,\"bestBid\":49.98,\"bestAsk\":null,\"position\":-7,\"pnl\":0.7,\"openOrders\":1,\"atlasFillsSinceLastTurn\":2,\"atlasFillsTotal\":10}"
+          },
+          "replay": null
+        },
+        {
+          "id": 1650,
+          "time": 1793564903012,
+          "decisionId": "2fe65737-80c7-4898-9fd3-5a12499fcceb",
+          "step": 1,
+          "message": {
+            "role": "user",
+            "content": "{\"kind\":\"provider_error\",\"serverTime\":1793564903012,\"error\":\"Game ended before the model replied; no action was executed.\"}"
+          },
+          "replay": null
+        }
+      ],
+      "name": "GLM 5.3 · low"
+    }
+  ],
+  "decisions": [
+    {
+      "id": 214,
+      "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+      "decisionId": "2e191b90-ec4b-4db9-b579-db0dc6cd3c9c",
+      "round": 0,
+      "source": "server",
+      "provider": "sail",
+      "model": "zai-org/GLM-5.3",
+      "reasoningEffort": "low",
+      "temperature": 0.3,
+      "maxTokens": 4096,
+      "observationTime": 1793564873270,
+      "responseTime": 1793564876968,
+      "executionTime": 1793564877006,
+      "observationRevision": 2,
+      "executionRevision": 6,
+      "llmMs": 3303,
+      "executionMs": 38,
+      "stalenessMs": 3736,
+      "casRetries": 0,
+      "promptTokens": 2796,
+      "completionTokens": 145,
+      "observedBestBid": null,
+      "observedBestAsk": null,
+      "executedBestBid": null,
+      "executedBestAsk": null,
+      "bookMoved": false,
+      "late": false,
+      "actions": [
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "buy",
+          "type": "limit",
+          "quantity": 5,
+          "price": 49.5,
+          "marketableAtObservation": false,
+          "orderId": "ord_5",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        },
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "sell",
+          "type": "limit",
+          "quantity": 5,
+          "price": 50.5,
+          "marketableAtObservation": false,
+          "orderId": "ord_7",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        }
+      ],
+      "note": "Empty book at the start of a 30-second market-relative round. I'll seed a two-sided market around 50 so Atlas flow can execute against my quotes.",
+      "reasoning": "Empty book, 30s game. Quote two-sided to seed market. Post bid 49.50 / ask 50.50.",
+      "createdAt": 1793564877006
+    },
+    {
+      "id": 215,
+      "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+      "decisionId": "d4456373-7e5a-4a85-9d03-92b364bb3d36",
+      "round": 0,
+      "source": "server",
+      "provider": "sail",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "reasoningEffort": "none",
+      "temperature": 0.3,
+      "maxTokens": 4096,
+      "observationTime": 1793564873407,
+      "responseTime": 1793564877062,
+      "executionTime": 1793564877106,
+      "observationRevision": 3,
+      "executionRevision": 7,
+      "llmMs": 3305,
+      "executionMs": 44,
+      "stalenessMs": 3699,
+      "casRetries": 0,
+      "promptTokens": 3003,
+      "completionTokens": 210,
+      "observedBestBid": null,
+      "observedBestAsk": null,
+      "executedBestBid": 49.5,
+      "executedBestAsk": 50.5,
+      "bookMoved": true,
+      "late": false,
+      "actions": [
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "buy",
+          "type": "limit",
+          "quantity": 5,
+          "price": 49.75,
+          "marketableAtObservation": false,
+          "orderId": "ord_10",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        },
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "sell",
+          "type": "limit",
+          "quantity": 5,
+          "price": 50.25,
+          "marketableAtObservation": false,
+          "orderId": "ord_12",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        }
+      ],
+      "note": "The book is empty and no price is supplied, so I'll seed a two-sided market around a neutral 50.00 with a tight spread to attract Atlas flow, keeping inventory small.",
+      "reasoning": null,
+      "createdAt": 1793564877106
+    },
+    {
+      "id": 216,
+      "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+      "decisionId": "24eb1ee1-0fbc-43e0-bc3c-598289fcec48",
+      "round": 0,
+      "source": "server",
+      "provider": "sail",
+      "model": "zai-org/GLM-5.3",
+      "reasoningEffort": "low",
+      "temperature": 0.3,
+      "maxTokens": 4096,
+      "observationTime": 1793564877471,
+      "responseTime": 1793564881142,
+      "executionTime": 1793564881183,
+      "observationRevision": 10,
+      "executionRevision": 14,
+      "llmMs": 3315,
+      "executionMs": 41,
+      "stalenessMs": 3712,
+      "casRetries": 0,
+      "promptTokens": 3053,
+      "completionTokens": 153,
+      "observedBestBid": 49.75,
+      "observedBestAsk": 50.25,
+      "executedBestBid": 49.75,
+      "executedBestAsk": 50.5,
+      "bookMoved": true,
+      "late": false,
+      "actions": [
+        {
+          "action": "replace_order",
+          "ok": true,
+          "side": "buy",
+          "type": "limit",
+          "quantity": 5,
+          "price": 49.9,
+          "marketableAtObservation": false,
+          "orderId": "ord_28",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        },
+        {
+          "action": "replace_order",
+          "ok": true,
+          "side": "sell",
+          "type": "limit",
+          "quantity": 5,
+          "price": 50.1,
+          "marketableAtObservation": false,
+          "orderId": "ord_30",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        }
+      ],
+      "note": "Others have tightened the book to 49.75/50.25, leaving my quotes uncompetitive. I'll re-quote inside that spread.",
+      "reasoning": "Someone tightened to 49.75/50.25. My quotes at 49.5/50.5 are behind. Tighten to 49.9/50.1.",
+      "createdAt": 1793564881183
+    },
+    {
+      "id": 217,
+      "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+      "decisionId": "fe4a3f8b-a44f-4e46-b43f-1269329c3ec5",
+      "round": 0,
+      "source": "server",
+      "provider": "sail",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "reasoningEffort": "none",
+      "temperature": 0.3,
+      "maxTokens": 4096,
+      "observationTime": 1793564877582,
+      "responseTime": 1793564881269,
+      "executionTime": 1793564881314,
+      "observationRevision": 11,
+      "executionRevision": 15,
+      "llmMs": 3316,
+      "executionMs": 45,
+      "stalenessMs": 3732,
+      "casRetries": 0,
+      "promptTokens": 3361,
+      "completionTokens": 65,
+      "observedBestBid": 49.75,
+      "observedBestAsk": 50.25,
+      "executedBestBid": 49.9,
+      "executedBestAsk": 50.1,
+      "bookMoved": true,
+      "late": false,
+      "actions": [
+        {
+          "action": "get_order_book",
+          "ok": true
+        }
+      ],
+      "note": "My quotes are the only book at 49.75/50.25, spread 0.50 which qualifies for Atlas. No fills yet; I'll tighten slightly to be more competitive and check the book.",
+      "reasoning": null,
+      "createdAt": 1793564881314
+    },
+    {
+      "id": 218,
+      "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+      "decisionId": "fe4a3f8b-a44f-4e46-b43f-1269329c3ec5",
+      "round": 1,
+      "source": "server",
+      "provider": "sail",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "reasoningEffort": "none",
+      "temperature": 0.3,
+      "maxTokens": 4096,
+      "observationTime": 1793564881314,
+      "responseTime": 1793564884762,
+      "executionTime": 1793564884801,
+      "observationRevision": 15,
+      "executionRevision": 20,
+      "llmMs": 3135,
+      "executionMs": 39,
+      "stalenessMs": 3487,
+      "casRetries": 0,
+      "promptTokens": 4975,
+      "completionTokens": 232,
+      "observedBestBid": 49.9,
+      "observedBestAsk": 50.1,
+      "executedBestBid": 49.9,
+      "executedBestAsk": null,
+      "bookMoved": true,
+      "late": false,
+      "actions": [
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "buy",
+          "type": "limit",
+          "quantity": 5,
+          "price": 49.95,
+          "marketableAtObservation": false,
+          "orderId": "ord_41",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        },
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "sell",
+          "type": "limit",
+          "quantity": 5,
+          "price": 50.15,
+          "marketableAtObservation": false,
+          "orderId": "ord_43",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        }
+      ],
+      "note": "I got filled: sold 5 at 50.25 (my ask) and bought 2 at 49.75 — now short 3. Others are quoting 49.90/50.10. I'll re-quote tighter around 50 to capture Atlas flow and manage inventory back toward flat.",
+      "reasoning": null,
+      "createdAt": 1793564884801
+    },
+    {
+      "id": 219,
+      "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+      "decisionId": "673b59ef-749e-4fed-8892-dcd08fd13102",
+      "round": 0,
+      "source": "server",
+      "provider": "sail",
+      "model": "zai-org/GLM-5.3",
+      "reasoningEffort": "low",
+      "temperature": 0.3,
+      "maxTokens": 4096,
+      "observationTime": 1793564882255,
+      "responseTime": 1793564885751,
+      "executionTime": 1793564885795,
+      "observationRevision": 18,
+      "executionRevision": 24,
+      "llmMs": 3144,
+      "executionMs": 44,
+      "stalenessMs": 3540,
+      "casRetries": 0,
+      "promptTokens": 3308,
+      "completionTokens": 73,
+      "observedBestBid": 49.9,
+      "observedBestAsk": 50.1,
+      "executedBestBid": 49.95,
+      "executedBestAsk": 50.15,
+      "bookMoved": true,
+      "late": false,
+      "actions": [
+        {
+          "action": "get_fills",
+          "ok": true
+        }
+      ],
+      "note": "Atlas has executed 3 times but my position is still flat, so those fills went to others. Let me check the fills to see where Atlas is trading.",
+      "reasoning": "Atlas filled 3 times since last turn — but my position is 0, so fills were against others. Check fills to see prices.",
+      "createdAt": 1793564885795
+    },
+    {
+      "id": 220,
+      "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+      "decisionId": "a1a99cfb-a203-41f4-83e1-7529319e3cdf",
+      "round": 0,
+      "source": "server",
+      "provider": "sail",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "reasoningEffort": "none",
+      "temperature": 0.3,
+      "maxTokens": 4096,
+      "observationTime": 1793564885322,
+      "responseTime": 1793564888822,
+      "executionTime": 1793564888863,
+      "observationRevision": 22,
+      "executionRevision": 26,
+      "llmMs": 3149,
+      "executionMs": 41,
+      "stalenessMs": 3541,
+      "casRetries": 0,
+      "promptTokens": 3867,
+      "completionTokens": 64,
+      "observedBestBid": 49.95,
+      "observedBestAsk": 50.15,
+      "executedBestBid": 49.95,
+      "executedBestAsk": 50.15,
+      "bookMoved": false,
+      "late": false,
+      "actions": [
+        {
+          "action": "get_order_book",
+          "ok": true
+        }
+      ],
+      "note": "Atlas is active (5 fills) and last price is 50.10. I'm short 3 with a small profit. I'll check my orders and current book to avoid redundancy and manage inventory.",
+      "reasoning": null,
+      "createdAt": 1793564888863
+    },
+    {
+      "id": 221,
+      "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+      "decisionId": "673b59ef-749e-4fed-8892-dcd08fd13102",
+      "round": 1,
+      "source": "server",
+      "provider": "sail",
+      "model": "zai-org/GLM-5.3",
+      "reasoningEffort": "low",
+      "temperature": 0.3,
+      "maxTokens": 4096,
+      "observationTime": 1793564885795,
+      "responseTime": 1793564889449,
+      "executionTime": 1793564889502,
+      "observationRevision": 24,
+      "executionRevision": 28,
+      "llmMs": 3286,
+      "executionMs": 53,
+      "stalenessMs": 3707,
+      "casRetries": 0,
+      "promptTokens": 3549,
+      "completionTokens": 158,
+      "observedBestBid": 49.95,
+      "observedBestAsk": 50.15,
+      "executedBestBid": 49.95,
+      "executedBestAsk": 50.15,
+      "bookMoved": false,
+      "late": false,
+      "actions": [
+        {
+          "action": "wait",
+          "ok": true
+        }
+      ],
+      "note": "My quotes are working: I sold 5 at 50.10 and bought 3 at 49.90, netting a small short and positive spread. I'll keep both quotes resting to capture more Atlas flow.",
+      "reasoning": "My quotes are filling — I sold 5 at 50.1 and bought 3 at 49.9. Position: -5+3 = -2? Wait, sell 5 → -5, buy 3 → -2. But header said position 0 at time before those fills. Now position -2, small profit. Keep quoting. Maybe widen slightly to capture spread. Keep as is.",
+      "createdAt": 1793564889502
+    },
+    {
+      "id": 222,
+      "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+      "decisionId": "3696843c-c024-4a23-9716-7624fd7791f8",
+      "round": 0,
+      "source": "server",
+      "provider": "sail",
+      "model": "zai-org/GLM-5.3",
+      "reasoningEffort": "low",
+      "temperature": 0.3,
+      "maxTokens": 4096,
+      "observationTime": 1793564889969,
+      "responseTime": 1793564891471,
+      "executionTime": 1793564891511,
+      "observationRevision": 30,
+      "executionRevision": 32,
+      "llmMs": 1148,
+      "executionMs": 40,
+      "stalenessMs": 1542,
+      "casRetries": 0,
+      "promptTokens": 3553,
+      "completionTokens": 62,
+      "observedBestBid": 49.95,
+      "observedBestAsk": 50.15,
+      "executedBestBid": 49.95,
+      "executedBestAsk": 50.15,
+      "bookMoved": false,
+      "late": false,
+      "actions": [
+        {
+          "action": "get_order_book",
+          "ok": true
+        }
+      ],
+      "note": "I'm short 2 with +0.70 P&L and one order still resting. Let me check which quote remains and re-establish the other side.",
+      "reasoning": "Position -2, pnl 0.7. One open order left. Check book to see which order remains.",
+      "createdAt": 1793564891511
+    },
+    {
+      "id": 223,
+      "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+      "decisionId": "a1a99cfb-a203-41f4-83e1-7529319e3cdf",
+      "round": 1,
+      "source": "server",
+      "provider": "sail",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "reasoningEffort": "none",
+      "temperature": 0.3,
+      "maxTokens": 4096,
+      "observationTime": 1793564888863,
+      "responseTime": 1793564894323,
+      "executionTime": 1793564894367,
+      "observationRevision": 26,
+      "executionRevision": 34,
+      "llmMs": 5150,
+      "executionMs": 44,
+      "stalenessMs": 5504,
+      "casRetries": 0,
+      "promptTokens": 6173,
+      "completionTokens": 268,
+      "observedBestBid": 49.95,
+      "observedBestAsk": 50.15,
+      "executedBestBid": 49.95,
+      "executedBestAsk": null,
+      "bookMoved": true,
+      "late": false,
+      "actions": [
+        {
+          "action": "replace_order",
+          "ok": true,
+          "side": "buy",
+          "type": "limit",
+          "quantity": 5,
+          "price": 49.98,
+          "marketableAtObservation": false,
+          "orderId": "ord_59",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        },
+        {
+          "action": "replace_order",
+          "ok": false,
+          "side": "sell",
+          "type": "limit",
+          "quantity": 5,
+          "price": 50.12,
+          "marketableAtObservation": false,
+          "error": "Order not found, already filled, or not owned by this agent."
+        }
+      ],
+      "note": "I'm flat with +1.90 realized. Atlas flow is steady around 50.00-50.10. My ask at 50.15 is the only ask; I'll tighten both sides to be the best quote and capture more flow, keeping the 49.75 bid as backup.",
+      "reasoning": null,
+      "createdAt": 1793564894367
+    },
+    {
+      "id": 224,
+      "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+      "decisionId": "3696843c-c024-4a23-9716-7624fd7791f8",
+      "round": 1,
+      "source": "server",
+      "provider": "sail",
+      "model": "zai-org/GLM-5.3",
+      "reasoningEffort": "low",
+      "temperature": 0.3,
+      "maxTokens": 4096,
+      "observationTime": 1793564891511,
+      "responseTime": 1793564894985,
+      "executionTime": 1793564895034,
+      "observationRevision": 32,
+      "executionRevision": 38,
+      "llmMs": 3139,
+      "executionMs": 49,
+      "stalenessMs": 3523,
+      "casRetries": 0,
+      "promptTokens": 5926,
+      "completionTokens": 215,
+      "observedBestBid": 49.95,
+      "observedBestAsk": 50.15,
+      "executedBestBid": 49.98,
+      "executedBestAsk": null,
+      "bookMoved": true,
+      "late": false,
+      "actions": [
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "sell",
+          "type": "limit",
+          "quantity": 5,
+          "price": 50.05,
+          "marketableAtObservation": false,
+          "orderId": "ord_63",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        }
+      ],
+      "note": "I'm short 2 with +0.70 realized and my buy at 49.90 still resting. The ask side is thin at 50.15, so I'll quote a sell at 50.05 to be best ask and capture Atlas buy flow.",
+      "reasoning": "My buy at 49.90 (2) rests; my ask got filled. Position -2, cash 100.8. Book: bid 49.95(2), ask 50.15(3). I should quote a sell at 50.05 to be best ask, and maybe raise my bid. ~11s left. Place sell 5 at 50.05. Also could replace my bid to 49.95? Best bid already 49.95 by other. Keep 49.90. Add sell 5 @ 50.05.",
+      "createdAt": 1793564895034
+    },
+    {
+      "id": 225,
+      "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+      "decisionId": "42513a9b-dd14-4dc8-ac08-a72d176d6186",
+      "round": 0,
+      "source": "server",
+      "provider": "sail",
+      "model": "zai-org/GLM-5.3",
+      "reasoningEffort": "low",
+      "temperature": 0.3,
+      "maxTokens": 4096,
+      "observationTime": 1793564895461,
+      "responseTime": 1793564896949,
+      "executionTime": 1793564896996,
+      "observationRevision": 40,
+      "executionRevision": 42,
+      "llmMs": 1119,
+      "executionMs": 47,
+      "stalenessMs": 1535,
+      "casRetries": 0,
+      "promptTokens": 3849,
+      "completionTokens": 64,
+      "observedBestBid": 49.98,
+      "observedBestAsk": 50.05,
+      "executedBestBid": 49.98,
+      "executedBestAsk": null,
+      "bookMoved": true,
+      "late": false,
+      "actions": [
+        {
+          "action": "wait",
+          "ok": true
+        }
+      ],
+      "note": "My sell at 50.05 is now best ask with the bid at 49.98. I'll keep both quotes resting to keep capturing Atlas flow.",
+      "reasoning": null,
+      "createdAt": 1793564896996
+    },
+    {
+      "id": 226,
+      "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+      "decisionId": "5cb9a474-381e-4152-8f77-60a4fa4e6f94",
+      "round": 0,
+      "source": "server",
+      "provider": "sail",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "reasoningEffort": "none",
+      "temperature": 0.3,
+      "maxTokens": 4096,
+      "observationTime": 1793564894728,
+      "responseTime": 1793564898220,
+      "executionTime": 1793564898263,
+      "observationRevision": 36,
+      "executionRevision": 46,
+      "llmMs": 3145,
+      "executionMs": 43,
+      "stalenessMs": 3535,
+      "casRetries": 0,
+      "promptTokens": 4401,
+      "completionTokens": 232,
+      "observedBestBid": 49.98,
+      "observedBestAsk": null,
+      "executedBestBid": 49.98,
+      "executedBestAsk": null,
+      "bookMoved": false,
+      "late": false,
+      "actions": [
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "buy",
+          "type": "limit",
+          "quantity": 5,
+          "price": 50.2,
+          "marketableAtObservation": false,
+          "orderId": "ord_74",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        },
+        {
+          "action": "place_order",
+          "ok": true,
+          "side": "sell",
+          "type": "limit",
+          "quantity": 5,
+          "price": 50.3,
+          "marketableAtObservation": false,
+          "orderId": "ord_76",
+          "status": "open",
+          "filledQuantity": 0,
+          "averageFillPrice": null,
+          "missedFill": false
+        }
+      ],
+      "note": "My ask filled (now short 5) and the ask side is empty. With 8 seconds left, the settlement VWAP will be set by final-window trades. I'm short 5, so I want to buy back near the current price and also supply the ask to keep flow going.",
+      "reasoning": null,
+      "createdAt": 1793564898263
+    },
+    {
+      "id": 227,
+      "agentId": "4527dc97-9b98-47b2-b500-a4988823a771",
+      "decisionId": "3c4ddb79-4bb1-4b75-a6fc-87f961dcd2a9",
+      "round": 0,
+      "source": "server",
+      "provider": "sail",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "reasoningEffort": "none",
+      "temperature": 0.3,
+      "maxTokens": 4096,
+      "observationTime": 1793564898661,
+      "responseTime": 1793564902351,
+      "executionTime": 1793564902396,
+      "observationRevision": 48,
+      "executionRevision": 50,
+      "llmMs": 3330,
+      "executionMs": 45,
+      "stalenessMs": 3735,
+      "casRetries": 0,
+      "promptTokens": 4786,
+      "completionTokens": 70,
+      "observedBestBid": 50.2,
+      "observedBestAsk": 50.3,
+      "executedBestBid": 50.2,
+      "executedBestAsk": null,
+      "bookMoved": true,
+      "late": false,
+      "actions": [
+        {
+          "action": "cancel_all",
+          "ok": true
+        }
+      ],
+      "note": "Only ~4 seconds left. I'm short 5; I want to flatten to avoid settlement risk. I'll cross the ask to buy back now.",
+      "reasoning": null,
+      "createdAt": 1793564902396
+    },
+    {
+      "id": 228,
+      "agentId": "7535beac-90e9-4f98-a59f-e532be45fa03",
+      "decisionId": "2fe65737-80c7-4898-9fd3-5a12499fcceb",
+      "round": 0,
+      "source": "server",
+      "provider": "sail",
+      "model": "zai-org/GLM-5.3",
+      "reasoningEffort": "low",
+      "temperature": 0.3,
+      "maxTokens": 4096,
+      "observationTime": 1793564897485,
+      "responseTime": null,
+      "executionTime": 1793564903012,
+      "observationRevision": 44,
+      "executionRevision": 52,
+      "llmMs": 5180,
+      "executionMs": null,
+      "stalenessMs": 5527,
+      "casRetries": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "observedBestBid": 49.98,
+      "observedBestAsk": null,
+      "executedBestBid": null,
+      "executedBestAsk": null,
+      "bookMoved": null,
+      "late": true,
+      "actions": [
+        {
+          "action": "provider_error",
+          "ok": false,
+          "error": "Game ended before the model replied; no action was executed."
+        }
+      ],
+      "note": null,
+      "reasoning": null,
+      "createdAt": 1793564903012
+    }
+  ]
+}

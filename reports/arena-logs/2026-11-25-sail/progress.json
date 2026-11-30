@@ -1,0 +1,90 @@
+{
+  "elapsedSeconds": 1798,
+  "time": 1795654037101,
+  "status": "running",
+  "volume": 1502,
+  "fillCount": 500,
+  "lastPrice": 49.5,
+  "bestBid": 49.5,
+  "bestAsk": 49.62,
+  "accounts": [
+    {
+      "id": "202b5454-03b0-4f02-a84e-2370ee36dab2",
+      "name": "DeepSeek V4.1 Flash",
+      "cash": -23161.67,
+      "position": 465,
+      "calls": 417,
+      "orders": 112,
+      "errors": 5,
+      "fills": 231,
+      "filledQuantity": 775
+    },
+    {
+      "id": "591b6377-80b3-465f-ada5-25ba29c851be",
+      "name": "GLM 5.3 Flash · low",
+      "cash": -194.2,
+      "position": 4,
+      "calls": 826,
+      "orders": 11,
+      "errors": 1,
+      "fills": 9,
+      "filledQuantity": 34
+    },
+    {
+      "id": "4b1b915e-fddb-47e2-804d-b01f31aa2c91",
+      "name": "GLM 5.3 Flash · medium",
+      "cash": -606.8,
+      "position": 12,
+      "calls": 794,
+      "orders": 8,
+      "errors": 4,
+      "fills": 7,
+      "filledQuantity": 12
+    },
+    {
+      "id": "cca68b71-8e8a-4d37-976d-6176c1322370",
+      "name": "GLM 5.3 · low",
+      "cash": -28654.4,
+      "position": 577,
+      "calls": 617,
+      "orders": 30,
+      "errors": 1,
+      "fills": 183,
+      "filledQuantity": 677
+    },
+    {
+      "id": "73ec39ba-16a1-4378-9251-7f84afb43e6b",
+      "name": "GLM 5.3 · medium",
+      "cash": -589.63,
+      "position": 12,
+      "calls": 509,
+      "orders": 28,
+      "errors": 6,
+      "fills": 20,
+      "filledQuantity": 44
+    },
+    {
+      "id": "058148ad-1f25-4b61-b6c4-60afcdb7f5b4",
+      "name": "DeepSeek V4 Pro · low",
+      "cash": -9374.2,
+      "position": 189,
+      "calls": 105,
+      "orders": 26,
+      "errors": 16,
+      "fills": 74,
+      "filledQuantity": 189
+    }
+  ],
+  "providerErrors": {
+    "GLM 5.3 · medium | Provider timed out. The game clock keeps running.": 4,
+    "GLM 5.3 Flash · medium | Provider timed out. The game clock keeps running.": 2,
+    "DeepSeek V4 Pro · low | Provider timed out. The game clock keeps running.": 12,
+    "GLM 5.3 · medium | database is locked": 1,
+    "GLM 5.3 Flash · medium | The arena-provided agents have reached today’s shared allowance. Add an agent with your own provider key, or try tomorrow.": 1,
+    "GLM 5.3 · low | The arena-provided agents have reached today’s shared allowance. Add an agent with your own provider key, or try tomorrow.": 1,
+    "DeepSeek V4.1 Flash | The arena-provided agents have reached today’s shared allowance. Add an agent with your own provider key, or try tomorrow.": 1,
+    "GLM 5.3 · medium | The arena-provided agents have reached today’s shared allowance. Add an agent with your own provider key, or try tomorrow.": 1,
+    "GLM 5.3 Flash · low | The arena-provided agents have reached today’s shared allowance. Add an agent with your own provider key, or try tomorrow.": 1,
+    "DeepSeek V4 Pro · low | The arena-provided agents have reached today’s shared allowance. Add an agent with your own provider key, or try tomorrow.": 1
+  }
+}

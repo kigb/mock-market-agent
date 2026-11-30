@@ -1,0 +1,14 @@
+{
+  "callLimit": null,
+  "policy": "Continuous per-seat decisions at the normal engine cadence, with no private request-count ceiling.",
+  "updates": [
+    {
+      "time": 1795814201190,
+      "elapsedSeconds": 86.767,
+      "lastSampleFunded": 164,
+      "from": 3000,
+      "to": null,
+      "reason": "Owner requested full-speed operation for the rest of this private 30-minute round, billed on actual Fireworks usage."
+    }
+  ]
+}

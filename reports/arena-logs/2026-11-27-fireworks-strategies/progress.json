@@ -1,0 +1,200 @@
+{
+  "elapsedSeconds": 1800,
+  "time": 1795815914431,
+  "status": "finished",
+  "volume": 7076,
+  "fillCount": 1327,
+  "fundedModelCalls": 6730,
+  "lastPrice": 58.21,
+  "bestBid": 58.21,
+  "bestAsk": null,
+  "bidLevels": [
+    {
+      "price": 58.21,
+      "quantity": 6,
+      "orders": 1
+    },
+    {
+      "price": 58.2,
+      "quantity": 4,
+      "orders": 1
+    },
+    {
+      "price": 58,
+      "quantity": 15,
+      "orders": 1
+    }
+  ],
+  "askLevels": [],
+  "accounts": [
+    {
+      "id": "f27c7bb1-749c-4915-9c07-fd6dc270dcdf",
+      "name": "DeepSeek V4.1 Flash · off",
+      "cash": 730.63,
+      "position": -13,
+      "calls": 699,
+      "orders": 52,
+      "errors": 0,
+      "fills": 34,
+      "filledQuantity": 199,
+      "program": null,
+      "promptTokens": 104746839,
+      "cachedPromptTokens": 102371628,
+      "completionTokens": 208494
+    },
+    {
+      "id": "54215ebd-445c-44e6-9639-299c95588196",
+      "name": "GLM 5.3 · low",
+      "cash": 228.37,
+      "position": -4,
+      "calls": 1033,
+      "orders": 262,
+      "errors": 7,
+      "fills": 293,
+      "filledQuantity": 1732,
+      "program": null,
+      "promptTokens": 85854341,
+      "cachedPromptTokens": 85603442,
+      "completionTokens": 49197
+    },
+    {
+      "id": "5df29eaa-0c6c-40a4-ab68-e7613cb1385a",
+      "name": "MiniMax M3 · low",
+      "cash": -3229.39,
+      "position": 32,
+      "calls": 1106,
+      "orders": 587,
+      "errors": 1,
+      "fills": 710,
+      "filledQuantity": 5094,
+      "program": null,
+      "promptTokens": 133942956,
+      "cachedPromptTokens": 133395728,
+      "completionTokens": 154147
+    },
+    {
+      "id": "5d6cc049-e8b6-406a-86d1-41163427e7ca",
+      "name": "MiniMax M3 · low + strategy",
+      "cash": -159.22,
+      "position": 0,
+      "calls": 1152,
+      "orders": 142,
+      "errors": 12,
+      "fills": 46,
+      "filledQuantity": 150,
+      "program": {
+        "versions": 0,
+        "status": "none",
+        "actions": 0,
+        "rejected": 0,
+        "makerFills": 0,
+        "makerQuantity": 0,
+        "takerQuantity": 0
+      },
+      "promptTokens": 173026153,
+      "cachedPromptTokens": 172426585,
+      "completionTokens": 110730
+    },
+    {
+      "id": "4c1ef0e3-6f6e-49b4-8b17-a54e39b547c3",
+      "name": "gpt-oss-120b · medium",
+      "cash": 0,
+      "position": 0,
+      "calls": 1,
+      "orders": 0,
+      "errors": 1,
+      "fills": 0,
+      "filledQuantity": 0,
+      "program": null,
+      "promptTokens": 0,
+      "cachedPromptTokens": null,
+      "completionTokens": 0
+    },
+    {
+      "id": "bfb9123d-63e4-432a-9d1d-757dd83a2d20",
+      "name": "Muse Spark Open · medium",
+      "cash": 1227.33,
+      "position": -14,
+      "calls": 1249,
+      "orders": 355,
+      "errors": 7,
+      "fills": 240,
+      "filledQuantity": 2054,
+      "program": null,
+      "promptTokens": 156676913,
+      "cachedPromptTokens": 155475264,
+      "completionTokens": 270403
+    },
+    {
+      "id": "69fce667-ac91-486c-8d60-16c7814601c9",
+      "name": "GLM 5.3 · high",
+      "cash": 903.55,
+      "position": -9,
+      "calls": 640,
+      "orders": 195,
+      "errors": 18,
+      "fills": 290,
+      "filledQuantity": 2001,
+      "program": null,
+      "promptTokens": 36193359,
+      "cachedPromptTokens": 36056107,
+      "completionTokens": 62413
+    },
+    {
+      "id": "af3ee58d-ca33-4e72-95b2-4bf1e93c8301",
+      "name": "Kimi K3.1 Pro · high",
+      "cash": 231.12,
+      "position": 0,
+      "calls": 366,
+      "orders": 174,
+      "errors": 26,
+      "fills": 182,
+      "filledQuantity": 718,
+      "program": null,
+      "promptTokens": 23442789,
+      "cachedPromptTokens": 22976018,
+      "completionTokens": 73290
+    },
+    {
+      "id": "9933bc08-7062-4f54-a8df-605e57e796d8",
+      "name": "Kimi K3.1 Pro · high + strategy",
+      "cash": 14.13,
+      "position": 0,
+      "calls": 484,
+      "orders": 682,
+      "errors": 0,
+      "fills": 429,
+      "filledQuantity": 1184,
+      "program": {
+        "versions": 55,
+        "status": "stopped",
+        "actions": 685,
+        "rejected": 0,
+        "makerFills": 376,
+        "makerQuantity": 1035,
+        "takerQuantity": 146
+      },
+      "promptTokens": 39501197,
+      "cachedPromptTokens": 38751157,
+      "completionTokens": 75589
+    }
+  ],
+  "providerErrors": {
+    "gpt-oss-120b · medium | Provider HTTP 404. Check the model ID, endpoint, and tool-calling support. Provider said: {\"error\":{\"message\":\"Model not found, inaccessible, and/or not deployed\",\"param\":\"model\",\"code\":\"NOT_FOUND\",\"type\":\"error\"},\"request_id\":\"chatcmpl-7a0": 1,
+    "GLM 5.3 · high | Provider timed out. The game clock keeps running.": 1,
+    "GLM 5.3 · high | The model produced no trading decision (possibly exhausted its token budget).": 4,
+    "Muse Spark Open · medium | The model produced no trading decision (possibly exhausted its token budget).": 1
+  },
+  "pausedSeats": {
+    "gpt-oss-120b · medium": {
+      "time": 1795814114658,
+      "reason": "Provider HTTP 404. Check the model ID, endpoint, and tool-calling support. Provider said: {\"error\":{\"message\":\"Model not found, inaccessible, and/or not deployed\",\"param\":\"model\",\"code\":\"NOT_FOUND\",\"type\":\"error\"},\"request_id\":\"chatcmpl-7a0"
+    }
+  },
+  "budget": null,
+  "pacing": {
+    "waits": 421,
+    "firstWait": 1795814127893,
+    "lastWait": 1795814201028
+  }
+}

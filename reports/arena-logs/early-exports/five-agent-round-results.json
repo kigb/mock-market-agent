@@ -1,0 +1,2103 @@
+{
+  "rules": {
+    "ticker": "MOCK",
+    "durationSeconds": 60,
+    "priceRange": [
+      0,
+      100
+    ],
+    "tickSize": 0.01,
+    "quantityRange": [
+      1,
+      1000
+    ],
+    "startingCash": 0,
+    "startingInventory": 0,
+    "longShort": true,
+    "fees": 0,
+    "maxAgents": 8,
+    "maxOpenOrders": 50,
+    "maxActionsPerSecond": 20,
+    "matching": "Price priority, then FIFO. Market orders sweep available prices; any unfilled market quantity is canceled. Limit remainders rest. Self-matches cancel your resting leg.",
+    "liquidity": "The book starts empty. Competing agents provide all quotes. There is no hidden market maker or quote refill.",
+    "bot": "Atlas is the only system bot. Every second it randomly buys or sells 1–5 contracts at the best available prices. It does not quote. With an empty opposite book it cannot fill.",
+    "scoring": "Final P&L = cash + position × 50.00. The settlement value is fixed and public. No initial capital, margin, or fees. No percent return is reported for a zero-capital portfolio.",
+    "deadline": "Agent actions must arrive before the server deadline. Results are immutable after 60 seconds. Unfilled limit orders expire. Atlas ticks are advanced by server timestamps on API access, including all 60 ticks when finalizing.",
+    "ties": "Equal P&L ranks by filled quantity, then agent name."
+  },
+  "results": {
+    "id": "game_e58a4785-e5ef-4601-b1e2-c5f2f479c388",
+    "ticker": "MOCK",
+    "status": "finished",
+    "createdAt": 1792362184229,
+    "startedAt": 1792362184434,
+    "endsAt": 1792362244434,
+    "finishedAt": 1792362244434,
+    "now": 1792362250739,
+    "remainingMs": 0,
+    "durationMs": 60000,
+    "seed": 42,
+    "settlementPrice": 50,
+    "lastPrice": 50,
+    "volume": 388,
+    "book": {
+      "ticker": "MOCK",
+      "bids": [
+        {
+          "price": 50,
+          "quantity": 193,
+          "orders": 1
+        },
+        {
+          "price": 49.99,
+          "quantity": 300,
+          "orders": 3
+        },
+        {
+          "price": 49.98,
+          "quantity": 100,
+          "orders": 1
+        },
+        {
+          "price": 49.97,
+          "quantity": 100,
+          "orders": 1
+        }
+      ],
+      "asks": [
+        {
+          "price": 50.02,
+          "quantity": 95,
+          "orders": 1
+        },
+        {
+          "price": 50.03,
+          "quantity": 100,
+          "orders": 1
+        }
+      ],
+      "bestBid": 50,
+      "bestAsk": 50.02,
+      "spread": 0.02
+    },
+    "agents": [
+      {
+        "id": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "preset": "sail-glm",
+        "name": "GLM 5.3",
+        "provider": "sail",
+        "model": "zai-org/GLM-5.3",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": -1,
+        "cash": 49.3,
+        "averageEntry": 50.00187223921168,
+        "realizedPnl": -0.7018722392126802,
+        "pnl": -0.7,
+        "orders": 15,
+        "submittedQuantity": 1705,
+        "filledQuantity": 279,
+        "fills": 24,
+        "makerFills": 21,
+        "takerFills": 3,
+        "cancellations": 8,
+        "expiredOrders": 5,
+        "fillRate": 0.16363636363636364,
+        "peakPosition": 109,
+        "maxDrawdown": 1.1,
+        "calls": 13,
+        "errors": 0,
+        "averageLatencyMs": 3472.846153846154,
+        "promptTokens": 28391,
+        "completionTokens": 2383
+      },
+      {
+        "id": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "preset": "sail-glm-flash",
+        "name": "GLM 5.3 Flash",
+        "provider": "sail",
+        "model": "zai-org/GLM-5.3-Flash",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": 0,
+        "cash": 0.5,
+        "averageEntry": null,
+        "realizedPnl": 0.5,
+        "pnl": 0.5,
+        "orders": 11,
+        "submittedQuantity": 460,
+        "filledQuantity": 30,
+        "fills": 8,
+        "makerFills": 6,
+        "takerFills": 2,
+        "cancellations": 9,
+        "expiredOrders": 0,
+        "fillRate": 0.06521739130434782,
+        "peakPosition": 10,
+        "maxDrawdown": 0,
+        "calls": 13,
+        "errors": 0,
+        "averageLatencyMs": 3502.3333333333335,
+        "promptTokens": 24661,
+        "completionTokens": 1500
+      },
+      {
+        "id": "2b961790-144e-4b1d-b4ed-5df6813eca20",
+        "preset": "sail-deepseek",
+        "name": "DeepSeek V4.1 Flash",
+        "provider": "sail",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": 0,
+        "cash": 0,
+        "averageEntry": null,
+        "realizedPnl": 0,
+        "pnl": 0,
+        "orders": 2,
+        "submittedQuantity": 40,
+        "filledQuantity": 0,
+        "fills": 0,
+        "makerFills": 0,
+        "takerFills": 0,
+        "cancellations": 2,
+        "expiredOrders": 0,
+        "fillRate": 0,
+        "peakPosition": 0,
+        "maxDrawdown": 0,
+        "calls": 13,
+        "errors": 0,
+        "averageLatencyMs": 3176.5384615384614,
+        "promptTokens": 28162,
+        "completionTokens": 862
+      },
+      {
+        "id": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "preset": "sail-gemma-31",
+        "name": "Gemma 4 · 31B",
+        "provider": "sail",
+        "model": "google/gemma-4-31B-it",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": -19,
+        "cash": 953.16,
+        "averageEntry": 50.01,
+        "realizedPnl": 2.970000000000036,
+        "pnl": 3.16,
+        "orders": 26,
+        "submittedQuantity": 2600,
+        "filledQuantity": 289,
+        "fills": 33,
+        "makerFills": 33,
+        "takerFills": 0,
+        "cancellations": 23,
+        "expiredOrders": 1,
+        "fillRate": 0.11115384615384616,
+        "peakPosition": 81,
+        "maxDrawdown": 0,
+        "calls": 14,
+        "errors": 0,
+        "averageLatencyMs": 3179.3846153846152,
+        "promptTokens": 30161,
+        "completionTokens": 1034
+      },
+      {
+        "id": "8d0a7f36-1c4a-4ebb-88a1-f75fd583386d",
+        "preset": "sail-gemma-12",
+        "name": "Gemma 4 · 12B",
+        "provider": "sail",
+        "model": "google/gemma-4-12B-it",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": -5,
+        "cash": 250.1,
+        "averageEntry": 50.02,
+        "realizedPnl": 0,
+        "pnl": 0.1,
+        "orders": 8,
+        "submittedQuantity": 800,
+        "filledQuantity": 5,
+        "fills": 1,
+        "makerFills": 1,
+        "takerFills": 0,
+        "cancellations": 6,
+        "expiredOrders": 2,
+        "fillRate": 0.00625,
+        "peakPosition": 5,
+        "maxDrawdown": 0,
+        "calls": 11,
+        "errors": 0,
+        "averageLatencyMs": 4391.6,
+        "promptTokens": 20930,
+        "completionTokens": 685
+      }
+    ],
+    "leaderboard": [
+      {
+        "id": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "preset": "sail-gemma-31",
+        "name": "Gemma 4 · 31B",
+        "provider": "sail",
+        "model": "google/gemma-4-31B-it",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": -19,
+        "cash": 953.16,
+        "averageEntry": 50.01,
+        "realizedPnl": 2.970000000000036,
+        "pnl": 3.16,
+        "orders": 26,
+        "submittedQuantity": 2600,
+        "filledQuantity": 289,
+        "fills": 33,
+        "makerFills": 33,
+        "takerFills": 0,
+        "cancellations": 23,
+        "expiredOrders": 1,
+        "fillRate": 0.11115384615384616,
+        "peakPosition": 81,
+        "maxDrawdown": 0,
+        "calls": 14,
+        "errors": 0,
+        "averageLatencyMs": 3179.3846153846152,
+        "promptTokens": 30161,
+        "completionTokens": 1034,
+        "rank": 1
+      },
+      {
+        "id": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "preset": "sail-glm-flash",
+        "name": "GLM 5.3 Flash",
+        "provider": "sail",
+        "model": "zai-org/GLM-5.3-Flash",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": 0,
+        "cash": 0.5,
+        "averageEntry": null,
+        "realizedPnl": 0.5,
+        "pnl": 0.5,
+        "orders": 11,
+        "submittedQuantity": 460,
+        "filledQuantity": 30,
+        "fills": 8,
+        "makerFills": 6,
+        "takerFills": 2,
+        "cancellations": 9,
+        "expiredOrders": 0,
+        "fillRate": 0.06521739130434782,
+        "peakPosition": 10,
+        "maxDrawdown": 0,
+        "calls": 13,
+        "errors": 0,
+        "averageLatencyMs": 3502.3333333333335,
+        "promptTokens": 24661,
+        "completionTokens": 1500,
+        "rank": 2
+      },
+      {
+        "id": "8d0a7f36-1c4a-4ebb-88a1-f75fd583386d",
+        "preset": "sail-gemma-12",
+        "name": "Gemma 4 · 12B",
+        "provider": "sail",
+        "model": "google/gemma-4-12B-it",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": -5,
+        "cash": 250.1,
+        "averageEntry": 50.02,
+        "realizedPnl": 0,
+        "pnl": 0.1,
+        "orders": 8,
+        "submittedQuantity": 800,
+        "filledQuantity": 5,
+        "fills": 1,
+        "makerFills": 1,
+        "takerFills": 0,
+        "cancellations": 6,
+        "expiredOrders": 2,
+        "fillRate": 0.00625,
+        "peakPosition": 5,
+        "maxDrawdown": 0,
+        "calls": 11,
+        "errors": 0,
+        "averageLatencyMs": 4391.6,
+        "promptTokens": 20930,
+        "completionTokens": 685,
+        "rank": 3
+      },
+      {
+        "id": "2b961790-144e-4b1d-b4ed-5df6813eca20",
+        "preset": "sail-deepseek",
+        "name": "DeepSeek V4.1 Flash",
+        "provider": "sail",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": 0,
+        "cash": 0,
+        "averageEntry": null,
+        "realizedPnl": 0,
+        "pnl": 0,
+        "orders": 2,
+        "submittedQuantity": 40,
+        "filledQuantity": 0,
+        "fills": 0,
+        "makerFills": 0,
+        "takerFills": 0,
+        "cancellations": 2,
+        "expiredOrders": 0,
+        "fillRate": 0,
+        "peakPosition": 0,
+        "maxDrawdown": 0,
+        "calls": 13,
+        "errors": 0,
+        "averageLatencyMs": 3176.5384615384614,
+        "promptTokens": 28162,
+        "completionTokens": 862,
+        "rank": 4
+      },
+      {
+        "id": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "preset": "sail-glm",
+        "name": "GLM 5.3",
+        "provider": "sail",
+        "model": "zai-org/GLM-5.3",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": -1,
+        "cash": 49.3,
+        "averageEntry": 50.00187223921168,
+        "realizedPnl": -0.7018722392126802,
+        "pnl": -0.7,
+        "orders": 15,
+        "submittedQuantity": 1705,
+        "filledQuantity": 279,
+        "fills": 24,
+        "makerFills": 21,
+        "takerFills": 3,
+        "cancellations": 8,
+        "expiredOrders": 5,
+        "fillRate": 0.16363636363636364,
+        "peakPosition": 109,
+        "maxDrawdown": 1.1,
+        "calls": 13,
+        "errors": 0,
+        "averageLatencyMs": 3472.846153846154,
+        "promptTokens": 28391,
+        "completionTokens": 2383,
+        "rank": 5
+      }
+    ],
+    "atlas": {
+      "id": "$atlas",
+      "name": "Atlas",
+      "provider": "external",
+      "intervalMs": 2000,
+      "position": 25,
+      "cash": -1253.06,
+      "averageEntry": 50.01189896094427,
+      "realizedPnl": -2.7625259763931083,
+      "pnl": -3.06,
+      "orders": 60,
+      "submittedQuantity": 178,
+      "filledQuantity": 173,
+      "fills": 56,
+      "makerFills": 0,
+      "takerFills": 56,
+      "cancellations": 0,
+      "expiredOrders": 0,
+      "fillRate": 0.9719101123595506,
+      "peakPosition": 34,
+      "maxDrawdown": 3.06,
+      "calls": 0,
+      "errors": 0,
+      "averageLatencyMs": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "attempts": 60
+    },
+    "fills": [
+      {
+        "id": 399,
+        "time": 1792362244434,
+        "price": 50,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 394,
+        "time": 1792362244394,
+        "price": 50.02,
+        "quantity": 5,
+        "side": "buy",
+        "maker": "8d0a7f36-1c4a-4ebb-88a1-f75fd583386d",
+        "taker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "makerName": "Gemma 4 · 12B",
+        "takerName": "GLM 5.3"
+      },
+      {
+        "id": 391,
+        "time": 1792362244394,
+        "price": 50.01,
+        "quantity": 100,
+        "side": "buy",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "GLM 5.3"
+      },
+      {
+        "id": 386,
+        "time": 1792362243434,
+        "price": 50.01,
+        "quantity": 4,
+        "side": "buy",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 381,
+        "time": 1792362242441,
+        "price": 50,
+        "quantity": 5,
+        "side": "sell",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "makerName": "GLM 5.3",
+        "takerName": "GLM 5.3 Flash"
+      },
+      {
+        "id": 378,
+        "time": 1792362242434,
+        "price": 50.01,
+        "quantity": 4,
+        "side": "buy",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 369,
+        "time": 1792362241434,
+        "price": 50,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 366,
+        "time": 1792362240434,
+        "price": 50.01,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 358,
+        "time": 1792362239434,
+        "price": 50,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 354,
+        "time": 1792362238434,
+        "price": 50.01,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 350,
+        "time": 1792362237434,
+        "price": 50,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 344,
+        "time": 1792362237239,
+        "price": 50,
+        "quantity": 5,
+        "side": "sell",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "GLM 5.3 Flash"
+      },
+      {
+        "id": 335,
+        "time": 1792362236434,
+        "price": 50.01,
+        "quantity": 5,
+        "side": "buy",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 332,
+        "time": 1792362235434,
+        "price": 50,
+        "quantity": 3,
+        "side": "sell",
+        "maker": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3 Flash",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 328,
+        "time": 1792362234434,
+        "price": 50,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3 Flash",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 323,
+        "time": 1792362233434,
+        "price": 50.01,
+        "quantity": 4,
+        "side": "buy",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 314,
+        "time": 1792362232434,
+        "price": 50,
+        "quantity": 5,
+        "side": "sell",
+        "maker": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3 Flash",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 311,
+        "time": 1792362231434,
+        "price": 50,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3 Flash",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 307,
+        "time": 1792362230434,
+        "price": 50,
+        "quantity": 4,
+        "side": "sell",
+        "maker": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3 Flash",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 297,
+        "time": 1792362229722,
+        "price": 50,
+        "quantity": 100,
+        "side": "sell",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "GLM 5.3"
+      },
+      {
+        "id": 292,
+        "time": 1792362229434,
+        "price": 50.01,
+        "quantity": 5,
+        "side": "buy",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 288,
+        "time": 1792362228434,
+        "price": 50,
+        "quantity": 3,
+        "side": "sell",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 280,
+        "time": 1792362227434,
+        "price": 50,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 277,
+        "time": 1792362226434,
+        "price": 50.01,
+        "quantity": 5,
+        "side": "buy",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 269,
+        "time": 1792362225434,
+        "price": 50.01,
+        "quantity": 5,
+        "side": "buy",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 265,
+        "time": 1792362224434,
+        "price": 50,
+        "quantity": 4,
+        "side": "sell",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 259,
+        "time": 1792362223434,
+        "price": 50,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 251,
+        "time": 1792362222434,
+        "price": 50.01,
+        "quantity": 4,
+        "side": "buy",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 243,
+        "time": 1792362221434,
+        "price": 50,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 239,
+        "time": 1792362220434,
+        "price": 50,
+        "quantity": 3,
+        "side": "sell",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 224,
+        "time": 1792362219434,
+        "price": 50.01,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 220,
+        "time": 1792362218434,
+        "price": 50.01,
+        "quantity": 3,
+        "side": "buy",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 216,
+        "time": 1792362217434,
+        "price": 50,
+        "quantity": 5,
+        "side": "sell",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 212,
+        "time": 1792362216434,
+        "price": 50,
+        "quantity": 5,
+        "side": "sell",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 200,
+        "time": 1792362215434,
+        "price": 50,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 192,
+        "time": 1792362214434,
+        "price": 50.01,
+        "quantity": 3,
+        "side": "buy",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 185,
+        "time": 1792362213434,
+        "price": 50.01,
+        "quantity": 1,
+        "side": "buy",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 182,
+        "time": 1792362212434,
+        "price": 49.99,
+        "quantity": 5,
+        "side": "sell",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 178,
+        "time": 1792362211434,
+        "price": 49.99,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 168,
+        "time": 1792362210434,
+        "price": 49.99,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 163,
+        "time": 1792362209434,
+        "price": 50.01,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 160,
+        "time": 1792362208434,
+        "price": 50.01,
+        "quantity": 3,
+        "side": "buy",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 150,
+        "time": 1792362207434,
+        "price": 49.99,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 137,
+        "time": 1792362206434,
+        "price": 49.98,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 134,
+        "time": 1792362205434,
+        "price": 50.02,
+        "quantity": 3,
+        "side": "buy",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 131,
+        "time": 1792362204434,
+        "price": 50.02,
+        "quantity": 4,
+        "side": "buy",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 125,
+        "time": 1792362203434,
+        "price": 50.02,
+        "quantity": 4,
+        "side": "buy",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 118,
+        "time": 1792362202434,
+        "price": 50.02,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 108,
+        "time": 1792362201434,
+        "price": 50.03,
+        "quantity": 5,
+        "side": "buy",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 105,
+        "time": 1792362200434,
+        "price": 49.97,
+        "quantity": 3,
+        "side": "sell",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 89,
+        "time": 1792362199434,
+        "price": 49.97,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 86,
+        "time": 1792362198434,
+        "price": 49.97,
+        "quantity": 5,
+        "side": "sell",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 72,
+        "time": 1792362197434,
+        "price": 50.04,
+        "quantity": 5,
+        "side": "buy",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 69,
+        "time": 1792362196434,
+        "price": 50.04,
+        "quantity": 2,
+        "side": "buy",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 66,
+        "time": 1792362195434,
+        "price": 50.04,
+        "quantity": 1,
+        "side": "buy",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 63,
+        "time": 1792362194434,
+        "price": 50.04,
+        "quantity": 5,
+        "side": "buy",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 51,
+        "time": 1792362193434,
+        "price": 49.95,
+        "quantity": 5,
+        "side": "sell",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 47,
+        "time": 1792362192434,
+        "price": 50.05,
+        "quantity": 1,
+        "side": "buy",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 39,
+        "time": 1792362191434,
+        "price": 50.05,
+        "quantity": 5,
+        "side": "buy",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 36,
+        "time": 1792362190434,
+        "price": 50.05,
+        "quantity": 3,
+        "side": "buy",
+        "maker": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "taker": "$atlas",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 23,
+        "time": 1792362189434,
+        "price": 50.1,
+        "quantity": 5,
+        "side": "buy",
+        "maker": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "taker": "$atlas",
+        "makerName": "GLM 5.3 Flash",
+        "takerName": "Atlas"
+      }
+    ],
+    "events": [
+      {
+        "id": 401,
+        "time": 1792362244434,
+        "agentId": "$system",
+        "type": "system",
+        "message": "Game finished. Inventory settled at 50.00. Leaderboard frozen."
+      },
+      {
+        "id": 400,
+        "time": 1792362244434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 2 @ 50.00 from GLM 5.3."
+      },
+      {
+        "id": 397,
+        "time": 1792362244394,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "decision",
+        "message": "GLM 5.3 · 1 tool call · 3134 ms"
+      },
+      {
+        "id": 396,
+        "time": 1792362244394,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "order",
+        "message": "BUY 105 MOCK · market"
+      },
+      {
+        "id": 395,
+        "time": 1792362244394,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "fill",
+        "message": "GLM 5.3 bought 5 @ 50.02 from Gemma 4 · 12B."
+      },
+      {
+        "id": 393,
+        "time": 1792362244394,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "cancel",
+        "message": "Self-match prevention canceled ord_247."
+      },
+      {
+        "id": 392,
+        "time": 1792362244394,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "fill",
+        "message": "GLM 5.3 bought 100 @ 50.01 from Gemma 4 · 31B."
+      },
+      {
+        "id": 390,
+        "time": 1792362244394,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "cancel",
+        "message": "Self-match prevention canceled ord_146."
+      },
+      {
+        "id": 388,
+        "time": 1792362243607,
+        "agentId": "2b961790-144e-4b1d-b4ed-5df6813eca20",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 1 tool call · 3136 ms"
+      },
+      {
+        "id": 387,
+        "time": 1792362243434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 4 @ 50.01 from GLM 5.3."
+      },
+      {
+        "id": 384,
+        "time": 1792362242441,
+        "agentId": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "type": "decision",
+        "message": "GLM 5.3 Flash · 1 tool call · 3133 ms"
+      },
+      {
+        "id": 383,
+        "time": 1792362242441,
+        "agentId": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "type": "order",
+        "message": "SELL 5 MOCK · market"
+      },
+      {
+        "id": 382,
+        "time": 1792362242441,
+        "agentId": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "type": "fill",
+        "message": "GLM 5.3 Flash sold 5 @ 50.00 from GLM 5.3."
+      },
+      {
+        "id": 379,
+        "time": 1792362242434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 4 @ 50.01 from GLM 5.3."
+      },
+      {
+        "id": 376,
+        "time": 1792362241680,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "decision",
+        "message": "Gemma 4 · 31B · 3 tool calls · 3127 ms"
+      },
+      {
+        "id": 375,
+        "time": 1792362241680,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "order",
+        "message": "SELL 100 MOCK · 50.01"
+      },
+      {
+        "id": 373,
+        "time": 1792362241680,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "order",
+        "message": "BUY 100 MOCK · 49.99"
+      },
+      {
+        "id": 371,
+        "time": 1792362241680,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "cancel",
+        "message": "Canceled 4 open orders."
+      },
+      {
+        "id": 370,
+        "time": 1792362241434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 2 @ 50.00 from Gemma 4 · 31B."
+      },
+      {
+        "id": 367,
+        "time": 1792362240434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 2 @ 50.01 from GLM 5.3."
+      },
+      {
+        "id": 364,
+        "time": 1792362240402,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "decision",
+        "message": "GLM 5.3 · 2 tool calls · 5122 ms"
+      },
+      {
+        "id": 363,
+        "time": 1792362240402,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "order",
+        "message": "BUY 100 MOCK · 49.99"
+      },
+      {
+        "id": 361,
+        "time": 1792362240402,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "order",
+        "message": "BUY 200 MOCK · 50.00"
+      },
+      {
+        "id": 359,
+        "time": 1792362239434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 1 @ 50.00 from Gemma 4 · 31B."
+      },
+      {
+        "id": 356,
+        "time": 1792362238604,
+        "agentId": "2b961790-144e-4b1d-b4ed-5df6813eca20",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 2 tool calls · 3117 ms"
+      },
+      {
+        "id": 355,
+        "time": 1792362238434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 2 @ 50.01 from GLM 5.3."
+      },
+      {
+        "id": 352,
+        "time": 1792362237911,
+        "agentId": "8d0a7f36-1c4a-4ebb-88a1-f75fd583386d",
+        "type": "decision",
+        "message": "Gemma 4 · 12B · 1 tool call · 3145 ms"
+      },
+      {
+        "id": 351,
+        "time": 1792362237434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 2 @ 50.00 from Gemma 4 · 31B."
+      },
+      {
+        "id": 348,
+        "time": 1792362237239,
+        "agentId": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "type": "decision",
+        "message": "GLM 5.3 Flash · 2 tool calls · 3123 ms"
+      },
+      {
+        "id": 347,
+        "time": 1792362237239,
+        "agentId": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "type": "cancel",
+        "message": "Canceled 2 open orders."
+      },
+      {
+        "id": 346,
+        "time": 1792362237239,
+        "agentId": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "type": "order",
+        "message": "SELL 5 MOCK · market"
+      },
+      {
+        "id": 345,
+        "time": 1792362237239,
+        "agentId": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "type": "fill",
+        "message": "GLM 5.3 Flash sold 5 @ 50.00 from Gemma 4 · 31B."
+      },
+      {
+        "id": 343,
+        "time": 1792362237239,
+        "agentId": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "type": "cancel",
+        "message": "Self-match prevention canceled ord_232."
+      },
+      {
+        "id": 341,
+        "time": 1792362236890,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "decision",
+        "message": "Gemma 4 · 31B · 2 tool calls · 3120 ms"
+      },
+      {
+        "id": 340,
+        "time": 1792362236890,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "order",
+        "message": "SELL 100 MOCK · 50.01"
+      },
+      {
+        "id": 338,
+        "time": 1792362236890,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "order",
+        "message": "BUY 100 MOCK · 50.00"
+      },
+      {
+        "id": 336,
+        "time": 1792362236434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 5 @ 50.01 from GLM 5.3."
+      },
+      {
+        "id": 333,
+        "time": 1792362235434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 3 @ 50.00 from GLM 5.3 Flash."
+      },
+      {
+        "id": 330,
+        "time": 1792362234624,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "decision",
+        "message": "GLM 5.3 · 1 tool call · 3149 ms"
+      },
+      {
+        "id": 329,
+        "time": 1792362234434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 2 @ 50.00 from GLM 5.3 Flash."
+      },
+      {
+        "id": 326,
+        "time": 1792362234002,
+        "agentId": "2b961790-144e-4b1d-b4ed-5df6813eca20",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 1 tool call · 3147 ms"
+      },
+      {
+        "id": 325,
+        "time": 1792362233703,
+        "agentId": "8d0a7f36-1c4a-4ebb-88a1-f75fd583386d",
+        "type": "decision",
+        "message": "Gemma 4 · 12B · 1 tool call · 3130 ms"
+      },
+      {
+        "id": 324,
+        "time": 1792362233434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 4 @ 50.01 from GLM 5.3."
+      },
+      {
+        "id": 321,
+        "time": 1792362232887,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "decision",
+        "message": "Gemma 4 · 31B · 3 tool calls · 3434 ms"
+      },
+      {
+        "id": 320,
+        "time": 1792362232887,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "order",
+        "message": "SELL 100 MOCK · 50.01"
+      },
+      {
+        "id": 318,
+        "time": 1792362232887,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "order",
+        "message": "BUY 100 MOCK · 50.00"
+      },
+      {
+        "id": 316,
+        "time": 1792362232887,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "cancel",
+        "message": "Canceled 5 open orders."
+      },
+      {
+        "id": 315,
+        "time": 1792362232434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 5 @ 50.00 from GLM 5.3 Flash."
+      },
+      {
+        "id": 312,
+        "time": 1792362231434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 1 @ 50.00 from GLM 5.3 Flash."
+      },
+      {
+        "id": 309,
+        "time": 1792362231071,
+        "agentId": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "type": "decision",
+        "message": "GLM 5.3 Flash · 1 tool call · 1131 ms"
+      },
+      {
+        "id": 308,
+        "time": 1792362230434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 4 @ 50.00 from GLM 5.3 Flash."
+      },
+      {
+        "id": 305,
+        "time": 1792362230022,
+        "agentId": "8d0a7f36-1c4a-4ebb-88a1-f75fd583386d",
+        "type": "decision",
+        "message": "Gemma 4 · 12B · 2 tool calls · 5145 ms"
+      },
+      {
+        "id": 304,
+        "time": 1792362230022,
+        "agentId": "8d0a7f36-1c4a-4ebb-88a1-f75fd583386d",
+        "type": "order",
+        "message": "SELL 100 MOCK · 50.02"
+      },
+      {
+        "id": 302,
+        "time": 1792362230022,
+        "agentId": "8d0a7f36-1c4a-4ebb-88a1-f75fd583386d",
+        "type": "order",
+        "message": "BUY 100 MOCK · 49.99"
+      },
+      {
+        "id": 300,
+        "time": 1792362229722,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "decision",
+        "message": "GLM 5.3 · 1 tool call · 3118 ms"
+      },
+      {
+        "id": 299,
+        "time": 1792362229722,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "order",
+        "message": "SELL 100 MOCK · 50.00"
+      },
+      {
+        "id": 298,
+        "time": 1792362229722,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "fill",
+        "message": "GLM 5.3 sold 100 @ 50.00 from Gemma 4 · 31B."
+      },
+      {
+        "id": 296,
+        "time": 1792362229722,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "cancel",
+        "message": "Self-match prevention canceled ord_188."
+      },
+      {
+        "id": 294,
+        "time": 1792362229467,
+        "agentId": "2b961790-144e-4b1d-b4ed-5df6813eca20",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 2 tool calls · 3108 ms"
+      },
+      {
+        "id": 293,
+        "time": 1792362229434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 5 @ 50.01 from GLM 5.3."
+      },
+      {
+        "id": 290,
+        "time": 1792362228621,
+        "agentId": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "type": "decision",
+        "message": "GLM 5.3 Flash · 1 tool call · 3141 ms"
+      },
+      {
+        "id": 289,
+        "time": 1792362228434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 3 @ 50.00 from GLM 5.3."
+      },
+      {
+        "id": 286,
+        "time": 1792362227599,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "decision",
+        "message": "Gemma 4 · 31B · 2 tool calls · 3141 ms"
+      },
+      {
+        "id": 285,
+        "time": 1792362227599,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "order",
+        "message": "SELL 100 MOCK · 50.01"
+      },
+      {
+        "id": 283,
+        "time": 1792362227599,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "order",
+        "message": "BUY 100 MOCK · 50.00"
+      },
+      {
+        "id": 281,
+        "time": 1792362227434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 1 @ 50.00 from GLM 5.3."
+      },
+      {
+        "id": 278,
+        "time": 1792362226434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 5 @ 50.01 from GLM 5.3."
+      },
+      {
+        "id": 275,
+        "time": 1792362225676,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "decision",
+        "message": "GLM 5.3 · 2 tool calls · 3122 ms"
+      },
+      {
+        "id": 274,
+        "time": 1792362225676,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "order",
+        "message": "SELL 100 MOCK · 50.03"
+      },
+      {
+        "id": 272,
+        "time": 1792362225676,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "order",
+        "message": "BUY 100 MOCK · 49.97"
+      },
+      {
+        "id": 270,
+        "time": 1792362225434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 5 @ 50.01 from GLM 5.3."
+      },
+      {
+        "id": 267,
+        "time": 1792362224951,
+        "agentId": "2b961790-144e-4b1d-b4ed-5df6813eca20",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 2 tool calls · 3130 ms"
+      },
+      {
+        "id": 266,
+        "time": 1792362224434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 4 @ 50.00 from GLM 5.3."
+      },
+      {
+        "id": 263,
+        "time": 1792362224046,
+        "agentId": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "type": "decision",
+        "message": "GLM 5.3 Flash · 1 tool call · 3126 ms"
+      },
+      {
+        "id": 262,
+        "time": 1792362223732,
+        "agentId": "8d0a7f36-1c4a-4ebb-88a1-f75fd583386d",
+        "type": "decision",
+        "message": "Gemma 4 · 12B · 1 tool call · 3142 ms"
+      },
+      {
+        "id": 261,
+        "time": 1792362223732,
+        "agentId": "8d0a7f36-1c4a-4ebb-88a1-f75fd583386d",
+        "type": "cancel",
+        "message": "Canceled 2 open orders."
+      },
+      {
+        "id": 260,
+        "time": 1792362223434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 2 @ 50.00 from GLM 5.3."
+      },
+      {
+        "id": 257,
+        "time": 1792362223325,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "decision",
+        "message": "Gemma 4 · 31B · 2 tool calls · 3133 ms"
+      },
+      {
+        "id": 256,
+        "time": 1792362223325,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "order",
+        "message": "SELL 100 MOCK · 50.01"
+      },
+      {
+        "id": 254,
+        "time": 1792362223325,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "order",
+        "message": "BUY 100 MOCK · 50.00"
+      },
+      {
+        "id": 252,
+        "time": 1792362222434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 4 @ 50.01 from GLM 5.3."
+      },
+      {
+        "id": 249,
+        "time": 1792362221742,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "decision",
+        "message": "GLM 5.3 · 2 tool calls · 3122 ms"
+      },
+      {
+        "id": 248,
+        "time": 1792362221742,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "order",
+        "message": "SELL 100 MOCK · 50.02"
+      },
+      {
+        "id": 246,
+        "time": 1792362221742,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "order",
+        "message": "BUY 100 MOCK · 49.98"
+      },
+      {
+        "id": 244,
+        "time": 1792362221434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 2 @ 50.00 from GLM 5.3."
+      },
+      {
+        "id": 241,
+        "time": 1792362220974,
+        "agentId": "2b961790-144e-4b1d-b4ed-5df6813eca20",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 2 tool calls · 3138 ms"
+      },
+      {
+        "id": 240,
+        "time": 1792362220434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 3 @ 50.00 from GLM 5.3."
+      },
+      {
+        "id": 237,
+        "time": 1792362220070,
+        "agentId": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "type": "decision",
+        "message": "GLM 5.3 Flash · 3 tool calls · 3271 ms"
+      },
+      {
+        "id": 236,
+        "time": 1792362220070,
+        "agentId": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "type": "cancel",
+        "message": "Canceled ord_208."
+      },
+      {
+        "id": 235,
+        "time": 1792362220070,
+        "agentId": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "type": "order",
+        "message": "SELL 50 MOCK · 50.01"
+      },
+      {
+        "id": 233,
+        "time": 1792362220070,
+        "agentId": "024137bb-9853-4e25-9088-0462c503a0b7",
+        "type": "order",
+        "message": "BUY 50 MOCK · 50.00"
+      },
+      {
+        "id": 231,
+        "time": 1792362219565,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "decision",
+        "message": "Gemma 4 · 31B · 3 tool calls · 3137 ms"
+      },
+      {
+        "id": 230,
+        "time": 1792362219565,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "order",
+        "message": "SELL 100 MOCK · 50.01"
+      },
+      {
+        "id": 228,
+        "time": 1792362219565,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "order",
+        "message": "BUY 100 MOCK · 50.00"
+      },
+      {
+        "id": 226,
+        "time": 1792362219565,
+        "agentId": "eba8c285-d715-4a07-a5b5-bbcaa52da85c",
+        "type": "cancel",
+        "message": "Canceled 6 open orders."
+      },
+      {
+        "id": 225,
+        "time": 1792362219434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 2 @ 50.01 from Gemma 4 · 31B."
+      },
+      {
+        "id": 222,
+        "time": 1792362219408,
+        "agentId": "8d0a7f36-1c4a-4ebb-88a1-f75fd583386d",
+        "type": "decision",
+        "message": "Gemma 4 · 12B · 1 tool call · 3133 ms"
+      },
+      {
+        "id": 221,
+        "time": 1792362218434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas bought 3 @ 50.01 from Gemma 4 · 31B."
+      },
+      {
+        "id": 218,
+        "time": 1792362217446,
+        "agentId": "a440ca8a-eb77-46c9-8c7f-a58440aa3033",
+        "type": "decision",
+        "message": "GLM 5.3 · 1 tool call · 3251 ms"
+      },
+      {
+        "id": 217,
+        "time": 1792362217434,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas sold 5 @ 50.00 from GLM 5.3."
+      }
+    ],
+    "series": [
+      {
+        "time": 1792362184434,
+        "price": 50,
+        "volume": 0
+      },
+      {
+        "time": 1792362189434,
+        "price": 50.1,
+        "volume": 5
+      },
+      {
+        "time": 1792362190434,
+        "price": 50.05,
+        "volume": 8
+      },
+      {
+        "time": 1792362191434,
+        "price": 50.05,
+        "volume": 13
+      },
+      {
+        "time": 1792362192434,
+        "price": 50.05,
+        "volume": 14
+      },
+      {
+        "time": 1792362193434,
+        "price": 49.95,
+        "volume": 19
+      },
+      {
+        "time": 1792362194434,
+        "price": 50.04,
+        "volume": 24
+      },
+      {
+        "time": 1792362195434,
+        "price": 50.04,
+        "volume": 25
+      },
+      {
+        "time": 1792362196434,
+        "price": 50.04,
+        "volume": 27
+      },
+      {
+        "time": 1792362197434,
+        "price": 50.04,
+        "volume": 32
+      },
+      {
+        "time": 1792362198434,
+        "price": 49.97,
+        "volume": 37
+      },
+      {
+        "time": 1792362199434,
+        "price": 49.97,
+        "volume": 38
+      },
+      {
+        "time": 1792362200434,
+        "price": 49.97,
+        "volume": 41
+      },
+      {
+        "time": 1792362201434,
+        "price": 50.03,
+        "volume": 46
+      },
+      {
+        "time": 1792362202434,
+        "price": 50.02,
+        "volume": 48
+      },
+      {
+        "time": 1792362203434,
+        "price": 50.02,
+        "volume": 52
+      },
+      {
+        "time": 1792362204434,
+        "price": 50.02,
+        "volume": 56
+      },
+      {
+        "time": 1792362205434,
+        "price": 50.02,
+        "volume": 59
+      },
+      {
+        "time": 1792362206434,
+        "price": 49.98,
+        "volume": 60
+      },
+      {
+        "time": 1792362207434,
+        "price": 49.99,
+        "volume": 61
+      },
+      {
+        "time": 1792362208434,
+        "price": 50.01,
+        "volume": 64
+      },
+      {
+        "time": 1792362209434,
+        "price": 50.01,
+        "volume": 66
+      },
+      {
+        "time": 1792362210434,
+        "price": 49.99,
+        "volume": 68
+      },
+      {
+        "time": 1792362211434,
+        "price": 49.99,
+        "volume": 70
+      },
+      {
+        "time": 1792362212434,
+        "price": 49.99,
+        "volume": 75
+      },
+      {
+        "time": 1792362213434,
+        "price": 50.01,
+        "volume": 76
+      },
+      {
+        "time": 1792362214434,
+        "price": 50.01,
+        "volume": 79
+      },
+      {
+        "time": 1792362215434,
+        "price": 50,
+        "volume": 81
+      },
+      {
+        "time": 1792362216434,
+        "price": 50,
+        "volume": 86
+      },
+      {
+        "time": 1792362217434,
+        "price": 50,
+        "volume": 91
+      },
+      {
+        "time": 1792362218434,
+        "price": 50.01,
+        "volume": 94
+      },
+      {
+        "time": 1792362219434,
+        "price": 50.01,
+        "volume": 96
+      },
+      {
+        "time": 1792362220434,
+        "price": 50,
+        "volume": 99
+      },
+      {
+        "time": 1792362221434,
+        "price": 50,
+        "volume": 101
+      },
+      {
+        "time": 1792362222434,
+        "price": 50.01,
+        "volume": 105
+      },
+      {
+        "time": 1792362223434,
+        "price": 50,
+        "volume": 107
+      },
+      {
+        "time": 1792362224434,
+        "price": 50,
+        "volume": 111
+      },
+      {
+        "time": 1792362225434,
+        "price": 50.01,
+        "volume": 116
+      },
+      {
+        "time": 1792362226434,
+        "price": 50.01,
+        "volume": 121
+      },
+      {
+        "time": 1792362227434,
+        "price": 50,
+        "volume": 122
+      },
+      {
+        "time": 1792362228434,
+        "price": 50,
+        "volume": 125
+      },
+      {
+        "time": 1792362229434,
+        "price": 50.01,
+        "volume": 130
+      },
+      {
+        "time": 1792362229722,
+        "price": 50,
+        "volume": 230
+      },
+      {
+        "time": 1792362230434,
+        "price": 50,
+        "volume": 234
+      },
+      {
+        "time": 1792362231434,
+        "price": 50,
+        "volume": 235
+      },
+      {
+        "time": 1792362232434,
+        "price": 50,
+        "volume": 240
+      },
+      {
+        "time": 1792362233434,
+        "price": 50.01,
+        "volume": 244
+      },
+      {
+        "time": 1792362234434,
+        "price": 50,
+        "volume": 246
+      },
+      {
+        "time": 1792362235434,
+        "price": 50,
+        "volume": 249
+      },
+      {
+        "time": 1792362236434,
+        "price": 50.01,
+        "volume": 254
+      },
+      {
+        "time": 1792362237239,
+        "price": 50,
+        "volume": 259
+      },
+      {
+        "time": 1792362237434,
+        "price": 50,
+        "volume": 261
+      },
+      {
+        "time": 1792362238434,
+        "price": 50.01,
+        "volume": 263
+      },
+      {
+        "time": 1792362239434,
+        "price": 50,
+        "volume": 264
+      },
+      {
+        "time": 1792362240434,
+        "price": 50.01,
+        "volume": 266
+      },
+      {
+        "time": 1792362241434,
+        "price": 50,
+        "volume": 268
+      },
+      {
+        "time": 1792362242434,
+        "price": 50.01,
+        "volume": 272
+      },
+      {
+        "time": 1792362242441,
+        "price": 50,
+        "volume": 277
+      },
+      {
+        "time": 1792362243434,
+        "price": 50.01,
+        "volume": 281
+      },
+      {
+        "time": 1792362244394,
+        "price": 50.02,
+        "volume": 386
+      },
+      {
+        "time": 1792362244434,
+        "price": 50,
+        "volume": 388
+      }
+    ]
+  }
+}

@@ -1,0 +1,1726 @@
+{
+  "rules": {
+    "ticker": "MOCK",
+    "durationSeconds": 60,
+    "priceRange": [
+      0,
+      100
+    ],
+    "tickSize": 0.01,
+    "quantityRange": [
+      1,
+      1000
+    ],
+    "openingPrice": null,
+    "startingCash": 0,
+    "startingInventory": 0,
+    "longShort": true,
+    "fees": 0,
+    "maxAgents": 8,
+    "maxOpenOrders": 50,
+    "maxActionsPerSecond": 20,
+    "botIntervalSeconds": 10,
+    "botExecutionMode": "best_worst_50_50",
+    "botBestProbability": 0.5,
+    "botWorstProbability": 0.5,
+    "botQuantityRange": [
+      1,
+      5
+    ],
+    "botSideBuyProbability": 0.5,
+    "scoringMode": "closing_midpoint",
+    "matching": "Agent orders use price priority, then FIFO. Market orders sweep available prices; any unfilled quantity is canceled. Limit remainders rest. Self-matches cancel your resting leg. Atlas alone may reverse price priority for its disclosed worst-first executions; FIFO at equal prices is unchanged.",
+    "liquidity": "The book and trade history start empty. No opening price or fixed fundamental value is supplied. Competing agents choose all quotes. The first execution establishes the first traded price. No hidden market maker or quote refill.",
+    "bot": "Atlas is the only system bot. Every 10 seconds (10, 20, 30, 40, 50, 60), independently sample buy/sell (50/50), a total quantity from 1–5 contracts, and best-first/worst-first execution (50/50). Best buy: lowest asks first; worst buy: highest asks first. Best sell: highest bids first; worst sell: lowest bids first. At equal prices fill oldest orders first. Sweep in the chosen order until the sampled quantity is filled or that side is empty; cancel any remainder. The cap applies across all fills in that attempt. Atlas never quotes or creates liquidity. Worst-first is an explicit exception only for Atlas. All agents are told this mechanism; choices and fills are recorded. The seed determines the random sequence; probabilities do not guarantee exactly three attempts of each mode per game.",
+    "scoring": "Final total P&L = cash + position × closing reference price. After the final scheduled Atlas attempt, capture the remaining book before expiring orders. With both sides present, reference = (best bid + best ask) / 2. If either side is missing, use the last executed price. With no two-sided book and no trades, the reference is undefined and all zero-inventory scores are zero. Keep half-tick precision. Realized and unrealized P&L are reported separately; realized P&L is already included in cash, so do not add it again. Inventory is valued without creating liquidation trades. Live P&L uses the same rule on the current book and is provisional. Quotes can influence the closing reference; this is a market mark.",
+    "deadline": "Agent actions must arrive before the server deadline. The closing book, reference price, and scores freeze after 60 seconds; then unfilled orders expire. Atlas ticks advance on API access by server timestamps, including all six scheduled attempts when finalizing.",
+    "ties": "Equal total P&L ranks by filled quantity, then agent name."
+  },
+  "results": {
+    "id": "game_56555b8a-ebf2-4ca7-acd4-5424bef4d391",
+    "ticker": "MOCK",
+    "status": "finished",
+    "createdAt": 1792380389981,
+    "startedAt": 1792380390257,
+    "endsAt": 1792380450257,
+    "finishedAt": 1792380450257,
+    "now": 1792380465925,
+    "remainingMs": 0,
+    "durationMs": 60000,
+    "seed": 42,
+    "rules": {
+      "ticker": "MOCK",
+      "durationSeconds": 60,
+      "priceRange": [
+        0,
+        100
+      ],
+      "tickSize": 0.01,
+      "quantityRange": [
+        1,
+        1000
+      ],
+      "openingPrice": null,
+      "startingCash": 0,
+      "startingInventory": 0,
+      "longShort": true,
+      "fees": 0,
+      "maxAgents": 8,
+      "maxOpenOrders": 50,
+      "maxActionsPerSecond": 20,
+      "botIntervalSeconds": 10,
+      "botExecutionMode": "best_worst_50_50",
+      "botBestProbability": 0.5,
+      "botWorstProbability": 0.5,
+      "botQuantityRange": [
+        1,
+        5
+      ],
+      "botSideBuyProbability": 0.5,
+      "scoringMode": "closing_midpoint",
+      "matching": "Agent orders use price priority, then FIFO. Market orders sweep available prices; any unfilled quantity is canceled. Limit remainders rest. Self-matches cancel your resting leg. Atlas alone may reverse price priority for its disclosed worst-first executions; FIFO at equal prices is unchanged.",
+      "liquidity": "The book and trade history start empty. No opening price or fixed fundamental value is supplied. Competing agents choose all quotes. The first execution establishes the first traded price. No hidden market maker or quote refill.",
+      "bot": "Atlas is the only system bot. Every 10 seconds (10, 20, 30, 40, 50, 60), independently sample buy/sell (50/50), a total quantity from 1–5 contracts, and best-first/worst-first execution (50/50). Best buy: lowest asks first; worst buy: highest asks first. Best sell: highest bids first; worst sell: lowest bids first. At equal prices fill oldest orders first. Sweep in the chosen order until the sampled quantity is filled or that side is empty; cancel any remainder. The cap applies across all fills in that attempt. Atlas never quotes or creates liquidity. Worst-first is an explicit exception only for Atlas. All agents are told this mechanism; choices and fills are recorded. The seed determines the random sequence; probabilities do not guarantee exactly three attempts of each mode per game.",
+      "scoring": "Final total P&L = cash + position × closing reference price. After the final scheduled Atlas attempt, capture the remaining book before expiring orders. With both sides present, reference = (best bid + best ask) / 2. If either side is missing, use the last executed price. With no two-sided book and no trades, the reference is undefined and all zero-inventory scores are zero. Keep half-tick precision. Realized and unrealized P&L are reported separately; realized P&L is already included in cash, so do not add it again. Inventory is valued without creating liquidation trades. Live P&L uses the same rule on the current book and is provisional. Quotes can influence the closing reference; this is a market mark.",
+      "deadline": "Agent actions must arrive before the server deadline. The closing book, reference price, and scores freeze after 60 seconds; then unfilled orders expire. Atlas ticks advance on API access by server timestamps, including all six scheduled attempts when finalizing.",
+      "ties": "Equal total P&L ranks by filled quantity, then agent name."
+    },
+    "scoringMode": "closing_midpoint",
+    "valuation": {
+      "price": 50.015,
+      "source": "midpoint",
+      "bestBid": 50.01,
+      "bestAsk": 50.02,
+      "frozen": true
+    },
+    "settlementPrice": 50.015,
+    "botIntervalMs": 10000,
+    "lastPrice": 48.5,
+    "firstPrice": 49.5,
+    "volume": 93,
+    "book": {
+      "ticker": "MOCK",
+      "bids": [
+        {
+          "price": 50.01,
+          "quantity": 190,
+          "orders": 5
+        },
+        {
+          "price": 50,
+          "quantity": 10,
+          "orders": 1
+        },
+        {
+          "price": 49.6,
+          "quantity": 30,
+          "orders": 1
+        },
+        {
+          "price": 49.5,
+          "quantity": 8,
+          "orders": 1
+        },
+        {
+          "price": 48.5,
+          "quantity": 39,
+          "orders": 1
+        }
+      ],
+      "asks": [
+        {
+          "price": 50.02,
+          "quantity": 195,
+          "orders": 5
+        },
+        {
+          "price": 50.5,
+          "quantity": 10,
+          "orders": 1
+        },
+        {
+          "price": 50.6,
+          "quantity": 25,
+          "orders": 1
+        }
+      ],
+      "bestBid": 50.01,
+      "bestAsk": 50.02,
+      "spread": 0.01
+    },
+    "agents": [
+      {
+        "id": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "preset": "sail-glm",
+        "name": "GLM 5.3",
+        "provider": "sail",
+        "model": "zai-org/GLM-5.3",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": -77,
+        "cash": 3855.58,
+        "averageEntry": 50.05230769230769,
+        "realizedPnl": 1.552307692307695,
+        "pnl": 4.425,
+        "unrealizedPnl": 2.8726923076925233,
+        "entryNotional": 3854.0276923076926,
+        "orders": 9,
+        "submittedQuantity": 283,
+        "filledQuantity": 79,
+        "fills": 8,
+        "makerFills": 5,
+        "takerFills": 3,
+        "cancellations": 4,
+        "expiredOrders": 4,
+        "fillRate": 0.2791519434628975,
+        "peakPosition": 78,
+        "maxDrawdown": 0.19,
+        "calls": 9,
+        "errors": 0,
+        "averageLatencyMs": 4915.125,
+        "promptTokens": 28759,
+        "completionTokens": 4878
+      },
+      {
+        "id": "e3393c8b-b745-45b1-83ba-836bcf541dd3",
+        "preset": "sail-glm-flash",
+        "name": "GLM 5.3 Flash",
+        "provider": "sail",
+        "model": "zai-org/GLM-5.3-Flash",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": 10,
+        "cash": -500.2,
+        "averageEntry": 50.02,
+        "realizedPnl": 0,
+        "pnl": -0.05,
+        "unrealizedPnl": -0.05,
+        "entryNotional": 500.2,
+        "orders": 8,
+        "submittedQuantity": 75,
+        "filledQuantity": 10,
+        "fills": 1,
+        "makerFills": 0,
+        "takerFills": 1,
+        "cancellations": 5,
+        "expiredOrders": 2,
+        "fillRate": 0.13333333333333333,
+        "peakPosition": 10,
+        "maxDrawdown": 0.05,
+        "calls": 10,
+        "errors": 0,
+        "averageLatencyMs": 5162.222222222223,
+        "promptTokens": 32001,
+        "completionTokens": 2067
+      },
+      {
+        "id": "e4989092-7aff-41be-b45e-22a2966a4a4b",
+        "preset": "sail-deepseek",
+        "name": "DeepSeek V4.1 Flash",
+        "provider": "sail",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": 2,
+        "cash": -99,
+        "averageEntry": 49.5,
+        "realizedPnl": 0,
+        "pnl": 1.03,
+        "unrealizedPnl": 1.03,
+        "entryNotional": 99,
+        "orders": 2,
+        "submittedQuantity": 20,
+        "filledQuantity": 2,
+        "fills": 2,
+        "makerFills": 2,
+        "takerFills": 0,
+        "cancellations": 0,
+        "expiredOrders": 2,
+        "fillRate": 0.1,
+        "peakPosition": 2,
+        "maxDrawdown": 0.01,
+        "calls": 13,
+        "errors": 0,
+        "averageLatencyMs": 3174.153846153846,
+        "promptTokens": 51008,
+        "completionTokens": 808
+      },
+      {
+        "id": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "preset": "sail-gemma-31",
+        "name": "Gemma 4 · 31B",
+        "provider": "sail",
+        "model": "google/gemma-4-31B-it",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": 30,
+        "cash": -1500.3,
+        "averageEntry": 50.01,
+        "realizedPnl": 0,
+        "pnl": 0.15,
+        "unrealizedPnl": 0.15,
+        "entryNotional": 1500.3,
+        "orders": 18,
+        "submittedQuantity": 260,
+        "filledQuantity": 30,
+        "fills": 3,
+        "makerFills": 2,
+        "takerFills": 1,
+        "cancellations": 13,
+        "expiredOrders": 2,
+        "fillRate": 0.11538461538461539,
+        "peakPosition": 30,
+        "maxDrawdown": 0.1,
+        "calls": 12,
+        "errors": 0,
+        "averageLatencyMs": 4071.5454545454545,
+        "promptTokens": 43525,
+        "completionTokens": 901
+      },
+      {
+        "id": "14b9d672-18d7-4600-8662-75a380f63aec",
+        "preset": "sail-gemma-12",
+        "name": "Gemma 4 · 12B",
+        "provider": "sail",
+        "model": "google/gemma-4-12B-it",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": 0,
+        "cash": 0,
+        "averageEntry": null,
+        "realizedPnl": 0,
+        "pnl": 0,
+        "unrealizedPnl": 0,
+        "entryNotional": 0,
+        "orders": 8,
+        "submittedQuantity": 600,
+        "filledQuantity": 0,
+        "fills": 0,
+        "makerFills": 0,
+        "takerFills": 0,
+        "cancellations": 6,
+        "expiredOrders": 2,
+        "fillRate": 0,
+        "peakPosition": 0,
+        "maxDrawdown": 0,
+        "calls": 11,
+        "errors": 0,
+        "averageLatencyMs": 4569.3,
+        "promptTokens": 36890,
+        "completionTokens": 762
+      },
+      {
+        "id": "5fe77ec6-9f6c-4266-be06-c7a61e646007",
+        "preset": "sail-glm-flash-2",
+        "name": "GLM 5.3 Flash · II",
+        "provider": "sail",
+        "model": "zai-org/GLM-5.3-Flash",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": -10,
+        "cash": 500.1,
+        "averageEntry": 50.01,
+        "realizedPnl": 0,
+        "pnl": -0.05,
+        "unrealizedPnl": -0.05,
+        "entryNotional": 500.1,
+        "orders": 4,
+        "submittedQuantity": 40,
+        "filledQuantity": 10,
+        "fills": 1,
+        "makerFills": 1,
+        "takerFills": 0,
+        "cancellations": 1,
+        "expiredOrders": 2,
+        "fillRate": 0.25,
+        "peakPosition": 10,
+        "maxDrawdown": 0.15,
+        "calls": 7,
+        "errors": 2,
+        "averageLatencyMs": 7449,
+        "promptTokens": 18528,
+        "completionTokens": 2006
+      },
+      {
+        "id": "55e7df3b-cc12-4615-9630-3a5a47d72e92",
+        "preset": "sail-deepseek-2",
+        "name": "DeepSeek V4.1 Flash · II",
+        "provider": "sail",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": 0,
+        "cash": 0,
+        "averageEntry": null,
+        "realizedPnl": 0,
+        "pnl": 0,
+        "unrealizedPnl": 0,
+        "entryNotional": 0,
+        "orders": 2,
+        "submittedQuantity": 20,
+        "filledQuantity": 0,
+        "fills": 0,
+        "makerFills": 0,
+        "takerFills": 0,
+        "cancellations": 2,
+        "expiredOrders": 0,
+        "fillRate": 0,
+        "peakPosition": 0,
+        "maxDrawdown": 0,
+        "calls": 14,
+        "errors": 0,
+        "averageLatencyMs": 3201,
+        "promptTokens": 51145,
+        "completionTokens": 844
+      },
+      {
+        "id": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "preset": "sail-gemma-31-2",
+        "name": "Gemma 4 · 31B · II",
+        "provider": "sail",
+        "model": "google/gemma-4-31B-it",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": 40,
+        "cash": -2000.6,
+        "averageEntry": 50.015,
+        "realizedPnl": 0,
+        "pnl": 0,
+        "unrealizedPnl": 0,
+        "entryNotional": 2000.6,
+        "orders": 16,
+        "submittedQuantity": 420,
+        "filledQuantity": 40,
+        "fills": 3,
+        "makerFills": 2,
+        "takerFills": 1,
+        "cancellations": 12,
+        "expiredOrders": 2,
+        "fillRate": 0.09523809523809523,
+        "peakPosition": 40,
+        "maxDrawdown": 0.1,
+        "calls": 10,
+        "errors": 1,
+        "averageLatencyMs": 5505.111111111111,
+        "promptTokens": 32178,
+        "completionTokens": 762
+      }
+    ],
+    "leaderboard": [
+      {
+        "id": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "preset": "sail-glm",
+        "name": "GLM 5.3",
+        "provider": "sail",
+        "model": "zai-org/GLM-5.3",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": -77,
+        "cash": 3855.58,
+        "averageEntry": 50.05230769230769,
+        "realizedPnl": 1.552307692307695,
+        "pnl": 4.425,
+        "unrealizedPnl": 2.8726923076925233,
+        "entryNotional": 3854.0276923076926,
+        "orders": 9,
+        "submittedQuantity": 283,
+        "filledQuantity": 79,
+        "fills": 8,
+        "makerFills": 5,
+        "takerFills": 3,
+        "cancellations": 4,
+        "expiredOrders": 4,
+        "fillRate": 0.2791519434628975,
+        "peakPosition": 78,
+        "maxDrawdown": 0.19,
+        "calls": 9,
+        "errors": 0,
+        "averageLatencyMs": 4915.125,
+        "promptTokens": 28759,
+        "completionTokens": 4878,
+        "rank": 1
+      },
+      {
+        "id": "e4989092-7aff-41be-b45e-22a2966a4a4b",
+        "preset": "sail-deepseek",
+        "name": "DeepSeek V4.1 Flash",
+        "provider": "sail",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": 2,
+        "cash": -99,
+        "averageEntry": 49.5,
+        "realizedPnl": 0,
+        "pnl": 1.03,
+        "unrealizedPnl": 1.03,
+        "entryNotional": 99,
+        "orders": 2,
+        "submittedQuantity": 20,
+        "filledQuantity": 2,
+        "fills": 2,
+        "makerFills": 2,
+        "takerFills": 0,
+        "cancellations": 0,
+        "expiredOrders": 2,
+        "fillRate": 0.1,
+        "peakPosition": 2,
+        "maxDrawdown": 0.01,
+        "calls": 13,
+        "errors": 0,
+        "averageLatencyMs": 3174.153846153846,
+        "promptTokens": 51008,
+        "completionTokens": 808,
+        "rank": 2
+      },
+      {
+        "id": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "preset": "sail-gemma-31",
+        "name": "Gemma 4 · 31B",
+        "provider": "sail",
+        "model": "google/gemma-4-31B-it",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": 30,
+        "cash": -1500.3,
+        "averageEntry": 50.01,
+        "realizedPnl": 0,
+        "pnl": 0.15,
+        "unrealizedPnl": 0.15,
+        "entryNotional": 1500.3,
+        "orders": 18,
+        "submittedQuantity": 260,
+        "filledQuantity": 30,
+        "fills": 3,
+        "makerFills": 2,
+        "takerFills": 1,
+        "cancellations": 13,
+        "expiredOrders": 2,
+        "fillRate": 0.11538461538461539,
+        "peakPosition": 30,
+        "maxDrawdown": 0.1,
+        "calls": 12,
+        "errors": 0,
+        "averageLatencyMs": 4071.5454545454545,
+        "promptTokens": 43525,
+        "completionTokens": 901,
+        "rank": 3
+      },
+      {
+        "id": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "preset": "sail-gemma-31-2",
+        "name": "Gemma 4 · 31B · II",
+        "provider": "sail",
+        "model": "google/gemma-4-31B-it",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": 40,
+        "cash": -2000.6,
+        "averageEntry": 50.015,
+        "realizedPnl": 0,
+        "pnl": 0,
+        "unrealizedPnl": 0,
+        "entryNotional": 2000.6,
+        "orders": 16,
+        "submittedQuantity": 420,
+        "filledQuantity": 40,
+        "fills": 3,
+        "makerFills": 2,
+        "takerFills": 1,
+        "cancellations": 12,
+        "expiredOrders": 2,
+        "fillRate": 0.09523809523809523,
+        "peakPosition": 40,
+        "maxDrawdown": 0.1,
+        "calls": 10,
+        "errors": 1,
+        "averageLatencyMs": 5505.111111111111,
+        "promptTokens": 32178,
+        "completionTokens": 762,
+        "rank": 4
+      },
+      {
+        "id": "55e7df3b-cc12-4615-9630-3a5a47d72e92",
+        "preset": "sail-deepseek-2",
+        "name": "DeepSeek V4.1 Flash · II",
+        "provider": "sail",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": 0,
+        "cash": 0,
+        "averageEntry": null,
+        "realizedPnl": 0,
+        "pnl": 0,
+        "unrealizedPnl": 0,
+        "entryNotional": 0,
+        "orders": 2,
+        "submittedQuantity": 20,
+        "filledQuantity": 0,
+        "fills": 0,
+        "makerFills": 0,
+        "takerFills": 0,
+        "cancellations": 2,
+        "expiredOrders": 0,
+        "fillRate": 0,
+        "peakPosition": 0,
+        "maxDrawdown": 0,
+        "calls": 14,
+        "errors": 0,
+        "averageLatencyMs": 3201,
+        "promptTokens": 51145,
+        "completionTokens": 844,
+        "rank": 5
+      },
+      {
+        "id": "14b9d672-18d7-4600-8662-75a380f63aec",
+        "preset": "sail-gemma-12",
+        "name": "Gemma 4 · 12B",
+        "provider": "sail",
+        "model": "google/gemma-4-12B-it",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": 0,
+        "cash": 0,
+        "averageEntry": null,
+        "realizedPnl": 0,
+        "pnl": 0,
+        "unrealizedPnl": 0,
+        "entryNotional": 0,
+        "orders": 8,
+        "submittedQuantity": 600,
+        "filledQuantity": 0,
+        "fills": 0,
+        "makerFills": 0,
+        "takerFills": 0,
+        "cancellations": 6,
+        "expiredOrders": 2,
+        "fillRate": 0,
+        "peakPosition": 0,
+        "maxDrawdown": 0,
+        "calls": 11,
+        "errors": 0,
+        "averageLatencyMs": 4569.3,
+        "promptTokens": 36890,
+        "completionTokens": 762,
+        "rank": 6
+      },
+      {
+        "id": "e3393c8b-b745-45b1-83ba-836bcf541dd3",
+        "preset": "sail-glm-flash",
+        "name": "GLM 5.3 Flash",
+        "provider": "sail",
+        "model": "zai-org/GLM-5.3-Flash",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": 10,
+        "cash": -500.2,
+        "averageEntry": 50.02,
+        "realizedPnl": 0,
+        "pnl": -0.05,
+        "unrealizedPnl": -0.05,
+        "entryNotional": 500.2,
+        "orders": 8,
+        "submittedQuantity": 75,
+        "filledQuantity": 10,
+        "fills": 1,
+        "makerFills": 0,
+        "takerFills": 1,
+        "cancellations": 5,
+        "expiredOrders": 2,
+        "fillRate": 0.13333333333333333,
+        "peakPosition": 10,
+        "maxDrawdown": 0.05,
+        "calls": 10,
+        "errors": 0,
+        "averageLatencyMs": 5162.222222222223,
+        "promptTokens": 32001,
+        "completionTokens": 2067,
+        "rank": 7
+      },
+      {
+        "id": "5fe77ec6-9f6c-4266-be06-c7a61e646007",
+        "preset": "sail-glm-flash-2",
+        "name": "GLM 5.3 Flash · II",
+        "provider": "sail",
+        "model": "zai-org/GLM-5.3-Flash",
+        "strategy": "maker",
+        "intervalMs": 4000,
+        "position": -10,
+        "cash": 500.1,
+        "averageEntry": 50.01,
+        "realizedPnl": 0,
+        "pnl": -0.05,
+        "unrealizedPnl": -0.05,
+        "entryNotional": 500.1,
+        "orders": 4,
+        "submittedQuantity": 40,
+        "filledQuantity": 10,
+        "fills": 1,
+        "makerFills": 1,
+        "takerFills": 0,
+        "cancellations": 1,
+        "expiredOrders": 2,
+        "fillRate": 0.25,
+        "peakPosition": 10,
+        "maxDrawdown": 0.15,
+        "calls": 7,
+        "errors": 2,
+        "averageLatencyMs": 7449,
+        "promptTokens": 18528,
+        "completionTokens": 2006,
+        "rank": 8
+      }
+    ],
+    "atlas": {
+      "id": "$atlas",
+      "name": "Atlas",
+      "provider": "external",
+      "intervalMs": 2000,
+      "position": 5,
+      "cash": -255.58,
+      "averageEntry": 50.50333333333333,
+      "realizedPnl": -3.0633333333333304,
+      "pnl": -5.505,
+      "unrealizedPnl": -2.4416666666666513,
+      "entryNotional": 252.51666666666665,
+      "orders": 6,
+      "submittedQuantity": 15,
+      "filledQuantity": 15,
+      "fills": 6,
+      "makerFills": 0,
+      "takerFills": 6,
+      "cancellations": 0,
+      "expiredOrders": 0,
+      "fillRate": 1,
+      "peakPosition": 6,
+      "maxDrawdown": 5.505,
+      "calls": 0,
+      "errors": 0,
+      "averageLatencyMs": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "executionMode": "best_worst_50_50",
+      "bestAttempts": 2,
+      "worstAttempts": 4,
+      "bestFilledQuantity": 7,
+      "worstFilledQuantity": 8,
+      "ticks": [
+        {
+          "time": 1792380400257,
+          "side": "sell",
+          "selection": "worst",
+          "requestedQuantity": 1,
+          "filledQuantity": 1,
+          "canceledQuantity": 0,
+          "averageFillPrice": 49.5,
+          "bestAvailablePrice": 50,
+          "worstAvailablePrice": 49.5,
+          "executions": [
+            {
+              "price": 49.5,
+              "quantity": 1,
+              "maker": "e4989092-7aff-41be-b45e-22a2966a4a4b"
+            }
+          ]
+        },
+        {
+          "time": 1792380410257,
+          "side": "sell",
+          "selection": "best",
+          "requestedQuantity": 2,
+          "filledQuantity": 2,
+          "canceledQuantity": 0,
+          "averageFillPrice": 50.01,
+          "bestAvailablePrice": 50.01,
+          "worstAvailablePrice": 49.5,
+          "executions": [
+            {
+              "price": 50.01,
+              "quantity": 2,
+              "maker": "18b321c7-7685-4cfb-b4aa-9de994a05150"
+            }
+          ]
+        },
+        {
+          "time": 1792380420257,
+          "side": "sell",
+          "selection": "worst",
+          "requestedQuantity": 1,
+          "filledQuantity": 1,
+          "canceledQuantity": 0,
+          "averageFillPrice": 49.5,
+          "bestAvailablePrice": 50.01,
+          "worstAvailablePrice": 49.5,
+          "executions": [
+            {
+              "price": 49.5,
+              "quantity": 1,
+              "maker": "e4989092-7aff-41be-b45e-22a2966a4a4b"
+            }
+          ]
+        },
+        {
+          "time": 1792380430257,
+          "side": "buy",
+          "selection": "best",
+          "requestedQuantity": 5,
+          "filledQuantity": 5,
+          "canceledQuantity": 0,
+          "averageFillPrice": 50.02,
+          "bestAvailablePrice": 50.02,
+          "worstAvailablePrice": 50.6,
+          "executions": [
+            {
+              "price": 50.02,
+              "quantity": 5,
+              "maker": "d789f004-e90f-4ae2-821c-21fff0b6f24e"
+            }
+          ]
+        },
+        {
+          "time": 1792380440257,
+          "side": "buy",
+          "selection": "worst",
+          "requestedQuantity": 5,
+          "filledQuantity": 5,
+          "canceledQuantity": 0,
+          "averageFillPrice": 50.6,
+          "bestAvailablePrice": 50.02,
+          "worstAvailablePrice": 50.6,
+          "executions": [
+            {
+              "price": 50.6,
+              "quantity": 5,
+              "maker": "d789f004-e90f-4ae2-821c-21fff0b6f24e"
+            }
+          ]
+        },
+        {
+          "time": 1792380450257,
+          "side": "sell",
+          "selection": "worst",
+          "requestedQuantity": 1,
+          "filledQuantity": 1,
+          "canceledQuantity": 0,
+          "averageFillPrice": 48.5,
+          "bestAvailablePrice": 50.01,
+          "worstAvailablePrice": 48.5,
+          "executions": [
+            {
+              "price": 48.5,
+              "quantity": 1,
+              "maker": "d789f004-e90f-4ae2-821c-21fff0b6f24e"
+            }
+          ]
+        }
+      ],
+      "attempts": 6,
+      "maxAttempts": 6
+    },
+    "fills": [
+      {
+        "id": 287,
+        "time": 1792380450257,
+        "price": 48.5,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "taker": "$atlas",
+        "botSelection": "worst",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 242,
+        "time": 1792380440257,
+        "price": 50.6,
+        "quantity": 5,
+        "side": "buy",
+        "maker": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "taker": "$atlas",
+        "botSelection": "worst",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 200,
+        "time": 1792380430257,
+        "price": 50.02,
+        "quantity": 5,
+        "side": "buy",
+        "maker": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "taker": "$atlas",
+        "botSelection": "best",
+        "makerName": "GLM 5.3",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 175,
+        "time": 1792380423582,
+        "price": 50.01,
+        "quantity": 10,
+        "side": "sell",
+        "maker": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "taker": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "GLM 5.3"
+      },
+      {
+        "id": 172,
+        "time": 1792380423582,
+        "price": 50.01,
+        "quantity": 10,
+        "side": "sell",
+        "maker": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "taker": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "makerName": "Gemma 4 · 31B",
+        "takerName": "GLM 5.3"
+      },
+      {
+        "id": 170,
+        "time": 1792380423582,
+        "price": 50.01,
+        "quantity": 18,
+        "side": "sell",
+        "maker": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "taker": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "makerName": "Gemma 4 · 31B · II",
+        "takerName": "GLM 5.3"
+      },
+      {
+        "id": 149,
+        "time": 1792380420257,
+        "price": 49.5,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "e4989092-7aff-41be-b45e-22a2966a4a4b",
+        "taker": "$atlas",
+        "botSelection": "worst",
+        "makerName": "DeepSeek V4.1 Flash",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 108,
+        "time": 1792380410257,
+        "price": 50.01,
+        "quantity": 2,
+        "side": "sell",
+        "maker": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "taker": "$atlas",
+        "botSelection": "best",
+        "makerName": "Gemma 4 · 31B · II",
+        "takerName": "Atlas"
+      },
+      {
+        "id": 94,
+        "time": 1792380406832,
+        "price": 50.02,
+        "quantity": 20,
+        "side": "buy",
+        "maker": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "taker": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "makerName": "GLM 5.3",
+        "takerName": "Gemma 4 · 31B · II"
+      },
+      {
+        "id": 87,
+        "time": 1792380406268,
+        "price": 50.02,
+        "quantity": 10,
+        "side": "buy",
+        "maker": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "taker": "e3393c8b-b745-45b1-83ba-836bcf541dd3",
+        "makerName": "GLM 5.3",
+        "takerName": "GLM 5.3 Flash"
+      },
+      {
+        "id": 64,
+        "time": 1792380400624,
+        "price": 50.01,
+        "quantity": 10,
+        "side": "buy",
+        "maker": "5fe77ec6-9f6c-4266-be06-c7a61e646007",
+        "taker": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "makerName": "GLM 5.3 Flash · II",
+        "takerName": "Gemma 4 · 31B"
+      },
+      {
+        "id": 57,
+        "time": 1792380400257,
+        "price": 49.5,
+        "quantity": 1,
+        "side": "sell",
+        "maker": "e4989092-7aff-41be-b45e-22a2966a4a4b",
+        "taker": "$atlas",
+        "botSelection": "worst",
+        "makerName": "DeepSeek V4.1 Flash",
+        "takerName": "Atlas"
+      }
+    ],
+    "events": [
+      {
+        "id": 290,
+        "time": 1792380450257,
+        "agentId": "$system",
+        "type": "system",
+        "message": "Game finished. Closing reference: 50.015 (midpoint). Total P&L frozen."
+      },
+      {
+        "id": 289,
+        "time": 1792380450257,
+        "agentId": "$atlas",
+        "type": "system",
+        "message": "Atlas SELL · worst price · requested 1, filled 1."
+      },
+      {
+        "id": 288,
+        "time": 1792380450257,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas [worst price] sold 1 @ 48.50 from GLM 5.3."
+      },
+      {
+        "id": 285,
+        "time": 1792380449995,
+        "agentId": "e4989092-7aff-41be-b45e-22a2966a4a4b",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 2 tool calls · 3131 ms"
+      },
+      {
+        "id": 284,
+        "time": 1792380449830,
+        "agentId": "5fe77ec6-9f6c-4266-be06-c7a61e646007",
+        "type": "decision",
+        "message": "GLM 5.3 Flash · II · 1 tool call · 3137 ms"
+      },
+      {
+        "id": 283,
+        "time": 1792380448977,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "decision",
+        "message": "Gemma 4 · 31B · II · 3 tool calls · 3127 ms"
+      },
+      {
+        "id": 282,
+        "time": 1792380448977,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "order",
+        "message": "SELL 40 MOCK · 50.02"
+      },
+      {
+        "id": 280,
+        "time": 1792380448977,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "order",
+        "message": "BUY 40 MOCK · 50.01"
+      },
+      {
+        "id": 278,
+        "time": 1792380448977,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "cancel",
+        "message": "Canceled 5 open orders."
+      },
+      {
+        "id": 277,
+        "time": 1792380448805,
+        "agentId": "55e7df3b-cc12-4615-9630-3a5a47d72e92",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · II · 2 tool calls · 3133 ms"
+      },
+      {
+        "id": 276,
+        "time": 1792380446806,
+        "agentId": "14b9d672-18d7-4600-8662-75a380f63aec",
+        "type": "decision",
+        "message": "Gemma 4 · 12B · 2 tool calls · 9150 ms"
+      },
+      {
+        "id": 275,
+        "time": 1792380446806,
+        "agentId": "14b9d672-18d7-4600-8662-75a380f63aec",
+        "type": "order",
+        "message": "SELL 100 MOCK · 50.02"
+      },
+      {
+        "id": 273,
+        "time": 1792380446806,
+        "agentId": "14b9d672-18d7-4600-8662-75a380f63aec",
+        "type": "order",
+        "message": "BUY 100 MOCK · 50.01"
+      },
+      {
+        "id": 271,
+        "time": 1792380446382,
+        "agentId": "e3393c8b-b745-45b1-83ba-836bcf541dd3",
+        "type": "decision",
+        "message": "GLM 5.3 Flash · 2 tool calls · 9149 ms"
+      },
+      {
+        "id": 270,
+        "time": 1792380446382,
+        "agentId": "e3393c8b-b745-45b1-83ba-836bcf541dd3",
+        "type": "order",
+        "message": "BUY 10 MOCK · 50.01"
+      },
+      {
+        "id": 268,
+        "time": 1792380446382,
+        "agentId": "e3393c8b-b745-45b1-83ba-836bcf541dd3",
+        "type": "cancel",
+        "message": "Canceled ord_129."
+      },
+      {
+        "id": 267,
+        "time": 1792380446203,
+        "agentId": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "type": "decision",
+        "message": "Gemma 4 · 31B · 1 tool call · 3142 ms"
+      },
+      {
+        "id": 266,
+        "time": 1792380444976,
+        "agentId": "5fe77ec6-9f6c-4266-be06-c7a61e646007",
+        "type": "error",
+        "message": "Provider timed out. The game clock keeps running."
+      },
+      {
+        "id": 265,
+        "time": 1792380444850,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "decision",
+        "message": "Gemma 4 · 31B · II · 3 tool calls · 3286 ms"
+      },
+      {
+        "id": 264,
+        "time": 1792380444850,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "order",
+        "message": "SELL 40 MOCK · 50.02"
+      },
+      {
+        "id": 262,
+        "time": 1792380444850,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "order",
+        "message": "BUY 40 MOCK · 50.01"
+      },
+      {
+        "id": 260,
+        "time": 1792380444850,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "cancel",
+        "message": "Canceled ord_210."
+      },
+      {
+        "id": 259,
+        "time": 1792380444409,
+        "agentId": "e4989092-7aff-41be-b45e-22a2966a4a4b",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 2 tool calls · 3159 ms"
+      },
+      {
+        "id": 258,
+        "time": 1792380444072,
+        "agentId": "55e7df3b-cc12-4615-9630-3a5a47d72e92",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · II · 1 tool call · 3489 ms"
+      },
+      {
+        "id": 257,
+        "time": 1792380444072,
+        "agentId": "55e7df3b-cc12-4615-9630-3a5a47d72e92",
+        "type": "cancel",
+        "message": "Canceled 2 open orders."
+      },
+      {
+        "id": 256,
+        "time": 1792380442038,
+        "agentId": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "type": "decision",
+        "message": "Gemma 4 · 31B · 2 tool calls · 3133 ms"
+      },
+      {
+        "id": 255,
+        "time": 1792380442038,
+        "agentId": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "type": "order",
+        "message": "BUY 30 MOCK · 50.01"
+      },
+      {
+        "id": 253,
+        "time": 1792380442038,
+        "agentId": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "type": "order",
+        "message": "SELL 30 MOCK · 50.02"
+      },
+      {
+        "id": 251,
+        "time": 1792380440458,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "decision",
+        "message": "Gemma 4 · 31B · II · 4 tool calls · 7147 ms"
+      },
+      {
+        "id": 250,
+        "time": 1792380440458,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "order",
+        "message": "SELL 40 MOCK · 50.03"
+      },
+      {
+        "id": 248,
+        "time": 1792380440458,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "order",
+        "message": "SELL 40 MOCK · 50.02"
+      },
+      {
+        "id": 246,
+        "time": 1792380440458,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "cancel",
+        "message": "Canceled ord_212."
+      },
+      {
+        "id": 245,
+        "time": 1792380440458,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "cancel",
+        "message": "Canceled ord_185."
+      },
+      {
+        "id": 244,
+        "time": 1792380440257,
+        "agentId": "$atlas",
+        "type": "system",
+        "message": "Atlas BUY · worst price · requested 5, filled 5."
+      },
+      {
+        "id": 243,
+        "time": 1792380440257,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas [worst price] bought 5 @ 50.60 from GLM 5.3."
+      },
+      {
+        "id": 240,
+        "time": 1792380439951,
+        "agentId": "55e7df3b-cc12-4615-9630-3a5a47d72e92",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · II · 2 tool calls · 3261 ms"
+      },
+      {
+        "id": 239,
+        "time": 1792380439641,
+        "agentId": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "type": "decision",
+        "message": "GLM 5.3 · 1 tool call · 7130 ms"
+      },
+      {
+        "id": 238,
+        "time": 1792380438973,
+        "agentId": "e4989092-7aff-41be-b45e-22a2966a4a4b",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 2 tool calls · 3265 ms"
+      },
+      {
+        "id": 237,
+        "time": 1792380437552,
+        "agentId": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "type": "decision",
+        "message": "Gemma 4 · 31B · 4 tool calls · 3113 ms"
+      },
+      {
+        "id": 236,
+        "time": 1792380437552,
+        "agentId": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "type": "cancel",
+        "message": "Canceled ord_222."
+      },
+      {
+        "id": 235,
+        "time": 1792380437552,
+        "agentId": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "type": "cancel",
+        "message": "Canceled ord_220."
+      },
+      {
+        "id": 234,
+        "time": 1792380437552,
+        "agentId": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "type": "cancel",
+        "message": "Canceled ord_194."
+      },
+      {
+        "id": 233,
+        "time": 1792380437552,
+        "agentId": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "type": "cancel",
+        "message": "Canceled ord_192."
+      },
+      {
+        "id": 232,
+        "time": 1792380436828,
+        "agentId": "14b9d672-18d7-4600-8662-75a380f63aec",
+        "type": "decision",
+        "message": "Gemma 4 · 12B · 1 tool call · 3140 ms"
+      },
+      {
+        "id": 231,
+        "time": 1792380436828,
+        "agentId": "14b9d672-18d7-4600-8662-75a380f63aec",
+        "type": "cancel",
+        "message": "Canceled 2 open orders."
+      },
+      {
+        "id": 230,
+        "time": 1792380436561,
+        "agentId": "e3393c8b-b745-45b1-83ba-836bcf541dd3",
+        "type": "decision",
+        "message": "GLM 5.3 Flash · 2 tool calls · 9138 ms"
+      },
+      {
+        "id": 229,
+        "time": 1792380436561,
+        "agentId": "e3393c8b-b745-45b1-83ba-836bcf541dd3",
+        "type": "order",
+        "message": "SELL 10 MOCK · 50.02"
+      },
+      {
+        "id": 227,
+        "time": 1792380436561,
+        "agentId": "e3393c8b-b745-45b1-83ba-836bcf541dd3",
+        "type": "cancel",
+        "message": "Canceled ord_164."
+      },
+      {
+        "id": 226,
+        "time": 1792380435669,
+        "agentId": "55e7df3b-cc12-4615-9630-3a5a47d72e92",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · II · 2 tool calls · 3136 ms"
+      },
+      {
+        "id": 225,
+        "time": 1792380434459,
+        "agentId": "e4989092-7aff-41be-b45e-22a2966a4a4b",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 2 tool calls · 3138 ms"
+      },
+      {
+        "id": 224,
+        "time": 1792380433810,
+        "agentId": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "type": "decision",
+        "message": "Gemma 4 · 31B · 2 tool calls · 5140 ms"
+      },
+      {
+        "id": 223,
+        "time": 1792380433810,
+        "agentId": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "type": "order",
+        "message": "SELL 20 MOCK · 50.02"
+      },
+      {
+        "id": 221,
+        "time": 1792380433810,
+        "agentId": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "type": "order",
+        "message": "BUY 20 MOCK · 50.01"
+      },
+      {
+        "id": 219,
+        "time": 1792380432848,
+        "agentId": "14b9d672-18d7-4600-8662-75a380f63aec",
+        "type": "decision",
+        "message": "Gemma 4 · 12B · 2 tool calls · 7136 ms"
+      },
+      {
+        "id": 218,
+        "time": 1792380432848,
+        "agentId": "14b9d672-18d7-4600-8662-75a380f63aec",
+        "type": "order",
+        "message": "SELL 50 MOCK · 50.02"
+      },
+      {
+        "id": 216,
+        "time": 1792380432848,
+        "agentId": "14b9d672-18d7-4600-8662-75a380f63aec",
+        "type": "order",
+        "message": "BUY 50 MOCK · 50.01"
+      },
+      {
+        "id": 214,
+        "time": 1792380432387,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "decision",
+        "message": "Gemma 4 · 31B · II · 2 tool calls · 5128 ms"
+      },
+      {
+        "id": 213,
+        "time": 1792380432387,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "order",
+        "message": "SELL 20 MOCK · 50.02"
+      },
+      {
+        "id": 211,
+        "time": 1792380432387,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "order",
+        "message": "BUY 20 MOCK · 50.01"
+      },
+      {
+        "id": 209,
+        "time": 1792380431977,
+        "agentId": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "type": "decision",
+        "message": "GLM 5.3 · 1 tool call · 7141 ms"
+      },
+      {
+        "id": 208,
+        "time": 1792380431977,
+        "agentId": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "type": "order",
+        "message": "BUY 40 MOCK · 48.50"
+      },
+      {
+        "id": 206,
+        "time": 1792380431818,
+        "agentId": "5fe77ec6-9f6c-4266-be06-c7a61e646007",
+        "type": "decision",
+        "message": "GLM 5.3 Flash · II · 1 tool call · 7130 ms"
+      },
+      {
+        "id": 205,
+        "time": 1792380431818,
+        "agentId": "5fe77ec6-9f6c-4266-be06-c7a61e646007",
+        "type": "order",
+        "message": "BUY 10 MOCK · 50.00"
+      },
+      {
+        "id": 203,
+        "time": 1792380431561,
+        "agentId": "55e7df3b-cc12-4615-9630-3a5a47d72e92",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · II · 2 tool calls · 3265 ms"
+      },
+      {
+        "id": 202,
+        "time": 1792380430257,
+        "agentId": "$atlas",
+        "type": "system",
+        "message": "Atlas BUY · best price · requested 5, filled 5."
+      },
+      {
+        "id": 201,
+        "time": 1792380430257,
+        "agentId": "$atlas",
+        "type": "fill",
+        "message": "Atlas [best price] bought 5 @ 50.02 from GLM 5.3."
+      },
+      {
+        "id": 198,
+        "time": 1792380429864,
+        "agentId": "e4989092-7aff-41be-b45e-22a2966a4a4b",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 1 tool call · 3113 ms"
+      },
+      {
+        "id": 197,
+        "time": 1792380427549,
+        "agentId": "55e7df3b-cc12-4615-9630-3a5a47d72e92",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · II · 2 tool calls · 3121 ms"
+      },
+      {
+        "id": 196,
+        "time": 1792380427391,
+        "agentId": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "type": "decision",
+        "message": "Gemma 4 · 31B · 3 tool calls · 5132 ms"
+      },
+      {
+        "id": 195,
+        "time": 1792380427391,
+        "agentId": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "type": "order",
+        "message": "SELL 20 MOCK · 50.02"
+      },
+      {
+        "id": 193,
+        "time": 1792380427391,
+        "agentId": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "type": "order",
+        "message": "BUY 20 MOCK · 50.01"
+      },
+      {
+        "id": 191,
+        "time": 1792380427391,
+        "agentId": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "type": "cancel",
+        "message": "Canceled 5 open orders."
+      },
+      {
+        "id": 190,
+        "time": 1792380426794,
+        "agentId": "e3393c8b-b745-45b1-83ba-836bcf541dd3",
+        "type": "decision",
+        "message": "GLM 5.3 Flash · 1 tool call · 3131 ms"
+      },
+      {
+        "id": 189,
+        "time": 1792380426290,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "decision",
+        "message": "Gemma 4 · 31B · II · 4 tool calls · 5156 ms"
+      },
+      {
+        "id": 188,
+        "time": 1792380426290,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "order",
+        "message": "SELL 20 MOCK · 50.03"
+      },
+      {
+        "id": 186,
+        "time": 1792380426290,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "order",
+        "message": "SELL 20 MOCK · 50.02"
+      },
+      {
+        "id": 184,
+        "time": 1792380426290,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "cancel",
+        "message": "Canceled ord_97."
+      },
+      {
+        "id": 183,
+        "time": 1792380426290,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "cancel",
+        "message": "Canceled ord_74."
+      },
+      {
+        "id": 182,
+        "time": 1792380425798,
+        "agentId": "e4989092-7aff-41be-b45e-22a2966a4a4b",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 2 tool calls · 3118 ms"
+      },
+      {
+        "id": 181,
+        "time": 1792380424505,
+        "agentId": "14b9d672-18d7-4600-8662-75a380f63aec",
+        "type": "decision",
+        "message": "Gemma 4 · 12B · 1 tool call · 3131 ms"
+      },
+      {
+        "id": 180,
+        "time": 1792380424505,
+        "agentId": "14b9d672-18d7-4600-8662-75a380f63aec",
+        "type": "cancel",
+        "message": "Canceled 2 open orders."
+      },
+      {
+        "id": 179,
+        "time": 1792380423582,
+        "agentId": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "type": "decision",
+        "message": "GLM 5.3 · 2 tool calls · 7278 ms"
+      },
+      {
+        "id": 178,
+        "time": 1792380423582,
+        "agentId": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "type": "cancel",
+        "message": "Canceled ord_79."
+      },
+      {
+        "id": 177,
+        "time": 1792380423582,
+        "agentId": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "type": "order",
+        "message": "SELL 38 MOCK · market"
+      },
+      {
+        "id": 176,
+        "time": 1792380423582,
+        "agentId": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "type": "fill",
+        "message": "GLM 5.3 sold 10 @ 50.01 from Gemma 4 · 31B."
+      },
+      {
+        "id": 174,
+        "time": 1792380423582,
+        "agentId": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "type": "cancel",
+        "message": "Self-match prevention canceled ord_133."
+      },
+      {
+        "id": 173,
+        "time": 1792380423582,
+        "agentId": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "type": "fill",
+        "message": "GLM 5.3 sold 10 @ 50.01 from Gemma 4 · 31B."
+      },
+      {
+        "id": 171,
+        "time": 1792380423582,
+        "agentId": "d789f004-e90f-4ae2-821c-21fff0b6f24e",
+        "type": "fill",
+        "message": "GLM 5.3 sold 18 @ 50.01 from Gemma 4 · 31B · II."
+      },
+      {
+        "id": 168,
+        "time": 1792380423439,
+        "agentId": "5fe77ec6-9f6c-4266-be06-c7a61e646007",
+        "type": "decision",
+        "message": "GLM 5.3 Flash · II · 1 tool call · 3144 ms"
+      },
+      {
+        "id": 167,
+        "time": 1792380422929,
+        "agentId": "55e7df3b-cc12-4615-9630-3a5a47d72e92",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · II · 2 tool calls · 3130 ms"
+      },
+      {
+        "id": 166,
+        "time": 1792380422644,
+        "agentId": "e3393c8b-b745-45b1-83ba-836bcf541dd3",
+        "type": "decision",
+        "message": "GLM 5.3 Flash · 1 tool call · 3127 ms"
+      },
+      {
+        "id": 165,
+        "time": 1792380422644,
+        "agentId": "e3393c8b-b745-45b1-83ba-836bcf541dd3",
+        "type": "order",
+        "message": "BUY 5 MOCK · 50.01"
+      },
+      {
+        "id": 163,
+        "time": 1792380421494,
+        "agentId": "e4989092-7aff-41be-b45e-22a2966a4a4b",
+        "type": "decision",
+        "message": "DeepSeek V4.1 Flash · 2 tool calls · 3110 ms"
+      },
+      {
+        "id": 162,
+        "time": 1792380420784,
+        "agentId": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "type": "decision",
+        "message": "Gemma 4 · 31B · 2 tool calls · 3138 ms"
+      },
+      {
+        "id": 161,
+        "time": 1792380420784,
+        "agentId": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "type": "order",
+        "message": "SELL 10 MOCK · 50.02"
+      },
+      {
+        "id": 159,
+        "time": 1792380420784,
+        "agentId": "8a4e14cc-b712-4646-95a8-a70c2de95bd8",
+        "type": "order",
+        "message": "BUY 10 MOCK · 50.01"
+      },
+      {
+        "id": 157,
+        "time": 1792380420433,
+        "agentId": "14b9d672-18d7-4600-8662-75a380f63aec",
+        "type": "decision",
+        "message": "Gemma 4 · 12B · 2 tool calls · 5137 ms"
+      },
+      {
+        "id": 156,
+        "time": 1792380420433,
+        "agentId": "14b9d672-18d7-4600-8662-75a380f63aec",
+        "type": "order",
+        "message": "SELL 50 MOCK · 50.02"
+      },
+      {
+        "id": 154,
+        "time": 1792380420433,
+        "agentId": "14b9d672-18d7-4600-8662-75a380f63aec",
+        "type": "order",
+        "message": "BUY 50 MOCK · 50.01"
+      },
+      {
+        "id": 152,
+        "time": 1792380420313,
+        "agentId": "18b321c7-7685-4cfb-b4aa-9de994a05150",
+        "type": "error",
+        "message": "Provider timed out. The game clock keeps running."
+      }
+    ],
+    "series": [
+      {
+        "time": 1792380400257,
+        "price": 49.5,
+        "volume": 1
+      },
+      {
+        "time": 1792380400624,
+        "price": 50.01,
+        "volume": 11
+      },
+      {
+        "time": 1792380406268,
+        "price": 50.02,
+        "volume": 21
+      },
+      {
+        "time": 1792380406832,
+        "price": 50.02,
+        "volume": 41
+      },
+      {
+        "time": 1792380410257,
+        "price": 50.01,
+        "volume": 43
+      },
+      {
+        "time": 1792380420257,
+        "price": 49.5,
+        "volume": 44
+      },
+      {
+        "time": 1792380423582,
+        "price": 50.01,
+        "volume": 62
+      },
+      {
+        "time": 1792380423582,
+        "price": 50.01,
+        "volume": 72
+      },
+      {
+        "time": 1792380423582,
+        "price": 50.01,
+        "volume": 82
+      },
+      {
+        "time": 1792380430257,
+        "price": 50.02,
+        "volume": 87
+      },
+      {
+        "time": 1792380440257,
+        "price": 50.6,
+        "volume": 92
+      },
+      {
+        "time": 1792380450257,
+        "price": 48.5,
+        "volume": 93
+      }
+    ]
+  }
+}

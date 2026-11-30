@@ -1,0 +1,50 @@
+{
+  "rounds": 10,
+  "calls": 1573,
+  "volume": 1938,
+  "elo": [
+    {
+      "name": "DeepSeek V4.1 Flash",
+      "elo": 1545.8909996901407,
+      "meanRank": 2.6,
+      "meanPnl": -65.03299999999999,
+      "winCredit": 3.0
+    },
+    {
+      "name": "DeepSeek V4 Pro · low",
+      "elo": 1522.628035499956,
+      "meanRank": 3.05,
+      "meanPnl": -53.28,
+      "winCredit": 1.5
+    },
+    {
+      "name": "GLM 5.3 · low",
+      "elo": 1490.8136484531422,
+      "meanRank": 3.7,
+      "meanPnl": 24.28299999999999,
+      "winCredit": 3.0
+    },
+    {
+      "name": "GLM 5.3 · medium",
+      "elo": 1490.0721610079922,
+      "meanRank": 3.55,
+      "meanPnl": -73.35300000000001,
+      "winCredit": 2.0
+    },
+    {
+      "name": "GLM 5.3 Flash · medium",
+      "elo": 1488.3134486307738,
+      "meanRank": 3.8,
+      "meanPnl": -88.51400000000001,
+      "winCredit": 0.5
+    },
+    {
+      "name": "GLM 5.3 Flash · low",
+      "elo": 1462.281706717995,
+      "meanRank": 4.3,
+      "meanPnl": -296.476,
+      "winCredit": 0
+    }
+  ],
+  "auditsPassed": true
+}

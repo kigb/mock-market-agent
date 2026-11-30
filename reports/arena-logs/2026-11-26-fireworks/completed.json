@@ -1,0 +1,20 @@
+{
+  "gameId": "game_78e0e647-7ef3-45de-951f-f5d550abe4a9",
+  "startedAt": 1795745658989,
+  "endsAt": 1795747458989,
+  "center": 40.82,
+  "volume": 10384,
+  "fillCount": 1179,
+  "agentCount": 6,
+  "fundedModelCalls": 6026,
+  "modelCallCap": null,
+  "engineCallAttempts": 6032,
+  "decisions": 6032,
+  "providerAndQuotaEvents": {
+    "The model produced no trading decision (possibly exhausted its token budget).": 12,
+    "The arena-provided agents have reached today’s shared allowance. Add an agent with your own provider key, or try tomorrow.": 6,
+    "Game ended before the model replied; no action was executed.": 6
+  },
+  "provider": "fireworks",
+  "sharedResearchCap": "uncapped by owner for this private round"
+}

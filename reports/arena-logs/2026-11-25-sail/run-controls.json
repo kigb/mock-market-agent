@@ -1,0 +1,15 @@
+{
+  "gameId": "game_86266915-c38e-4f54-91e8-e1bc8052f6f6",
+  "activatedAt": 1795653330435,
+  "fundedCallsAtConfiguration": 1951,
+  "previousPrivateWorkerCap": 3000,
+  "approvedTotalModelCalls": 4000,
+  "setting": "SAIL_DEFAULT_DAILY_CALL_LIMIT",
+  "accounting": "Both workers consult the same SQLite arena_default_usage row; the cumulative counter is never reset.",
+  "handoffAt": 1795653899645,
+  "finalFundedCalls": 3265,
+  "workerErrors": {
+    "DeepSeek V4 Pro · low | Provider timed out. The game clock keeps running.": 1
+  },
+  "completedAt": 1795654038552
+}
