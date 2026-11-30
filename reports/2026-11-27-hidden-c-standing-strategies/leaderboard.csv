@@ -1,0 +1,10 @@
+rank,active_rank,name,active,had_strategy_tools,pnl,pnl_vs_peers,pnl_vs_atlas,position,filled_qty,attempts,valid_replies,median_reply_s,direct_order_actions,auto_order_actions,auto_actions_while_waiting,auto_qty,auto_share,program_live_seconds,prompt_tokens,cached_prompt_tokens,cache_reported_input,completion_tokens
+1,1,Muse Spark Open · medium,True,False,409.17,420.77,-11.6,-14,2054,1249,1247,0.916,472,0,0,0,0.0,0.0,156676913,155475264,156676913,270403
+2,2,GLM 5.3 · high,True,False,377.59,326.7,50.89,-9,2001,640,634,1.921,196,0,0,0,0.0,0.0,36193359,36056107,36193359,62413
+3,3,Kimi K3.1 Pro · high,True,False,231.12,220.74,10.38,0,718,366,365,3.646,177,0,0,0,0.0,0.0,23442789,22976018,23442789,73290
+4,4,Kimi K3.1 Pro · high + strategy,True,True,14.13,47.09,-32.96,0,1184,484,483,2.661,2,684,660,1181,0.9974662162162162,1768.349,39501197,38751157,39501197,75589
+5,,gpt-oss-120b · medium,False,False,0.0,0.0,0.0,0,0,1,0,,0,0,0,0,,0.0,0,,,0
+6,5,GLM 5.3 · low,True,False,-5.39,278.07,-283.46,-4,1732,1033,1032,1.395,266,0,0,0,0.0,0.0,85854341,85603442,85854341,49197
+7,6,DeepSeek V4.1 Flash · off,True,False,-29.09,75.63,-104.72,-13,199,699,698,2.3,57,0,0,0,0.0,0.0,104746839,102371628,104746839,208494
+8,7,MiniMax M3 · low + strategy,True,True,-159.22,-122.29,-36.93,0,150,1152,1151,1.339,170,0,0,0,0.0,0.0,173026153,172426585,173026153,110730
+9,8,MiniMax M3 · low,True,False,-1359.31,-1246.71,-112.6,32,5094,1106,1105,1.445,592,0,0,0,0.0,0.0,133942956,133395728,133942956,154147

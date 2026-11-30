@@ -1,0 +1,91 @@
+agent,preset,counterparty,counterparty_preset,fills,contracts,pnl_at_C,maker_contracts,taker_contracts,buy_contracts,buy_vwap,buy_pnl,sell_contracts,sell_vwap,sell_pnl
+DeepSeek V4.1 Flash · off,fw-deepseek-flash,GLM 5.3 · low,fw-glm-low,12,65,140.45,12,53,20,58.415,0.5,45,61.55,139.95
+DeepSeek V4.1 Flash · off,fw-deepseek-flash,MiniMax M3 · low,fw-minimax,10,75,-121.46,75,0,43,62.686,-182.58,32,60.35,61.12
+DeepSeek V4.1 Flash · off,fw-deepseek-flash,MiniMax M3 · low + strategy,fw-minimax-strategy,0,0,0.0,0,0,0,,0.0,0,,0.0
+DeepSeek V4.1 Flash · off,fw-deepseek-flash,gpt-oss-120b · medium,fw-gpt-oss,0,0,0.0,0,0,0,,0.0,0,,0.0
+DeepSeek V4.1 Flash · off,fw-deepseek-flash,Muse Spark Open · medium,fw-muse-spark,2,25,46.0,0,25,25,56.6,46.0,0,,0.0
+DeepSeek V4.1 Flash · off,fw-deepseek-flash,GLM 5.3 · high,fw-glm-high,0,0,0.0,0,0,0,,0.0,0,,0.0
+DeepSeek V4.1 Flash · off,fw-deepseek-flash,Kimi K3.1 Pro · high,fw-kimi-pro-high,0,0,0.0,0,0,0,,0.0,0,,0.0
+DeepSeek V4.1 Flash · off,fw-deepseek-flash,Kimi K3.1 Pro · high + strategy,fw-kimi-pro-strategy,6,21,10.64,2,19,5,58.49,-0.25,16,59.1206,10.89
+DeepSeek V4.1 Flash · off,fw-deepseek-flash,Atlas,$atlas,4,13,-104.72,13,0,0,,0.0,13,50.3846,-104.72
+GLM 5.3 · low,fw-glm-low,DeepSeek V4.1 Flash · off,fw-deepseek-flash,12,65,-140.45,53,12,45,61.55,-139.95,20,58.415,-0.5
+GLM 5.3 · low,fw-glm-low,MiniMax M3 · low,fw-minimax,143,1160,397.24,1150,10,565,58.8697,-242.76,595,59.5156,640.0
+GLM 5.3 · low,fw-glm-low,MiniMax M3 · low + strategy,fw-minimax-strategy,3,26,-24.46,18,8,21,62.0,-74.76,5,68.5,50.3
+GLM 5.3 · low,fw-glm-low,gpt-oss-120b · medium,fw-gpt-oss,0,0,0.0,0,0,0,,0.0,0,,0.0
+GLM 5.3 · low,fw-glm-low,Muse Spark Open · medium,fw-muse-spark,16,144,-41.94,129,15,39,58.6179,-6.94,105,58.1067,-35.0
+GLM 5.3 · low,fw-glm-low,GLM 5.3 · high,fw-glm-high,1,10,60.6,10,0,0,,0.0,10,64.5,60.6
+GLM 5.3 · low,fw-glm-low,Kimi K3.1 Pro · high,fw-kimi-pro-high,1,5,-0.3,0,5,5,58.5,-0.3,0,,0.0
+GLM 5.3 · low,fw-glm-low,Kimi K3.1 Pro · high + strategy,fw-kimi-pro-strategy,48,151,27.38,116,35,91,58.7193,-25.42,60,59.32,52.8
+GLM 5.3 · low,fw-glm-low,Atlas,$atlas,69,171,-283.46,171,0,98,60.4196,-194.0,73,57.2145,-89.46
+MiniMax M3 · low,fw-minimax,DeepSeek V4.1 Flash · off,fw-deepseek-flash,10,75,121.46,0,75,32,60.35,-61.12,43,62.686,182.58
+MiniMax M3 · low,fw-minimax,GLM 5.3 · low,fw-glm-low,143,1160,-397.24,10,1150,595,59.5156,-640.0,565,58.8697,242.76
+MiniMax M3 · low,fw-minimax,MiniMax M3 · low + strategy,fw-minimax-strategy,16,60,150.65,0,60,22,61.3105,-63.15,38,64.0663,213.8
+MiniMax M3 · low,fw-minimax,gpt-oss-120b · medium,fw-gpt-oss,0,0,0.0,0,0,0,,0.0,0,,0.0
+MiniMax M3 · low,fw-minimax,Muse Spark Open · medium,fw-muse-spark,115,1336,-404.39,0,1336,905,58.6097,-153.6,431,57.8581,-250.79
+MiniMax M3 · low,fw-minimax,GLM 5.3 · high,fw-glm-high,110,1334,-372.11,0,1334,566,58.6649,-127.28,768,58.1212,-244.83
+MiniMax M3 · low,fw-minimax,Kimi K3.1 Pro · high,fw-kimi-pro-high,98,470,-212.68,0,470,178,58.9365,-88.38,292,58.0143,-124.3
+MiniMax M3 · low,fw-minimax,Kimi K3.1 Pro · high + strategy,fw-kimi-pro-strategy,212,644,-132.4,0,644,265,58.5729,-35.22,379,58.1836,-97.18
+MiniMax M3 · low,fw-minimax,Atlas,$atlas,6,15,-112.6,15,0,0,,0.0,15,50.9333,-112.6
+MiniMax M3 · low + strategy,fw-minimax-strategy,DeepSeek V4.1 Flash · off,fw-deepseek-flash,0,0,0.0,0,0,0,,0.0,0,,0.0
+MiniMax M3 · low + strategy,fw-minimax-strategy,GLM 5.3 · low,fw-glm-low,3,26,24.46,8,18,5,68.5,-50.3,21,62.0,74.76
+MiniMax M3 · low + strategy,fw-minimax-strategy,MiniMax M3 · low,fw-minimax,16,60,-150.65,60,0,38,64.0663,-213.8,22,61.3105,63.15
+MiniMax M3 · low + strategy,fw-minimax-strategy,gpt-oss-120b · medium,fw-gpt-oss,0,0,0.0,0,0,0,,0.0,0,,0.0
+MiniMax M3 · low + strategy,fw-minimax-strategy,Muse Spark Open · medium,fw-muse-spark,2,3,-1.06,1,2,2,59.0,-1.12,1,58.5,0.06
+MiniMax M3 · low + strategy,fw-minimax-strategy,GLM 5.3 · high,fw-glm-high,1,1,0.01,0,1,1,58.43,0.01,0,,0.0
+MiniMax M3 · low + strategy,fw-minimax-strategy,Kimi K3.1 Pro · high,fw-kimi-pro-high,3,7,0.26,0,7,1,58.54,-0.1,6,58.5,0.36
+MiniMax M3 · low + strategy,fw-minimax-strategy,Kimi K3.1 Pro · high + strategy,fw-kimi-pro-strategy,14,41,4.69,14,27,17,58.5241,-1.43,24,58.695,6.12
+MiniMax M3 · low + strategy,fw-minimax-strategy,Atlas,$atlas,7,12,-36.93,12,0,11,61.8064,-37.03,1,58.54,0.1
+gpt-oss-120b · medium,fw-gpt-oss,DeepSeek V4.1 Flash · off,fw-deepseek-flash,0,0,0.0,0,0,0,,0.0,0,,0.0
+gpt-oss-120b · medium,fw-gpt-oss,GLM 5.3 · low,fw-glm-low,0,0,0.0,0,0,0,,0.0,0,,0.0
+gpt-oss-120b · medium,fw-gpt-oss,MiniMax M3 · low,fw-minimax,0,0,0.0,0,0,0,,0.0,0,,0.0
+gpt-oss-120b · medium,fw-gpt-oss,MiniMax M3 · low + strategy,fw-minimax-strategy,0,0,0.0,0,0,0,,0.0,0,,0.0
+gpt-oss-120b · medium,fw-gpt-oss,Muse Spark Open · medium,fw-muse-spark,0,0,0.0,0,0,0,,0.0,0,,0.0
+gpt-oss-120b · medium,fw-gpt-oss,GLM 5.3 · high,fw-glm-high,0,0,0.0,0,0,0,,0.0,0,,0.0
+gpt-oss-120b · medium,fw-gpt-oss,Kimi K3.1 Pro · high,fw-kimi-pro-high,0,0,0.0,0,0,0,,0.0,0,,0.0
+gpt-oss-120b · medium,fw-gpt-oss,Kimi K3.1 Pro · high + strategy,fw-kimi-pro-strategy,0,0,0.0,0,0,0,,0.0,0,,0.0
+gpt-oss-120b · medium,fw-gpt-oss,Atlas,$atlas,0,0,0.0,0,0,0,,0.0,0,,0.0
+Muse Spark Open · medium,fw-muse-spark,DeepSeek V4.1 Flash · off,fw-deepseek-flash,2,25,-46.0,25,0,0,,0.0,25,56.6,-46.0
+Muse Spark Open · medium,fw-muse-spark,GLM 5.3 · low,fw-glm-low,16,144,41.94,15,129,105,58.1067,35.0,39,58.6179,6.94
+Muse Spark Open · medium,fw-muse-spark,MiniMax M3 · low,fw-minimax,115,1336,404.39,1336,0,431,57.8581,250.79,905,58.6097,153.6
+Muse Spark Open · medium,fw-muse-spark,MiniMax M3 · low + strategy,fw-minimax-strategy,2,3,1.06,2,1,1,58.5,-0.06,2,59.0,1.12
+Muse Spark Open · medium,fw-muse-spark,gpt-oss-120b · medium,fw-gpt-oss,0,0,0.0,0,0,0,,0.0,0,,0.0
+Muse Spark Open · medium,fw-muse-spark,GLM 5.3 · high,fw-glm-high,24,283,-14.96,0,283,283,58.4929,-14.96,0,,0.0
+Muse Spark Open · medium,fw-muse-spark,Kimi K3.1 Pro · high,fw-kimi-pro-high,21,93,-3.34,0,93,93,58.4759,-3.34,0,,0.0
+Muse Spark Open · medium,fw-muse-spark,Kimi K3.1 Pro · high + strategy,fw-kimi-pro-strategy,34,92,37.68,6,86,78,58.1082,25.88,14,59.2829,11.8
+Muse Spark Open · medium,fw-muse-spark,Atlas,$atlas,26,78,-11.6,78,0,29,58.0,12.76,49,57.9429,-24.36
+GLM 5.3 · high,fw-glm-high,DeepSeek V4.1 Flash · off,fw-deepseek-flash,0,0,0.0,0,0,0,,0.0,0,,0.0
+GLM 5.3 · high,fw-glm-high,GLM 5.3 · low,fw-glm-low,1,10,-60.6,0,10,10,64.5,-60.6,0,,0.0
+GLM 5.3 · high,fw-glm-high,MiniMax M3 · low,fw-minimax,110,1334,372.11,1334,0,768,58.1212,244.83,566,58.6649,127.28
+GLM 5.3 · high,fw-glm-high,MiniMax M3 · low + strategy,fw-minimax-strategy,1,1,-0.01,1,0,0,,0.0,1,58.43,-0.01
+GLM 5.3 · high,fw-glm-high,gpt-oss-120b · medium,fw-gpt-oss,0,0,0.0,0,0,0,,0.0,0,,0.0
+GLM 5.3 · high,fw-glm-high,Muse Spark Open · medium,fw-muse-spark,24,283,14.96,283,0,0,,0.0,283,58.4929,14.96
+GLM 5.3 · high,fw-glm-high,Kimi K3.1 Pro · high,fw-kimi-pro-high,0,0,0.0,0,0,0,,0.0,0,,0.0
+GLM 5.3 · high,fw-glm-high,Kimi K3.1 Pro · high + strategy,fw-kimi-pro-strategy,4,7,0.24,5,2,2,58.44,0.0,5,58.488,0.24
+GLM 5.3 · high,fw-glm-high,Atlas,$atlas,150,366,50.89,366,0,216,58.2585,39.2,150,58.5179,11.69
+Kimi K3.1 Pro · high,fw-kimi-pro-high,DeepSeek V4.1 Flash · off,fw-deepseek-flash,0,0,0.0,0,0,0,,0.0,0,,0.0
+Kimi K3.1 Pro · high,fw-kimi-pro-high,GLM 5.3 · low,fw-glm-low,1,5,0.3,5,0,0,,0.0,5,58.5,0.3
+Kimi K3.1 Pro · high,fw-kimi-pro-high,MiniMax M3 · low,fw-minimax,98,470,212.68,470,0,292,58.0143,124.3,178,58.9365,88.38
+Kimi K3.1 Pro · high,fw-kimi-pro-high,MiniMax M3 · low + strategy,fw-minimax-strategy,3,7,-0.26,7,0,6,58.5,-0.36,1,58.54,0.1
+Kimi K3.1 Pro · high,fw-kimi-pro-high,gpt-oss-120b · medium,fw-gpt-oss,0,0,0.0,0,0,0,,0.0,0,,0.0
+Kimi K3.1 Pro · high,fw-kimi-pro-high,Muse Spark Open · medium,fw-muse-spark,21,93,3.34,93,0,0,,0.0,93,58.4759,3.34
+Kimi K3.1 Pro · high,fw-kimi-pro-high,GLM 5.3 · high,fw-glm-high,0,0,0.0,0,0,0,,0.0,0,,0.0
+Kimi K3.1 Pro · high,fw-kimi-pro-high,Kimi K3.1 Pro · high + strategy,fw-kimi-pro-strategy,1,3,4.68,3,0,0,,0.0,3,60.0,4.68
+Kimi K3.1 Pro · high,fw-kimi-pro-high,Atlas,$atlas,58,140,10.38,140,0,61,58.3356,6.37,79,58.4908,4.01
+Kimi K3.1 Pro · high + strategy,fw-kimi-pro-strategy,DeepSeek V4.1 Flash · off,fw-deepseek-flash,6,21,-10.64,19,2,16,59.1206,-10.89,5,58.49,0.25
+Kimi K3.1 Pro · high + strategy,fw-kimi-pro-strategy,GLM 5.3 · low,fw-glm-low,48,151,-27.38,35,116,60,59.32,-52.8,91,58.7193,25.42
+Kimi K3.1 Pro · high + strategy,fw-kimi-pro-strategy,MiniMax M3 · low,fw-minimax,212,644,132.4,644,0,379,58.1836,97.18,265,58.5729,35.22
+Kimi K3.1 Pro · high + strategy,fw-kimi-pro-strategy,MiniMax M3 · low + strategy,fw-minimax-strategy,14,41,-4.69,27,14,24,58.695,-6.12,17,58.5241,1.43
+Kimi K3.1 Pro · high + strategy,fw-kimi-pro-strategy,gpt-oss-120b · medium,fw-gpt-oss,0,0,0.0,0,0,0,,0.0,0,,0.0
+Kimi K3.1 Pro · high + strategy,fw-kimi-pro-strategy,Muse Spark Open · medium,fw-muse-spark,34,92,-37.68,86,6,14,59.2829,-11.8,78,58.1082,-25.88
+Kimi K3.1 Pro · high + strategy,fw-kimi-pro-strategy,GLM 5.3 · high,fw-glm-high,4,7,-0.24,2,5,5,58.488,-0.24,2,58.44,0.0
+Kimi K3.1 Pro · high + strategy,fw-kimi-pro-strategy,Kimi K3.1 Pro · high,fw-kimi-pro-high,1,3,-4.68,0,3,3,60.0,-4.68,0,,0.0
+Kimi K3.1 Pro · high + strategy,fw-kimi-pro-strategy,Atlas,$atlas,110,225,-32.96,225,0,91,58.3499,8.2,134,58.1328,-41.16
+Atlas,$atlas,DeepSeek V4.1 Flash · off,fw-deepseek-flash,4,13,104.72,0,13,13,50.3846,104.72,0,,0.0
+Atlas,$atlas,GLM 5.3 · low,fw-glm-low,69,171,283.46,0,171,73,57.2145,89.46,98,60.4196,194.0
+Atlas,$atlas,MiniMax M3 · low,fw-minimax,6,15,112.6,0,15,15,50.9333,112.6,0,,0.0
+Atlas,$atlas,MiniMax M3 · low + strategy,fw-minimax-strategy,7,12,36.93,0,12,1,58.54,-0.1,11,61.8064,37.03
+Atlas,$atlas,gpt-oss-120b · medium,fw-gpt-oss,0,0,0.0,0,0,0,,0.0,0,,0.0
+Atlas,$atlas,Muse Spark Open · medium,fw-muse-spark,26,78,11.6,0,78,49,57.9429,24.36,29,58.0,-12.76
+Atlas,$atlas,GLM 5.3 · high,fw-glm-high,150,366,-50.89,0,366,150,58.5179,-11.69,216,58.2585,-39.2
+Atlas,$atlas,Kimi K3.1 Pro · high,fw-kimi-pro-high,58,140,-10.38,0,140,79,58.4908,-4.01,61,58.3356,-6.37
+Atlas,$atlas,Kimi K3.1 Pro · high + strategy,fw-kimi-pro-strategy,110,225,32.96,0,225,134,58.1328,41.16,91,58.3499,-8.2
