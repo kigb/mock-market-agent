@@ -1,0 +1,1311 @@
+[
+  {
+    "key": "5A",
+    "label": "5-min A",
+    "folder": "2026-11-29-inkling-glm-5min",
+    "partial": false,
+    "end": 300.0,
+    "cutoff": 300.0,
+    "center": 40.69,
+    "metrics": [
+      {
+        "preset": "fw-deepseek-flash",
+        "name": "DeepSeek Flash / off",
+        "pnlAtC": -2741.33,
+        "pnlAtFirstFailure": -2741.33,
+        "position": 298,
+        "filledQuantity": 516,
+        "recordedCallsBeforeCutoff": 139,
+        "medianLatency": 1.351,
+        "p90Latency": 3.8512000000000004,
+        "p95Latency": 4.954999999999999,
+        "meanLatency": 2.1276546762589925,
+        "latencySumSeconds": 295.74399999999997,
+        "reasoningRecords": 0,
+        "medianNonemptyReasoningCharacters": 0,
+        "executionChangingReplies": 39,
+        "waitOnlyReplies": 38,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "POST_ONLY_WOULD_CROSS: order would immediately execute.": 4,
+          "Order not found, already filled, or not owned by this agent.": 2
+        },
+        "edgeByRole": {
+          "maker": -905.4299999999998,
+          "Atlas": -519.0000000000001,
+          "taker": -1835.9000000000003,
+          "peer": -2222.33
+        },
+        "rank": 7
+      },
+      {
+        "preset": "fw-glm-low",
+        "name": "GLM / low",
+        "pnlAtC": 5209.419999999995,
+        "pnlAtFirstFailure": 5209.419999999995,
+        "position": -558,
+        "filledQuantity": 652,
+        "recordedCallsBeforeCutoff": 262,
+        "medianLatency": 0.9375,
+        "p90Latency": 1.415,
+        "p95Latency": 1.7507,
+        "meanLatency": 1.1124885496183206,
+        "latencySumSeconds": 291.472,
+        "reasoningRecords": 16,
+        "medianNonemptyReasoningCharacters": 216.0,
+        "executionChangingReplies": 23,
+        "waitOnlyReplies": 234,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {},
+        "edgeByRole": {
+          "maker": 5255.870000000002,
+          "peer": 5293.030000000002,
+          "taker": -46.449999999999996,
+          "Atlas": -83.60999999999999
+        },
+        "rank": 2
+      },
+      {
+        "preset": "fw-minimax",
+        "name": "MiniMax / low",
+        "pnlAtC": -14025.769999999939,
+        "pnlAtFirstFailure": -14025.769999999939,
+        "position": 1488,
+        "filledQuantity": 2078,
+        "recordedCallsBeforeCutoff": 219,
+        "medianLatency": 0.992,
+        "p90Latency": 1.7902,
+        "p95Latency": 2.533199999999999,
+        "meanLatency": 1.331780821917808,
+        "latencySumSeconds": 291.66,
+        "reasoningRecords": 218,
+        "medianNonemptyReasoningCharacters": 183.0,
+        "executionChangingReplies": 155,
+        "waitOnlyReplies": 37,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "POST_ONLY_WOULD_CROSS: order would immediately execute.": 1,
+          "The model produced no trading decision (possibly exhausted its token budget).": 1,
+          "The tool call arguments were not a valid JSON object, so nothing was executed (received: {\"side\": \"sell\"). Send the call again with complete arguments.": 1
+        },
+        "edgeByRole": {
+          "maker": 653.74,
+          "Atlas": -139.20000000000002,
+          "taker": -14679.509999999995,
+          "peer": -13886.569999999994
+        },
+        "rank": 8
+      },
+      {
+        "preset": "fw-minimax-strategy",
+        "name": "MiniMax / low + strategy",
+        "pnlAtC": 1.1999999999999886,
+        "pnlAtFirstFailure": 1.1999999999999886,
+        "position": 0,
+        "filledQuantity": 30,
+        "recordedCallsBeforeCutoff": 250,
+        "medianLatency": 0.975,
+        "p90Latency": 1.4913,
+        "p95Latency": 2.2417999999999965,
+        "meanLatency": 1.167492,
+        "latencySumSeconds": 291.873,
+        "reasoningRecords": 250,
+        "medianNonemptyReasoningCharacters": 177.5,
+        "executionChangingReplies": 49,
+        "waitOnlyReplies": 190,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": {
+          "versions": 0,
+          "status": "none",
+          "actions": 0,
+          "rejected": 0,
+          "makerFills": 0,
+          "makerQuantity": 0,
+          "takerQuantity": 0
+        },
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "Order not found, already filled, or not owned by this agent.": 11
+        },
+        "edgeByRole": {
+          "maker": 1.2000000000000028,
+          "peer": 75.09,
+          "Atlas": -73.89000000000001
+        },
+        "rank": 4
+      },
+      {
+        "preset": "fw-inkling-small",
+        "name": "Inkling / low",
+        "pnlAtC": 777.2800000000002,
+        "pnlAtFirstFailure": 777.2800000000002,
+        "position": -83,
+        "filledQuantity": 87,
+        "recordedCallsBeforeCutoff": 375,
+        "medianLatency": 0.635,
+        "p90Latency": 1.1652000000000002,
+        "p95Latency": 1.4368,
+        "meanLatency": 0.7699920000000002,
+        "latencySumSeconds": 288.747,
+        "reasoningRecords": 62,
+        "medianNonemptyReasoningCharacters": 193.0,
+        "executionChangingReplies": 22,
+        "waitOnlyReplies": 305,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "POST_ONLY_WOULD_CROSS: order would immediately execute.": 1
+        },
+        "edgeByRole": {
+          "maker": 777.2800000000004,
+          "Atlas": -14.620000000000005,
+          "peer": 791.9000000000004
+        },
+        "rank": 3
+      },
+      {
+        "preset": "fw-muse-spark",
+        "name": "Muse / medium",
+        "pnlAtC": 9291.639999999992,
+        "pnlAtFirstFailure": 9291.639999999992,
+        "position": -995,
+        "filledQuantity": 1013,
+        "recordedCallsBeforeCutoff": 223,
+        "medianLatency": 0.582,
+        "p90Latency": 4.143600000000004,
+        "p95Latency": 5.776399999999999,
+        "meanLatency": 1.3148565022421523,
+        "latencySumSeconds": 293.213,
+        "reasoningRecords": 55,
+        "medianNonemptyReasoningCharacters": 1983.0,
+        "executionChangingReplies": 30,
+        "waitOnlyReplies": 157,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {},
+        "edgeByRole": {
+          "maker": 9208.029999999997,
+          "Atlas": -83.52000000000001,
+          "taker": 83.60999999999999,
+          "peer": 9375.159999999998
+        },
+        "rank": 1
+      },
+      {
+        "preset": "fw-glm-high",
+        "name": "GLM / high",
+        "pnlAtC": -47.699999999999875,
+        "pnlAtFirstFailure": -47.699999999999875,
+        "position": 5,
+        "filledQuantity": 119,
+        "recordedCallsBeforeCutoff": 204,
+        "medianLatency": 0.7545,
+        "p90Latency": 2.2293000000000007,
+        "p95Latency": 3.11975,
+        "meanLatency": 1.4311225490196082,
+        "latencySumSeconds": 291.949,
+        "reasoningRecords": 31,
+        "medianNonemptyReasoningCharacters": 398.0,
+        "executionChangingReplies": 20,
+        "waitOnlyReplies": 176,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "Order not found, already filled, or not owned by this agent.": 2,
+          "POST_ONLY_WOULD_CROSS: order would immediately execute.": 1,
+          "The model produced no trading decision (possibly exhausted its token budget).": 1
+        },
+        "edgeByRole": {
+          "maker": -47.699999999999996,
+          "Atlas": -437.37000000000006,
+          "peer": 389.6700000000001
+        },
+        "rank": 5
+      },
+      {
+        "preset": "fw-glm-high-strategy",
+        "name": "GLM / high + strategy",
+        "pnlAtC": -107.04999999999995,
+        "pnlAtFirstFailure": -107.04999999999995,
+        "position": 25,
+        "filledQuantity": 161,
+        "recordedCallsBeforeCutoff": 40,
+        "medianLatency": 2.054,
+        "p90Latency": 28.847900000000013,
+        "p95Latency": 37.12195,
+        "meanLatency": 7.32525,
+        "latencySumSeconds": 293.01,
+        "reasoningRecords": 23,
+        "medianNonemptyReasoningCharacters": 945.0,
+        "executionChangingReplies": 9,
+        "waitOnlyReplies": 22,
+        "successfulSetStrategyReplies": 7,
+        "installs": 7,
+        "program": {
+          "versions": 7,
+          "status": "stopped",
+          "actions": 106,
+          "rejected": 97,
+          "makerFills": 23,
+          "makerQuantity": 161,
+          "takerQuantity": 0
+        },
+        "enabledSecondsApproxBeforeCutoff": 283.56399999999996,
+        "errors": {
+          "The model produced no trading decision (possibly exhausted its token budget).": 3,
+          "Provider timed out. The game clock keeps running.": 1
+        },
+        "edgeByRole": {
+          "maker": -107.05000000000007,
+          "peer": 184.05,
+          "Atlas": -291.1
+        },
+        "rank": 6
+      }
+    ],
+    "intervals": {
+      "fw-deepseek-flash": [],
+      "fw-glm-low": [],
+      "fw-minimax": [],
+      "fw-minimax-strategy": [],
+      "fw-inkling-small": [],
+      "fw-muse-spark": [],
+      "fw-glm-high": [],
+      "fw-glm-high-strategy": [
+        [
+          14.192,
+          297.756
+        ]
+      ]
+    },
+    "install_times": {
+      "fw-deepseek-flash": [],
+      "fw-glm-low": [],
+      "fw-minimax": [],
+      "fw-minimax-strategy": [],
+      "fw-inkling-small": [],
+      "fw-muse-spark": [],
+      "fw-glm-high": [],
+      "fw-glm-high-strategy": [
+        13.975,
+        102.769,
+        152.175,
+        176.354,
+        189.673,
+        207.083,
+        278.455
+      ]
+    }
+  },
+  {
+    "key": "5B",
+    "label": "5-min B",
+    "folder": "2026-11-29-inkling-glm-5min-repeat2",
+    "partial": false,
+    "end": 300.0,
+    "cutoff": 300.0,
+    "center": 41.45,
+    "metrics": [
+      {
+        "preset": "fw-deepseek-flash",
+        "name": "DeepSeek Flash / off",
+        "pnlAtC": -302.4399999999998,
+        "pnlAtFirstFailure": -302.4399999999998,
+        "position": 31,
+        "filledQuantity": 125,
+        "recordedCallsBeforeCutoff": 114,
+        "medianLatency": 1.5445,
+        "p90Latency": 5.4477,
+        "p95Latency": 6.302199999999996,
+        "meanLatency": 2.6051140350877193,
+        "latencySumSeconds": 296.983,
+        "reasoningRecords": 0,
+        "medianNonemptyReasoningCharacters": 0,
+        "executionChangingReplies": 36,
+        "waitOnlyReplies": 22,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "POST_ONLY_WOULD_CROSS: order would immediately execute.": 2,
+          "Order not found, already filled, or not owned by this agent.": 3
+        },
+        "edgeByRole": {
+          "taker": -48.43999999999994,
+          "peer": -132.9399999999999,
+          "maker": -253.99999999999994,
+          "Atlas": -169.49999999999994
+        },
+        "rank": 6
+      },
+      {
+        "preset": "fw-glm-low",
+        "name": "GLM / low",
+        "pnlAtC": 165.73000000000013,
+        "pnlAtFirstFailure": 165.73000000000013,
+        "position": -15,
+        "filledQuantity": 107,
+        "recordedCallsBeforeCutoff": 310,
+        "medianLatency": 0.706,
+        "p90Latency": 1.3339000000000014,
+        "p95Latency": 2.1567000000000003,
+        "meanLatency": 0.9384870967741937,
+        "latencySumSeconds": 290.931,
+        "reasoningRecords": 31,
+        "medianNonemptyReasoningCharacters": 327.0,
+        "executionChangingReplies": 33,
+        "waitOnlyReplies": 269,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "Order not found, already filled, or not owned by this agent.": 1
+        },
+        "edgeByRole": {
+          "maker": -115.25999999999985,
+          "Atlas": -153.55999999999995,
+          "taker": 280.98999999999984,
+          "peer": 319.2899999999999
+        },
+        "rank": 3
+      },
+      {
+        "preset": "fw-minimax",
+        "name": "MiniMax / low",
+        "pnlAtC": -895.6099999999988,
+        "pnlAtFirstFailure": -895.6099999999988,
+        "position": 204,
+        "filledQuantity": 214,
+        "recordedCallsBeforeCutoff": 146,
+        "medianLatency": 1.4945,
+        "p90Latency": 2.4850000000000003,
+        "p95Latency": 4.1770000000000005,
+        "meanLatency": 2.009945205479452,
+        "latencySumSeconds": 293.452,
+        "reasoningRecords": 145,
+        "medianNonemptyReasoningCharacters": 293.0,
+        "executionChangingReplies": 27,
+        "waitOnlyReplies": 106,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "The model produced no trading decision (possibly exhausted its token budget).": 1,
+          "POST_ONLY_WOULD_CROSS: order would immediately execute.": 2
+        },
+        "edgeByRole": {
+          "maker": -895.6099999999997,
+          "peer": -656.3599999999998,
+          "Atlas": -239.24999999999991
+        },
+        "rank": 8
+      },
+      {
+        "preset": "fw-minimax-strategy",
+        "name": "MiniMax / low + strategy",
+        "pnlAtC": 191.93000000000006,
+        "pnlAtFirstFailure": 191.93000000000006,
+        "position": -33,
+        "filledQuantity": 51,
+        "recordedCallsBeforeCutoff": 179,
+        "medianLatency": 1.024,
+        "p90Latency": 2.8686000000000025,
+        "p95Latency": 4.601699999999999,
+        "meanLatency": 1.6441508379888268,
+        "latencySumSeconds": 294.303,
+        "reasoningRecords": 179,
+        "medianNonemptyReasoningCharacters": 85.0,
+        "executionChangingReplies": 22,
+        "waitOnlyReplies": 143,
+        "successfulSetStrategyReplies": 1,
+        "installs": 1,
+        "program": {
+          "versions": 1,
+          "status": "stopped",
+          "actions": 7,
+          "rejected": 0,
+          "makerFills": 4,
+          "makerQuantity": 9,
+          "takerQuantity": 0
+        },
+        "enabledSecondsApproxBeforeCutoff": 24.109,
+        "errors": {},
+        "edgeByRole": {
+          "maker": -76.76999999999997,
+          "Atlas": -34.16999999999999,
+          "peer": 226.09999999999997,
+          "taker": 268.69999999999993
+        },
+        "rank": 2
+      },
+      {
+        "preset": "fw-inkling-small",
+        "name": "Inkling / low",
+        "pnlAtC": 86.51000000000005,
+        "pnlAtFirstFailure": 86.51000000000005,
+        "position": -12,
+        "filledQuantity": 32,
+        "recordedCallsBeforeCutoff": 198,
+        "medianLatency": 0.8160000000000001,
+        "p90Latency": 3.018100000000001,
+        "p95Latency": 4.3919499999999765,
+        "meanLatency": 1.4936515151515148,
+        "latencySumSeconds": 295.743,
+        "reasoningRecords": 99,
+        "medianNonemptyReasoningCharacters": 587.0,
+        "executionChangingReplies": 22,
+        "waitOnlyReplies": 91,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {},
+        "edgeByRole": {
+          "maker": -10.649999999999984,
+          "Atlas": -57.39999999999998,
+          "taker": 97.15999999999997,
+          "peer": 143.90999999999997
+        },
+        "rank": 4
+      },
+      {
+        "preset": "fw-muse-spark",
+        "name": "Muse / medium",
+        "pnlAtC": 369.9000000000001,
+        "pnlAtFirstFailure": 369.9000000000001,
+        "position": -82,
+        "filledQuantity": 102,
+        "recordedCallsBeforeCutoff": 127,
+        "medianLatency": 0.838,
+        "p90Latency": 6.190600000000001,
+        "p95Latency": 7.466099999999998,
+        "meanLatency": 2.284582677165355,
+        "latencySumSeconds": 290.142,
+        "reasoningRecords": 53,
+        "medianNonemptyReasoningCharacters": 3031.0,
+        "executionChangingReplies": 52,
+        "waitOnlyReplies": 6,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {},
+        "edgeByRole": {
+          "maker": 8.149999999999977,
+          "peer": 412.14999999999975,
+          "taker": 361.7499999999999,
+          "Atlas": -42.24999999999998
+        },
+        "rank": 1
+      },
+      {
+        "preset": "fw-glm-high",
+        "name": "GLM / high",
+        "pnlAtC": -467.0,
+        "pnlAtFirstFailure": -467.0,
+        "position": 55,
+        "filledQuantity": 55,
+        "recordedCallsBeforeCutoff": 22,
+        "medianLatency": 3.6014999999999997,
+        "p90Latency": 38.203900000000004,
+        "p95Latency": 40.42415,
+        "meanLatency": 11.72140909090909,
+        "latencySumSeconds": 257.871,
+        "reasoningRecords": 15,
+        "medianNonemptyReasoningCharacters": 655.0,
+        "executionChangingReplies": 6,
+        "waitOnlyReplies": 5,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "The model produced no trading decision (possibly exhausted its token budget).": 4
+        },
+        "edgeByRole": {
+          "maker": -467.0,
+          "Atlas": -161.0,
+          "peer": -306.0
+        },
+        "rank": 7
+      },
+      {
+        "preset": "fw-glm-high-strategy",
+        "name": "GLM / high + strategy",
+        "pnlAtC": -70.10000000000014,
+        "pnlAtFirstFailure": -70.10000000000014,
+        "position": 0,
+        "filledQuantity": 60,
+        "recordedCallsBeforeCutoff": 64,
+        "medianLatency": 1.0695000000000001,
+        "p90Latency": 9.482300000000015,
+        "p95Latency": 34.634049999999895,
+        "meanLatency": 4.5655624999999995,
+        "latencySumSeconds": 292.196,
+        "reasoningRecords": 21,
+        "medianNonemptyReasoningCharacters": 662.0,
+        "executionChangingReplies": 13,
+        "waitOnlyReplies": 42,
+        "successfulSetStrategyReplies": 5,
+        "installs": 5,
+        "program": {
+          "versions": 5,
+          "status": "stopped",
+          "actions": 68,
+          "rejected": 0,
+          "makerFills": 8,
+          "makerQuantity": 30,
+          "takerQuantity": 0
+        },
+        "enabledSecondsApproxBeforeCutoff": 242.541,
+        "errors": {
+          "The model produced no trading decision (possibly exhausted its token budget).": 4
+        },
+        "edgeByRole": {
+          "maker": -189.84999999999994,
+          "Atlas": -63.94999999999996,
+          "peer": -6.150000000000041,
+          "taker": 119.74999999999991
+        },
+        "rank": 5
+      }
+    ],
+    "intervals": {
+      "fw-deepseek-flash": [],
+      "fw-glm-low": [],
+      "fw-minimax": [],
+      "fw-minimax-strategy": [
+        [
+          26.211,
+          50.32
+        ]
+      ],
+      "fw-inkling-small": [],
+      "fw-muse-spark": [],
+      "fw-glm-high": [],
+      "fw-glm-high-strategy": [
+        [
+          5.137,
+          247.678
+        ]
+      ]
+    },
+    "install_times": {
+      "fw-deepseek-flash": [],
+      "fw-glm-low": [],
+      "fw-minimax": [],
+      "fw-minimax-strategy": [
+        25.573
+      ],
+      "fw-inkling-small": [],
+      "fw-muse-spark": [],
+      "fw-glm-high": [],
+      "fw-glm-high-strategy": [
+        5.007,
+        99.835,
+        144.345,
+        208.945,
+        214.179
+      ]
+    }
+  },
+  {
+    "key": "30A",
+    "label": "30-min",
+    "folder": "2026-11-29-inkling-glm-30min",
+    "partial": false,
+    "end": 1800.0,
+    "cutoff": 1800.0,
+    "center": 24.72,
+    "metrics": [
+      {
+        "preset": "fw-deepseek-flash",
+        "name": "DeepSeek Flash / off",
+        "pnlAtC": -1285.3899999999994,
+        "pnlAtFirstFailure": -1285.3899999999994,
+        "position": 0,
+        "filledQuantity": 548,
+        "recordedCallsBeforeCutoff": 773,
+        "medianLatency": 1.665,
+        "p90Latency": 3.8508,
+        "p95Latency": 4.2154,
+        "meanLatency": 2.287851228978008,
+        "latencySumSeconds": 1768.509,
+        "reasoningRecords": 0,
+        "medianNonemptyReasoningCharacters": 0,
+        "executionChangingReplies": 135,
+        "waitOnlyReplies": 323,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "Order not found, already filled, or not owned by this agent.": 2,
+          "POST_ONLY_WOULD_CROSS: order would immediately execute.": 2
+        },
+        "edgeByRole": {
+          "maker": -634.1200000000003,
+          "Atlas": -587.4200000000003,
+          "peer": -697.9699999999998,
+          "taker": -651.2700000000002
+        },
+        "rank": 7
+      },
+      {
+        "preset": "fw-glm-low",
+        "name": "GLM / low",
+        "pnlAtC": -6.1099999999999,
+        "pnlAtFirstFailure": -6.1099999999999,
+        "position": -15,
+        "filledQuantity": 191,
+        "recordedCallsBeforeCutoff": 1446,
+        "medianLatency": 1.0765,
+        "p90Latency": 1.8195000000000001,
+        "p95Latency": 2.2565,
+        "meanLatency": 1.1957358229598893,
+        "latencySumSeconds": 1729.034,
+        "reasoningRecords": 27,
+        "medianNonemptyReasoningCharacters": 396.0,
+        "executionChangingReplies": 29,
+        "waitOnlyReplies": 1409,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "Order not found, already filled, or not owned by this agent.": 1
+        },
+        "edgeByRole": {
+          "maker": -775.9899999999999,
+          "Atlas": -470.59000000000003,
+          "taker": 769.88,
+          "peer": 464.48000000000025
+        },
+        "rank": 2
+      },
+      {
+        "preset": "fw-minimax",
+        "name": "MiniMax / low",
+        "pnlAtC": -142.8499999999998,
+        "pnlAtFirstFailure": -142.8499999999998,
+        "position": 20,
+        "filledQuantity": 488,
+        "recordedCallsBeforeCutoff": 966,
+        "medianLatency": 1.643,
+        "p90Latency": 2.1645000000000003,
+        "p95Latency": 3.1095,
+        "meanLatency": 1.8138436853002071,
+        "latencySumSeconds": 1752.173,
+        "reasoningRecords": 966,
+        "medianNonemptyReasoningCharacters": 315.0,
+        "executionChangingReplies": 121,
+        "waitOnlyReplies": 819,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "POST_ONLY_WOULD_CROSS: order would immediately execute.": 3,
+          "The tool call arguments were not a valid JSON object, so nothing was executed (received: {\"reason\": \"Holding long 10 position, waiting for selling pressure). Send the call again with complete arguments.": 1,
+          "Order not found, already filled, or not owned by this agent.": 1
+        },
+        "edgeByRole": {
+          "maker": -407.89999999999975,
+          "Atlas": -231.58000000000007,
+          "peer": 88.73000000000019,
+          "taker": 265.0500000000001
+        },
+        "rank": 3
+      },
+      {
+        "preset": "fw-minimax-strategy",
+        "name": "MiniMax / low + strategy",
+        "pnlAtC": -280.46999999999997,
+        "pnlAtFirstFailure": -280.46999999999997,
+        "position": 0,
+        "filledQuantity": 28,
+        "recordedCallsBeforeCutoff": 1236,
+        "medianLatency": 1.2389999999999999,
+        "p90Latency": 1.7955,
+        "p95Latency": 2.428,
+        "meanLatency": 1.4040970873786407,
+        "latencySumSeconds": 1735.464,
+        "reasoningRecords": 1235,
+        "medianNonemptyReasoningCharacters": 115.0,
+        "executionChangingReplies": 33,
+        "waitOnlyReplies": 373,
+        "successfulSetStrategyReplies": 5,
+        "installs": 5,
+        "program": {
+          "versions": 5,
+          "status": "stopped",
+          "actions": 29,
+          "rejected": 28,
+          "makerFills": 4,
+          "makerQuantity": 14,
+          "takerQuantity": 0
+        },
+        "enabledSecondsApproxBeforeCutoff": 37.209,
+        "errors": {
+          "The model produced no trading decision (possibly exhausted its token budget).": 1
+        },
+        "edgeByRole": {
+          "maker": -348.89000000000004,
+          "Atlas": -225.24,
+          "taker": 68.42000000000002,
+          "peer": -55.230000000000004
+        },
+        "rank": 5
+      },
+      {
+        "preset": "fw-inkling-small",
+        "name": "Inkling / low",
+        "pnlAtC": -222.09999999999994,
+        "pnlAtFirstFailure": -222.09999999999994,
+        "position": -5,
+        "filledQuantity": 105,
+        "recordedCallsBeforeCutoff": 1634,
+        "medianLatency": 1.0365,
+        "p90Latency": 1.515,
+        "p95Latency": 1.6760499999999998,
+        "meanLatency": 1.0512148102815178,
+        "latencySumSeconds": 1717.685,
+        "reasoningRecords": 42,
+        "medianNonemptyReasoningCharacters": 247.5,
+        "executionChangingReplies": 30,
+        "waitOnlyReplies": 1586,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "POST_ONLY_WOULD_CROSS: order would immediately execute.": 1
+        },
+        "edgeByRole": {
+          "maker": -398.09999999999985,
+          "Atlas": -502.6399999999999,
+          "taker": 176.00000000000003,
+          "peer": 280.54000000000013
+        },
+        "rank": 4
+      },
+      {
+        "preset": "fw-muse-spark",
+        "name": "Muse / medium",
+        "pnlAtC": -705.2200000000009,
+        "pnlAtFirstFailure": -705.2200000000009,
+        "position": -93,
+        "filledQuantity": 715,
+        "recordedCallsBeforeCutoff": 454,
+        "medianLatency": 1.1684999999999999,
+        "p90Latency": 10.1371,
+        "p95Latency": 12.387349999999994,
+        "meanLatency": 3.9219295154185017,
+        "latencySumSeconds": 1780.556,
+        "reasoningRecords": 223,
+        "medianNonemptyReasoningCharacters": 5267.0,
+        "executionChangingReplies": 139,
+        "waitOnlyReplies": 87,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "POST_ONLY_WOULD_CROSS: order would immediately execute.": 5,
+          "The model produced no trading decision (possibly exhausted its token budget).": 3
+        },
+        "edgeByRole": {
+          "maker": -298.78000000000014,
+          "peer": -525.35,
+          "Atlas": -179.87000000000006,
+          "taker": -406.44000000000005
+        },
+        "rank": 6
+      },
+      {
+        "preset": "fw-glm-high",
+        "name": "GLM / high",
+        "pnlAtC": 967.2299999999632,
+        "pnlAtFirstFailure": 967.2299999999632,
+        "position": -604,
+        "filledQuantity": 2026,
+        "recordedCallsBeforeCutoff": 1001,
+        "medianLatency": 1.152,
+        "p90Latency": 2.019,
+        "p95Latency": 2.594,
+        "meanLatency": 1.7418151848151848,
+        "latencySumSeconds": 1743.557,
+        "reasoningRecords": 57,
+        "medianNonemptyReasoningCharacters": 443.0,
+        "executionChangingReplies": 121,
+        "waitOnlyReplies": 860,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "Order not found, already filled, or not owned by this agent.": 2,
+          "The model produced no trading decision (possibly exhausted its token budget).": 6,
+          "POST_ONLY_WOULD_CROSS: order would immediately execute.": 1
+        },
+        "edgeByRole": {
+          "maker": 629.2899999999992,
+          "peer": 1596.9399999999998,
+          "Atlas": -629.7100000000011,
+          "taker": 337.94
+        },
+        "rank": 1
+      },
+      {
+        "preset": "fw-glm-high-strategy",
+        "name": "GLM / high + strategy",
+        "pnlAtC": -1393.6199999999953,
+        "pnlAtFirstFailure": -1393.6199999999953,
+        "position": 1000,
+        "filledQuantity": 1144,
+        "recordedCallsBeforeCutoff": 691,
+        "medianLatency": 1.255,
+        "p90Latency": 2.346,
+        "p95Latency": 4.122999999999999,
+        "meanLatency": 2.4822170767004343,
+        "latencySumSeconds": 1715.212,
+        "reasoningRecords": 44,
+        "medianNonemptyReasoningCharacters": 463.5,
+        "executionChangingReplies": 66,
+        "waitOnlyReplies": 597,
+        "successfulSetStrategyReplies": 7,
+        "installs": 7,
+        "program": {
+          "versions": 7,
+          "status": "stopped",
+          "actions": 166,
+          "rejected": 11,
+          "makerFills": 35,
+          "makerQuantity": 119,
+          "takerQuantity": 0
+        },
+        "enabledSecondsApproxBeforeCutoff": 320.427,
+        "errors": {
+          "The model produced no trading decision (possibly exhausted its token budget).": 17
+        },
+        "edgeByRole": {
+          "taker": -1139.1200000000006,
+          "peer": -1152.1400000000006,
+          "maker": -254.49999999999994,
+          "Atlas": -241.4799999999999
+        },
+        "rank": 8
+      }
+    ],
+    "intervals": {
+      "fw-deepseek-flash": [],
+      "fw-glm-low": [],
+      "fw-minimax": [],
+      "fw-minimax-strategy": [
+        [
+          6.495,
+          43.704
+        ]
+      ],
+      "fw-inkling-small": [],
+      "fw-muse-spark": [],
+      "fw-glm-high": [],
+      "fw-glm-high-strategy": [
+        [
+          254.404,
+          574.831
+        ]
+      ]
+    },
+    "install_times": {
+      "fw-deepseek-flash": [],
+      "fw-glm-low": [],
+      "fw-minimax": [],
+      "fw-minimax-strategy": [
+        6.229,
+        12.701,
+        23.051,
+        27.933,
+        33.432
+      ],
+      "fw-inkling-small": [],
+      "fw-muse-spark": [],
+      "fw-glm-high": [],
+      "fw-glm-high-strategy": [
+        254.149,
+        306.947,
+        316.141,
+        447.632,
+        456.961,
+        513.309,
+        533.616
+      ]
+    }
+  },
+  {
+    "key": "30X",
+    "label": "Interrupted",
+    "folder": "2026-11-29-inkling-glm-30min-repeat2-aborted",
+    "partial": true,
+    "end": 793.932,
+    "cutoff": 755.835,
+    "center": 73.8,
+    "metrics": [
+      {
+        "preset": "fw-deepseek-flash",
+        "name": "DeepSeek Flash / off",
+        "pnlAtC": -136.04999999999995,
+        "pnlAtFirstFailure": -136.04999999999995,
+        "position": -13,
+        "filledQuantity": 33,
+        "recordedCallsBeforeCutoff": 661,
+        "medianLatency": 0.985,
+        "p90Latency": 1.699,
+        "p95Latency": 2.052,
+        "meanLatency": 1.1012768532526473,
+        "latencySumSeconds": 727.944,
+        "reasoningRecords": 0,
+        "medianNonemptyReasoningCharacters": 0,
+        "executionChangingReplies": 36,
+        "waitOnlyReplies": 591,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "POST_ONLY_WOULD_CROSS: order would immediately execute.": 6
+        },
+        "edgeByRole": {
+          "maker": -137.99999999999997,
+          "peer": -136.0499999999999,
+          "taker": 1.9500000000000597
+        },
+        "rank": 4
+      },
+      {
+        "preset": "fw-glm-low",
+        "name": "GLM / low",
+        "pnlAtC": -30.800000000000182,
+        "pnlAtFirstFailure": -33.0,
+        "position": -42,
+        "filledQuantity": 316,
+        "recordedCallsBeforeCutoff": 693,
+        "medianLatency": 0.815,
+        "p90Latency": 1.687,
+        "p95Latency": 2.0909999999999997,
+        "meanLatency": 1.0537676767676767,
+        "latencySumSeconds": 730.261,
+        "reasoningRecords": 108,
+        "medianNonemptyReasoningCharacters": 142.5,
+        "executionChangingReplies": 55,
+        "waitOnlyReplies": 496,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "Order not found, already filled, or not owned by this agent.": 2,
+          "Provider HTTP 412. Check the model ID, endpoint, and tool-calling support. Provider said: {\"error\":{\"message\":\"Account tianransserious is suspended, possibly due to reaching the monthly spending limit or failure to pay past invoices. Please go to https://fireworks.ai/account/billing for mo": 1
+        },
+        "edgeByRole": {
+          "maker": -529.7999999999997,
+          "peer": 211.80000000000018,
+          "Atlas": -242.59999999999985,
+          "taker": 499.0000000000001
+        },
+        "rank": 2
+      },
+      {
+        "preset": "fw-minimax",
+        "name": "MiniMax / low",
+        "pnlAtC": -138.13999999999993,
+        "pnlAtFirstFailure": -138.13999999999993,
+        "position": -5,
+        "filledQuantity": 61,
+        "recordedCallsBeforeCutoff": 497,
+        "medianLatency": 1.164,
+        "p90Latency": 2.1828000000000003,
+        "p95Latency": 2.9752,
+        "meanLatency": 1.4774989939637828,
+        "latencySumSeconds": 734.317,
+        "reasoningRecords": 496,
+        "medianNonemptyReasoningCharacters": 141.5,
+        "executionChangingReplies": 69,
+        "waitOnlyReplies": 369,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "The model produced no trading decision (possibly exhausted its token budget).": 1,
+          "POST_ONLY_WOULD_CROSS: order would immediately execute.": 4,
+          "Order not found, already filled, or not owned by this agent.": 1
+        },
+        "edgeByRole": {
+          "maker": -125.49999999999986,
+          "Atlas": -48.72999999999986,
+          "peer": -89.41000000000003,
+          "taker": -12.640000000000029
+        },
+        "rank": 5
+      },
+      {
+        "preset": "fw-minimax-strategy",
+        "name": "MiniMax / low + strategy",
+        "pnlAtC": -62.64999999999941,
+        "pnlAtFirstFailure": -62.23999999999978,
+        "position": -20,
+        "filledQuantity": 176,
+        "recordedCallsBeforeCutoff": 441,
+        "medianLatency": 1.163,
+        "p90Latency": 2.145,
+        "p95Latency": 3.263,
+        "meanLatency": 1.6579954648526076,
+        "latencySumSeconds": 731.176,
+        "reasoningRecords": 437,
+        "medianNonemptyReasoningCharacters": 112.0,
+        "executionChangingReplies": 40,
+        "waitOnlyReplies": 332,
+        "successfulSetStrategyReplies": 22,
+        "installs": 19,
+        "program": {
+          "versions": 19,
+          "status": "running",
+          "actions": 71,
+          "rejected": 0,
+          "makerFills": 50,
+          "makerQuantity": 151,
+          "takerQuantity": 0
+        },
+        "enabledSecondsApproxBeforeCutoff": 657.9780000000001,
+        "errors": {
+          "The model produced no trading decision (possibly exhausted its token budget).": 4,
+          "POST_ONLY_WOULD_CROSS: order would immediately execute.": 3,
+          "Order not found, already filled, or not owned by this agent.": 2
+        },
+        "edgeByRole": {
+          "maker": -42.67999999999974,
+          "peer": -48.680000000000035,
+          "taker": -19.969999999999956,
+          "Atlas": -13.969999999999658
+        },
+        "rank": 3
+      },
+      {
+        "preset": "fw-inkling-small",
+        "name": "Inkling / low",
+        "pnlAtC": 540.7999999999997,
+        "pnlAtFirstFailure": 540.7999999999997,
+        "position": -10,
+        "filledQuantity": 96,
+        "recordedCallsBeforeCutoff": 759,
+        "medianLatency": 0.906,
+        "p90Latency": 1.4820000000000004,
+        "p95Latency": 1.6044000000000003,
+        "meanLatency": 0.9640909090909091,
+        "latencySumSeconds": 731.745,
+        "reasoningRecords": 299,
+        "medianNonemptyReasoningCharacters": 104.0,
+        "executionChangingReplies": 31,
+        "waitOnlyReplies": 387,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {},
+        "edgeByRole": {
+          "maker": -326.79999999999984,
+          "Atlas": -148.59999999999985,
+          "taker": 867.5999999999998,
+          "peer": 689.4
+        },
+        "rank": 1
+      },
+      {
+        "preset": "fw-muse-spark",
+        "name": "Muse / medium",
+        "pnlAtC": -200.0399999999994,
+        "pnlAtFirstFailure": -195.73999999999944,
+        "position": -10,
+        "filledQuantity": 254,
+        "recordedCallsBeforeCutoff": 291,
+        "medianLatency": 1.123,
+        "p90Latency": 6.761,
+        "p95Latency": 7.893,
+        "meanLatency": 2.564659793814433,
+        "latencySumSeconds": 746.316,
+        "reasoningRecords": 145,
+        "medianNonemptyReasoningCharacters": 2414.0,
+        "executionChangingReplies": 110,
+        "waitOnlyReplies": 46,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "Side must be buy or sell.": 1
+        },
+        "edgeByRole": {
+          "maker": -323.63,
+          "Atlas": -106.62999999999981,
+          "peer": -93.41000000000017,
+          "taker": 123.5899999999999
+        },
+        "rank": 7
+      },
+      {
+        "preset": "fw-glm-high",
+        "name": "GLM / high",
+        "pnlAtC": -416.8399999999997,
+        "pnlAtFirstFailure": -416.8399999999997,
+        "position": -5,
+        "filledQuantity": 155,
+        "recordedCallsBeforeCutoff": 573,
+        "medianLatency": 0.948,
+        "p90Latency": 1.5598000000000007,
+        "p95Latency": 2.2951999999999986,
+        "meanLatency": 1.2733123909249562,
+        "latencySumSeconds": 729.608,
+        "reasoningRecords": 95,
+        "medianNonemptyReasoningCharacters": 48.0,
+        "executionChangingReplies": 45,
+        "waitOnlyReplies": 454,
+        "successfulSetStrategyReplies": 0,
+        "installs": 0,
+        "program": null,
+        "enabledSecondsApproxBeforeCutoff": 0,
+        "errors": {
+          "Order not found, already filled, or not owned by this agent.": 2,
+          "The model produced no trading decision (possibly exhausted its token budget).": 2
+        },
+        "edgeByRole": {
+          "taker": -181.01,
+          "peer": -410.79999999999995,
+          "maker": -235.8299999999997,
+          "Atlas": -6.0399999999997505
+        },
+        "rank": 8
+      },
+      {
+        "preset": "fw-glm-high-strategy",
+        "name": "GLM / high + strategy",
+        "pnlAtC": -154.2800000000003,
+        "pnlAtFirstFailure": -150.4100000000003,
+        "position": -15,
+        "filledQuantity": 135,
+        "recordedCallsBeforeCutoff": 272,
+        "medianLatency": 1.1335,
+        "p90Latency": 2.1077,
+        "p95Latency": 6.001199999999983,
+        "meanLatency": 2.6788198529411766,
+        "latencySumSeconds": 728.639,
+        "reasoningRecords": 16,
+        "medianNonemptyReasoningCharacters": 1871.0,
+        "executionChangingReplies": 7,
+        "waitOnlyReplies": 250,
+        "successfulSetStrategyReplies": 7,
+        "installs": 7,
+        "program": {
+          "versions": 7,
+          "status": "running",
+          "actions": 239,
+          "rejected": 165,
+          "makerFills": 41,
+          "makerQuantity": 135,
+          "takerQuantity": 0
+        },
+        "enabledSecondsApproxBeforeCutoff": 734.6,
+        "errors": {
+          "Formula error in orders[0].quantity: unexpected \",\" at character 1. Known names: bestBid, bestAsk, mid, spread, lastPrice, position, averageEntry, pnl, openOrders, remainingMs, elapsedMs, atlasBuys, atlasSells, atlasBuyQty, atlasSellQty, atlasBuyMax, atlasBuyMin, atlasSellMax, atlasSellMin, atlasLastPrice, atlasLastSide, atlasVwap, fair, n, half.": 1,
+          "The model produced no trading decision (possibly exhausted its token budget).": 6
+        },
+        "edgeByRole": {
+          "maker": -154.27999999999975,
+          "peer": -122.85000000000005,
+          "Atlas": -31.429999999999666
+        },
+        "rank": 6
+      }
+    ],
+    "intervals": {
+      "fw-deepseek-flash": [],
+      "fw-glm-low": [],
+      "fw-minimax": [],
+      "fw-minimax-strategy": [
+        [
+          97.857,
+          755.835
+        ]
+      ],
+      "fw-inkling-small": [],
+      "fw-muse-spark": [],
+      "fw-glm-high": [],
+      "fw-glm-high-strategy": [
+        [
+          21.235,
+          755.835
+        ]
+      ]
+    },
+    "install_times": {
+      "fw-deepseek-flash": [],
+      "fw-glm-low": [],
+      "fw-minimax": [],
+      "fw-minimax-strategy": [
+        97.446,
+        102.951,
+        105.611,
+        109.342,
+        111.508,
+        114.78,
+        118.726,
+        121.526,
+        124.245,
+        126.82,
+        131.76,
+        137.778,
+        140.418,
+        142.029,
+        147.167,
+        222.005,
+        234.577,
+        263.458,
+        331.35,
+        425.813,
+        473.734,
+        489.744
+      ],
+      "fw-inkling-small": [],
+      "fw-muse-spark": [],
+      "fw-glm-high": [],
+      "fw-glm-high-strategy": [
+        20.737,
+        178.399,
+        212.702,
+        364.29,
+        368.354,
+        413.474,
+        463.433
+      ]
+    }
+  }
+]

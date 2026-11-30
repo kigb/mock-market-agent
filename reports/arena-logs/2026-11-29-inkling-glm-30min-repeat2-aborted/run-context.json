@@ -1,0 +1,5 @@
+{
+  "note": "Second requested 30-minute game. Same runtime bundle and eight-seat configuration as the preceding 30-minute game, fresh independently randomized market, hard maximum 10,000 provider calls. Started with no other experiment runner active.",
+  "previousGameId": "game_9cfe6203-79d5-4f7e-9f88-e99080738a97",
+  "concurrentExperimentAtStart": false
+}

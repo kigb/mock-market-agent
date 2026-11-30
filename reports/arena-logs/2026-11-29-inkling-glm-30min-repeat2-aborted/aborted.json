@@ -1,0 +1,14 @@
+{
+  "status": "aborted",
+  "gameId": "game_e7b9c5a9-e0e3-4d95-89aa-fd24984d3bd4",
+  "reason": "Fireworks returned HTTP 412: account suspended; provider mentions monthly spending limit or unpaid invoices as possible causes. Runner and finalizer stopped; no additional model requests will be made.",
+  "firstProviderSuspensionAt": 1796013397998,
+  "firstProviderSuspensionSeconds": 755.835,
+  "lastMarketSnapshotAt": 1796013436095,
+  "elapsedAtLastSnapshotSeconds": 793.932,
+  "requestedDurationSeconds": 1800,
+  "reservedProviderCalls": 4256,
+  "callAllowance": 10000,
+  "validFullDurationExperiment": false,
+  "finalSettlementComputed": false
+}

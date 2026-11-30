@@ -1,0 +1,96 @@
+{
+  "gameId": "game_962b4e78-787c-4053-bd2a-5a35e0e52fe4",
+  "durationSeconds": 300.0,
+  "fillCount": 98,
+  "seats": [
+    {
+      "name": "MiniMax M3 · low + strategy",
+      "calls": {
+        "place_order": 20,
+        "get_fills": 3,
+        "get_atlas_history": 12,
+        "cancel_order": 4,
+        "set_strategy": 1,
+        "get_order_book": 1,
+        "wait": 144,
+        "set_plan": 2,
+        "clear_strategy": 1
+      },
+      "strategyResults": {
+        "installed": 1
+      },
+      "serverRecords": 180,
+      "noActionRecords": 0,
+      "automaticRejections": 0
+    },
+    {
+      "name": "GLM 5.3 · high + strategy",
+      "calls": {
+        "set_plan": 1,
+        "set_strategy": 5,
+        "get_order_book": 4,
+        "get_atlas_history": 3,
+        "get_strategy": 1,
+        "place_order": 8,
+        "wait": 42,
+        "clear_strategy": 1,
+        "replace_order": 1,
+        "cancel_order": 3
+      },
+      "strategyResults": {
+        "installed": 5
+      },
+      "serverRecords": 65,
+      "noActionRecords": 0,
+      "automaticRejections": 0
+    }
+  ],
+  "reversalsWhileClosingGuardInstalled": [],
+  "reconciliation": [
+    {
+      "agent": "DeepSeek V4.1 Flash · off",
+      "positionMatches": true,
+      "cashDifference": 0.0
+    },
+    {
+      "agent": "GLM 5.3 · low",
+      "positionMatches": true,
+      "cashDifference": 0.0
+    },
+    {
+      "agent": "MiniMax M3 · low",
+      "positionMatches": true,
+      "cashDifference": 0.0
+    },
+    {
+      "agent": "MiniMax M3 · low + strategy",
+      "positionMatches": true,
+      "cashDifference": 0.0
+    },
+    {
+      "agent": "Inkling 2 Small · low",
+      "positionMatches": true,
+      "cashDifference": 0.0
+    },
+    {
+      "agent": "Muse Spark Open · medium",
+      "positionMatches": true,
+      "cashDifference": 0.0
+    },
+    {
+      "agent": "GLM 5.3 · high",
+      "positionMatches": true,
+      "cashDifference": 0.0
+    },
+    {
+      "agent": "GLM 5.3 · high + strategy",
+      "positionMatches": true,
+      "cashDifference": 0.0
+    }
+  ],
+  "limitations": [
+    "Exported messages are normalized; original provider HTTP responses are unavailable.",
+    "Fills do not carry order IDs; a closing guard installed at fill time is not proof of order provenance.",
+    "Observational audit, not a counterfactual P&L estimate."
+  ]
+}

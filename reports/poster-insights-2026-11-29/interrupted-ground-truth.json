@@ -1,0 +1,9 @@
+{
+  "gameId": "game_e7b9c5a9-e0e3-4d95-89aa-fd24984d3bd4",
+  "center": 73.8,
+  "commitment": "e6411c517ce388b773e33abeb5ddc1a05891d8da2d8146574996c56cc94129f9",
+  "commitmentVerified": true,
+  "centerRecomputedFromCommittedSeed": true,
+  "source": "Read-only private run checkpoint; no market advancement or resumption. The stored C is revealed only for retrospective analysis after the run was aborted.",
+  "secretNotExported": true
+}

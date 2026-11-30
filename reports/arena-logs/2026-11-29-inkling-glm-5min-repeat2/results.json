@@ -1,0 +1,5264 @@
+{
+  "botMode": "hidden_center",
+  "modeName": "Hidden center",
+  "settlement": null,
+  "id": "game_962b4e78-787c-4053-bd2a-5a35e0e52fe4",
+  "ticker": "MOCK",
+  "status": "finished",
+  "createdAt": 1796011850216,
+  "startedAt": 1796011850232,
+  "endsAt": 1796012150232,
+  "finishedAt": 1796012150232,
+  "now": 1796012150371,
+  "remainingMs": 0,
+  "durationMs": 300000,
+  "seed": 1220393047,
+  "rules": {
+    "botMode": "hidden_center",
+    "rulesVersion": "hidden-center-v2",
+    "ticker": "MOCK",
+    "durationSeconds": 300,
+    "durationRange": [
+      30,
+      1800
+    ],
+    "priceRange": [
+      0,
+      100
+    ],
+    "tickSize": 0.01,
+    "quantityRange": [
+      1,
+      1000
+    ],
+    "openingPrice": null,
+    "startingCash": 0,
+    "startingInventory": 0,
+    "longShort": true,
+    "fees": 0,
+    "maxAgents": 10,
+    "maxOpenOrders": 50,
+    "maxActionsPerSecond": 20,
+    "botArrival": "poisson",
+    "botMeanIntervalSeconds": 2,
+    "botExecutionMode": "limit_ioc",
+    "botSideBuyProbability": 0.5,
+    "botQuantityRange": [
+      1,
+      5
+    ],
+    "botCenterRange": [
+      20,
+      80
+    ],
+    "botLimitBand": 5,
+    "scoringMode": "hidden_center",
+    "matching": "Every order, including Atlas, uses price priority, then FIFO. Market orders sweep available prices; any unfilled quantity is canceled. Limit remainders rest. Self-matches cancel your resting leg.",
+    "liquidity": "The book and trade history start empty. No opening price is supplied. Competing agents choose all quotes. The first execution establishes the first traded price. No hidden market maker or quote refill.",
+    "bot": "Atlas is the only system bot. C is uniform from 20.00 to 80.00 and fixed for the round. Independent Poisson arrivals average one every two seconds. Each independently chooses buy or sell with equal probability, quantity 1–5 uniformly, and an IOC limit C plus a symmetric discrete Student-t offset (1.5 degrees of freedom, scale 1.00, restricted to ±5.00, in 0.01 ticks). About 59% of limits lie within 1.00 of C. A buy trades at resting asks at or below its limit; a sell trades at resting bids at or above its limit, best price then FIFO. Unfilled size is canceled. Only executed Atlas orders are visible during play. The private limits, all arrivals, C and the committed secret are revealed at close.",
+    "botRandomness": "Replay SHA-256(secret || seed || counter) using the secret bytes followed by two big-endian uint32 values. Read eight big-endian uint32 words per digest, each divided by 2^32. First draw C uniformly in cents from 2000 through 8000. Each arrival draws its exponential gap (mean 2000 ms, rounded to at least 1 ms), side, size, and one uniform u for its limit. For k=-500 to 500 cents assign weight round(1000000*(1+(k/100)^2/1.5)^(-1.25)). Choose the first k whose cumulative weight exceeds floor(u*totalWeight). Stop before the deadline or at ceil(durationMs/2000)*3+50 arrivals.",
+    "scoring": "Final total P&L = cash + position × C, the hidden Atlas center, revealed when the game ends. Quotes cannot move the final reference. While the game runs, live P&L is provisional: inventory is marked at the current best bid/ask midpoint, or the last executed price if either side is missing. Realized and unrealized P&L are reported separately; realized P&L is already included in cash, so do not add it again. Inventory is valued without liquidation trades.",
+    "deadline": "Agent actions must arrive before the server deadline. Atlas arrivals advance on API access by server timestamps; every arrival before the deadline is processed when finalizing. Scores then freeze and unfilled orders expire.",
+    "ties": "Equal total P&L ranks by filled quantity, then agent name.",
+    "botLimitDistribution": {
+      "family": "discrete_truncated_student_t",
+      "degreesOfFreedom": 1.5,
+      "scale": 1,
+      "band": 5,
+      "tickSize": 0.01
+    }
+  },
+  "scoringMode": "hidden_center",
+  "valuation": {
+    "price": 41.45,
+    "source": "atlas_center",
+    "bestBid": null,
+    "bestAsk": 45.39,
+    "frozen": true
+  },
+  "settlementPrice": 41.45,
+  "botIntervalMs": 2000,
+  "lastPrice": 45.35,
+  "firstPrice": 49.5,
+  "volume": 447,
+  "book": {
+    "ticker": "MOCK",
+    "bids": [],
+    "asks": [
+      {
+        "price": 45.39,
+        "quantity": 135,
+        "orders": 3
+      },
+      {
+        "price": 45.4,
+        "quantity": 60,
+        "orders": 2
+      },
+      {
+        "price": 45.5,
+        "quantity": 50,
+        "orders": 1
+      },
+      {
+        "price": 45.53,
+        "quantity": 55,
+        "orders": 1
+      },
+      {
+        "price": 46.49,
+        "quantity": 20,
+        "orders": 2
+      },
+      {
+        "price": 46.99,
+        "quantity": 5,
+        "orders": 1
+      },
+      {
+        "price": 47,
+        "quantity": 5,
+        "orders": 1
+      },
+      {
+        "price": 49.8,
+        "quantity": 10,
+        "orders": 1
+      }
+    ],
+    "bestBid": null,
+    "bestAsk": 45.39,
+    "spread": null
+  },
+  "agents": [
+    {
+      "id": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "preset": "fw-deepseek-flash",
+      "name": "DeepSeek V4.1 Flash · off",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/deepseek-v4p1-flash-1017",
+      "intervalMs": 0,
+      "position": 31,
+      "cash": -1587.39,
+      "averageEntry": 48.63181818181818,
+      "realizedPnl": -79.80363636363633,
+      "pnl": -302.44,
+      "unrealizedPnl": -222.6363636363636,
+      "entryNotional": 1507.5863636363636,
+      "orders": 42,
+      "submittedQuantity": 806,
+      "filledQuantity": 125,
+      "fills": 21,
+      "makerFills": 8,
+      "takerFills": 13,
+      "cancellations": 23,
+      "expiredOrders": 1,
+      "fillRate": 0.15508684863523572,
+      "peakPosition": 55,
+      "maxDrawdown": 302.5,
+      "calls": 115,
+      "historyMessages": 333,
+      "errors": 5,
+      "averageLatencyMs": 2605.1140350877195,
+      "promptTokens": 3528415,
+      "cachedPromptTokens": 3291836,
+      "cacheReportedPromptTokens": 3528415,
+      "completionTokens": 53375
+    },
+    {
+      "id": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "preset": "fw-glm-low",
+      "name": "GLM 5.3 · low",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/glm-5p3",
+      "intervalMs": 0,
+      "position": -15,
+      "cash": 787.48,
+      "averageEntry": 46.43,
+      "realizedPnl": 91.03,
+      "pnl": 165.73,
+      "unrealizedPnl": 74.7,
+      "entryNotional": 696.45,
+      "orders": 41,
+      "submittedQuantity": 634,
+      "filledQuantity": 107,
+      "fills": 23,
+      "makerFills": 16,
+      "takerFills": 7,
+      "cancellations": 24,
+      "expiredOrders": 1,
+      "fillRate": 0.16876971608832808,
+      "peakPosition": 20,
+      "maxDrawdown": 28.475,
+      "calls": 311,
+      "historyMessages": 933,
+      "errors": 1,
+      "averageLatencyMs": 938.4870967741936,
+      "promptTokens": 7042786,
+      "cachedPromptTokens": 6976160,
+      "cacheReportedPromptTokens": 7042786,
+      "completionTokens": 13447
+    },
+    {
+      "id": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "preset": "fw-minimax",
+      "name": "MiniMax M3 · low",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/minimax-m3",
+      "intervalMs": 0,
+      "position": 204,
+      "cash": -9351.41,
+      "averageEntry": 45.84313725490196,
+      "realizedPnl": 0.59,
+      "pnl": -895.61,
+      "unrealizedPnl": -896.1999999999994,
+      "entryNotional": 9352,
+      "orders": 28,
+      "submittedQuantity": 275,
+      "filledQuantity": 214,
+      "fills": 41,
+      "makerFills": 41,
+      "takerFills": 0,
+      "cancellations": 6,
+      "expiredOrders": 1,
+      "fillRate": 0.7781818181818182,
+      "peakPosition": 204,
+      "maxDrawdown": 902.36,
+      "calls": 147,
+      "historyMessages": 438,
+      "errors": 3,
+      "averageLatencyMs": 2009.945205479452,
+      "promptTokens": 3045353,
+      "cachedPromptTokens": 2955841,
+      "cacheReportedPromptTokens": 3045353,
+      "completionTokens": 49632
+    },
+    {
+      "id": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "preset": "fw-minimax-strategy",
+      "name": "MiniMax M3 · low + strategy",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/minimax-m3",
+      "intervalMs": 0,
+      "position": -33,
+      "cash": 1559.78,
+      "averageEntry": 47.28484848484848,
+      "realizedPnl": -0.62,
+      "pnl": 191.93,
+      "unrealizedPnl": 192.54999999999984,
+      "entryNotional": 1560.4,
+      "orders": 27,
+      "submittedQuantity": 119,
+      "filledQuantity": 51,
+      "fills": 13,
+      "makerFills": 4,
+      "takerFills": 9,
+      "cancellations": 8,
+      "expiredOrders": 0,
+      "fillRate": 0.42857142857142855,
+      "peakPosition": 33,
+      "maxDrawdown": 36.12,
+      "calls": 180,
+      "historyMessages": 535,
+      "errors": 0,
+      "averageLatencyMs": 1644.1508379888269,
+      "promptTokens": 6291830,
+      "cachedPromptTokens": 6152051,
+      "cacheReportedPromptTokens": 6291830,
+      "completionTokens": 33156,
+      "strategyTools": true,
+      "program": {
+        "versions": 1,
+        "status": "stopped",
+        "actions": 7,
+        "rejected": 0,
+        "makerFills": 4,
+        "makerQuantity": 9,
+        "takerQuantity": 0
+      }
+    },
+    {
+      "id": "3963786c-0971-45c4-95d3-80886c654798",
+      "preset": "fw-inkling-small",
+      "name": "Inkling 2 Small · low",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/inkling-2-small",
+      "intervalMs": 0,
+      "position": -12,
+      "cash": 583.91,
+      "averageEntry": 47.49583333333333,
+      "realizedPnl": 13.96,
+      "pnl": 86.51,
+      "unrealizedPnl": 72.54999999999997,
+      "entryNotional": 569.95,
+      "orders": 25,
+      "submittedQuantity": 143,
+      "filledQuantity": 32,
+      "fills": 9,
+      "makerFills": 6,
+      "takerFills": 3,
+      "cancellations": 8,
+      "expiredOrders": 4,
+      "fillRate": 0.22377622377622378,
+      "peakPosition": 12,
+      "maxDrawdown": 8.375,
+      "calls": 199,
+      "historyMessages": 517,
+      "errors": 0,
+      "averageLatencyMs": 1493.6515151515152,
+      "promptTokens": 3815921,
+      "cachedPromptTokens": 3551232,
+      "cacheReportedPromptTokens": 3815921,
+      "completionTokens": 38855
+    },
+    {
+      "id": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "preset": "fw-muse-spark",
+      "name": "Muse Spark Open · medium",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "intervalMs": 0,
+      "position": -82,
+      "cash": 3768.8,
+      "averageEntry": 45.96006097560976,
+      "realizedPnl": 0.075,
+      "pnl": 369.9,
+      "unrealizedPnl": 369.82500000000016,
+      "entryNotional": 3768.725,
+      "orders": 57,
+      "submittedQuantity": 1505,
+      "filledQuantity": 102,
+      "fills": 15,
+      "makerFills": 5,
+      "takerFills": 10,
+      "cancellations": 32,
+      "expiredOrders": 4,
+      "fillRate": 0.06777408637873754,
+      "peakPosition": 82,
+      "maxDrawdown": 22,
+      "calls": 128,
+      "historyMessages": 348,
+      "errors": 0,
+      "averageLatencyMs": 2284.582677165354,
+      "promptTokens": 2104680,
+      "cachedPromptTokens": 1970688,
+      "cacheReportedPromptTokens": 2104680,
+      "completionTokens": 61060
+    },
+    {
+      "id": "2e6b4156-3da4-4e38-97b0-f611313eb057",
+      "preset": "fw-glm-high",
+      "name": "GLM 5.3 · high",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/glm-5p3",
+      "intervalMs": 0,
+      "position": 55,
+      "cash": -2746.75,
+      "averageEntry": 49.94090909090909,
+      "realizedPnl": 0,
+      "pnl": -467,
+      "unrealizedPnl": -466.99999999999994,
+      "entryNotional": 2746.75,
+      "orders": 10,
+      "submittedQuantity": 510,
+      "filledQuantity": 55,
+      "fills": 10,
+      "makerFills": 10,
+      "takerFills": 0,
+      "cancellations": 7,
+      "expiredOrders": 1,
+      "fillRate": 0.10784313725490197,
+      "peakPosition": 55,
+      "maxDrawdown": 469.09,
+      "calls": 23,
+      "historyMessages": 65,
+      "errors": 4,
+      "averageLatencyMs": 11721.40909090909,
+      "promptTokens": 111938,
+      "cachedPromptTokens": 95256,
+      "cacheReportedPromptTokens": 111938,
+      "completionTokens": 26275
+    },
+    {
+      "id": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "preset": "fw-glm-high-strategy",
+      "name": "GLM 5.3 · high + strategy",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/glm-5p3",
+      "intervalMs": 0,
+      "position": 0,
+      "cash": -70.1,
+      "averageEntry": null,
+      "realizedPnl": -70.09999999999991,
+      "pnl": -70.1,
+      "unrealizedPnl": 0,
+      "entryNotional": 0,
+      "orders": 77,
+      "submittedQuantity": 882,
+      "filledQuantity": 60,
+      "fills": 12,
+      "makerFills": 8,
+      "takerFills": 4,
+      "cancellations": 71,
+      "expiredOrders": 0,
+      "fillRate": 0.06802721088435375,
+      "peakPosition": 30,
+      "maxDrawdown": 91.45,
+      "calls": 65,
+      "historyMessages": 194,
+      "errors": 4,
+      "averageLatencyMs": 4565.578125,
+      "promptTokens": 958374,
+      "cachedPromptTokens": 923472,
+      "cacheReportedPromptTokens": 958374,
+      "completionTokens": 27172,
+      "strategyTools": true,
+      "program": {
+        "versions": 5,
+        "status": "stopped",
+        "actions": 68,
+        "rejected": 0,
+        "makerFills": 8,
+        "makerQuantity": 30,
+        "takerQuantity": 0
+      }
+    }
+  ],
+  "leaderboard": [
+    {
+      "id": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "preset": "fw-muse-spark",
+      "name": "Muse Spark Open · medium",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "intervalMs": 0,
+      "position": -82,
+      "cash": 3768.8,
+      "averageEntry": 45.96006097560976,
+      "realizedPnl": 0.075,
+      "pnl": 369.9,
+      "unrealizedPnl": 369.82500000000016,
+      "entryNotional": 3768.725,
+      "orders": 57,
+      "submittedQuantity": 1505,
+      "filledQuantity": 102,
+      "fills": 15,
+      "makerFills": 5,
+      "takerFills": 10,
+      "cancellations": 32,
+      "expiredOrders": 4,
+      "fillRate": 0.06777408637873754,
+      "peakPosition": 82,
+      "maxDrawdown": 22,
+      "calls": 128,
+      "historyMessages": 348,
+      "errors": 0,
+      "averageLatencyMs": 2284.582677165354,
+      "promptTokens": 2104680,
+      "cachedPromptTokens": 1970688,
+      "cacheReportedPromptTokens": 2104680,
+      "completionTokens": 61060,
+      "rank": 1
+    },
+    {
+      "id": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "preset": "fw-minimax-strategy",
+      "name": "MiniMax M3 · low + strategy",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/minimax-m3",
+      "intervalMs": 0,
+      "position": -33,
+      "cash": 1559.78,
+      "averageEntry": 47.28484848484848,
+      "realizedPnl": -0.62,
+      "pnl": 191.93,
+      "unrealizedPnl": 192.54999999999984,
+      "entryNotional": 1560.4,
+      "orders": 27,
+      "submittedQuantity": 119,
+      "filledQuantity": 51,
+      "fills": 13,
+      "makerFills": 4,
+      "takerFills": 9,
+      "cancellations": 8,
+      "expiredOrders": 0,
+      "fillRate": 0.42857142857142855,
+      "peakPosition": 33,
+      "maxDrawdown": 36.12,
+      "calls": 180,
+      "historyMessages": 535,
+      "errors": 0,
+      "averageLatencyMs": 1644.1508379888269,
+      "promptTokens": 6291830,
+      "cachedPromptTokens": 6152051,
+      "cacheReportedPromptTokens": 6291830,
+      "completionTokens": 33156,
+      "strategyTools": true,
+      "program": {
+        "versions": 1,
+        "status": "stopped",
+        "actions": 7,
+        "rejected": 0,
+        "makerFills": 4,
+        "makerQuantity": 9,
+        "takerQuantity": 0
+      },
+      "rank": 2
+    },
+    {
+      "id": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "preset": "fw-glm-low",
+      "name": "GLM 5.3 · low",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/glm-5p3",
+      "intervalMs": 0,
+      "position": -15,
+      "cash": 787.48,
+      "averageEntry": 46.43,
+      "realizedPnl": 91.03,
+      "pnl": 165.73,
+      "unrealizedPnl": 74.7,
+      "entryNotional": 696.45,
+      "orders": 41,
+      "submittedQuantity": 634,
+      "filledQuantity": 107,
+      "fills": 23,
+      "makerFills": 16,
+      "takerFills": 7,
+      "cancellations": 24,
+      "expiredOrders": 1,
+      "fillRate": 0.16876971608832808,
+      "peakPosition": 20,
+      "maxDrawdown": 28.475,
+      "calls": 311,
+      "historyMessages": 933,
+      "errors": 1,
+      "averageLatencyMs": 938.4870967741936,
+      "promptTokens": 7042786,
+      "cachedPromptTokens": 6976160,
+      "cacheReportedPromptTokens": 7042786,
+      "completionTokens": 13447,
+      "rank": 3
+    },
+    {
+      "id": "3963786c-0971-45c4-95d3-80886c654798",
+      "preset": "fw-inkling-small",
+      "name": "Inkling 2 Small · low",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/inkling-2-small",
+      "intervalMs": 0,
+      "position": -12,
+      "cash": 583.91,
+      "averageEntry": 47.49583333333333,
+      "realizedPnl": 13.96,
+      "pnl": 86.51,
+      "unrealizedPnl": 72.54999999999997,
+      "entryNotional": 569.95,
+      "orders": 25,
+      "submittedQuantity": 143,
+      "filledQuantity": 32,
+      "fills": 9,
+      "makerFills": 6,
+      "takerFills": 3,
+      "cancellations": 8,
+      "expiredOrders": 4,
+      "fillRate": 0.22377622377622378,
+      "peakPosition": 12,
+      "maxDrawdown": 8.375,
+      "calls": 199,
+      "historyMessages": 517,
+      "errors": 0,
+      "averageLatencyMs": 1493.6515151515152,
+      "promptTokens": 3815921,
+      "cachedPromptTokens": 3551232,
+      "cacheReportedPromptTokens": 3815921,
+      "completionTokens": 38855,
+      "rank": 4
+    },
+    {
+      "id": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "preset": "fw-glm-high-strategy",
+      "name": "GLM 5.3 · high + strategy",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/glm-5p3",
+      "intervalMs": 0,
+      "position": 0,
+      "cash": -70.1,
+      "averageEntry": null,
+      "realizedPnl": -70.09999999999991,
+      "pnl": -70.1,
+      "unrealizedPnl": 0,
+      "entryNotional": 0,
+      "orders": 77,
+      "submittedQuantity": 882,
+      "filledQuantity": 60,
+      "fills": 12,
+      "makerFills": 8,
+      "takerFills": 4,
+      "cancellations": 71,
+      "expiredOrders": 0,
+      "fillRate": 0.06802721088435375,
+      "peakPosition": 30,
+      "maxDrawdown": 91.45,
+      "calls": 65,
+      "historyMessages": 194,
+      "errors": 4,
+      "averageLatencyMs": 4565.578125,
+      "promptTokens": 958374,
+      "cachedPromptTokens": 923472,
+      "cacheReportedPromptTokens": 958374,
+      "completionTokens": 27172,
+      "strategyTools": true,
+      "program": {
+        "versions": 5,
+        "status": "stopped",
+        "actions": 68,
+        "rejected": 0,
+        "makerFills": 8,
+        "makerQuantity": 30,
+        "takerQuantity": 0
+      },
+      "rank": 5
+    },
+    {
+      "id": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "preset": "fw-deepseek-flash",
+      "name": "DeepSeek V4.1 Flash · off",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/deepseek-v4p1-flash-1017",
+      "intervalMs": 0,
+      "position": 31,
+      "cash": -1587.39,
+      "averageEntry": 48.63181818181818,
+      "realizedPnl": -79.80363636363633,
+      "pnl": -302.44,
+      "unrealizedPnl": -222.6363636363636,
+      "entryNotional": 1507.5863636363636,
+      "orders": 42,
+      "submittedQuantity": 806,
+      "filledQuantity": 125,
+      "fills": 21,
+      "makerFills": 8,
+      "takerFills": 13,
+      "cancellations": 23,
+      "expiredOrders": 1,
+      "fillRate": 0.15508684863523572,
+      "peakPosition": 55,
+      "maxDrawdown": 302.5,
+      "calls": 115,
+      "historyMessages": 333,
+      "errors": 5,
+      "averageLatencyMs": 2605.1140350877195,
+      "promptTokens": 3528415,
+      "cachedPromptTokens": 3291836,
+      "cacheReportedPromptTokens": 3528415,
+      "completionTokens": 53375,
+      "rank": 6
+    },
+    {
+      "id": "2e6b4156-3da4-4e38-97b0-f611313eb057",
+      "preset": "fw-glm-high",
+      "name": "GLM 5.3 · high",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/glm-5p3",
+      "intervalMs": 0,
+      "position": 55,
+      "cash": -2746.75,
+      "averageEntry": 49.94090909090909,
+      "realizedPnl": 0,
+      "pnl": -467,
+      "unrealizedPnl": -466.99999999999994,
+      "entryNotional": 2746.75,
+      "orders": 10,
+      "submittedQuantity": 510,
+      "filledQuantity": 55,
+      "fills": 10,
+      "makerFills": 10,
+      "takerFills": 0,
+      "cancellations": 7,
+      "expiredOrders": 1,
+      "fillRate": 0.10784313725490197,
+      "peakPosition": 55,
+      "maxDrawdown": 469.09,
+      "calls": 23,
+      "historyMessages": 65,
+      "errors": 4,
+      "averageLatencyMs": 11721.40909090909,
+      "promptTokens": 111938,
+      "cachedPromptTokens": 95256,
+      "cacheReportedPromptTokens": 111938,
+      "completionTokens": 26275,
+      "rank": 7
+    },
+    {
+      "id": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "preset": "fw-minimax",
+      "name": "MiniMax M3 · low",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/minimax-m3",
+      "intervalMs": 0,
+      "position": 204,
+      "cash": -9351.41,
+      "averageEntry": 45.84313725490196,
+      "realizedPnl": 0.59,
+      "pnl": -895.61,
+      "unrealizedPnl": -896.1999999999994,
+      "entryNotional": 9352,
+      "orders": 28,
+      "submittedQuantity": 275,
+      "filledQuantity": 214,
+      "fills": 41,
+      "makerFills": 41,
+      "takerFills": 0,
+      "cancellations": 6,
+      "expiredOrders": 1,
+      "fillRate": 0.7781818181818182,
+      "peakPosition": 204,
+      "maxDrawdown": 902.36,
+      "calls": 147,
+      "historyMessages": 438,
+      "errors": 3,
+      "averageLatencyMs": 2009.945205479452,
+      "promptTokens": 3045353,
+      "cachedPromptTokens": 2955841,
+      "cacheReportedPromptTokens": 3045353,
+      "completionTokens": 49632,
+      "rank": 8
+    }
+  ],
+  "atlas": {
+    "id": "$atlas",
+    "name": "Atlas",
+    "provider": "external",
+    "intervalMs": 0,
+    "position": -148,
+    "cash": 7055.68,
+    "averageEntry": 47.67351351351352,
+    "realizedPnl": 0,
+    "pnl": 921.08,
+    "unrealizedPnl": 921.0800000000006,
+    "entryNotional": 7055.68,
+    "orders": 147,
+    "submittedQuantity": 438,
+    "filledQuantity": 148,
+    "fills": 52,
+    "makerFills": 0,
+    "takerFills": 52,
+    "cancellations": 0,
+    "expiredOrders": 0,
+    "fillRate": 0.3378995433789954,
+    "peakPosition": 148,
+    "maxDrawdown": 117.39,
+    "calls": 0,
+    "historyMessages": 0,
+    "errors": 0,
+    "averageLatencyMs": 0,
+    "promptTokens": 0,
+    "cachedPromptTokens": null,
+    "cacheReportedPromptTokens": null,
+    "completionTokens": 0,
+    "executionMode": "limit_ioc",
+    "meanIntervalMs": 2000,
+    "commitment": "8b68f4f468a55bf52d41b8474ef67944af49d2d3fa4ab19bfc0fa12e98d8b154",
+    "center": 41.45,
+    "nonce": null,
+    "secret": "1dd1bcbc0959788a766269a1a5ec9d46ff07707fd30af1dd8a257aa9ff553e8c",
+    "ticks": [
+      {
+        "time": 1796011850554,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 40.88,
+        "requestedQuantity": 3,
+        "filledQuantity": 0,
+        "canceledQuantity": 3,
+        "averageFillPrice": null,
+        "bestAvailablePrice": null,
+        "worstAvailablePrice": null,
+        "executions": []
+      },
+      {
+        "time": 1796011853088,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.97,
+        "requestedQuantity": 4,
+        "filledQuantity": 4,
+        "canceledQuantity": 0,
+        "averageFillPrice": 49.5,
+        "bestAvailablePrice": 49.5,
+        "worstAvailablePrice": 40,
+        "executions": [
+          {
+            "price": 49.5,
+            "quantity": 4,
+            "maker": "3963786c-0971-45c4-95d3-80886c654798"
+          }
+        ]
+      },
+      {
+        "time": 1796011858774,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.22,
+        "requestedQuantity": 4,
+        "filledQuantity": 0,
+        "canceledQuantity": 4,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 50.2,
+        "worstAvailablePrice": 60,
+        "executions": []
+      },
+      {
+        "time": 1796011862200,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 45.41,
+        "requestedQuantity": 5,
+        "filledQuantity": 5,
+        "canceledQuantity": 0,
+        "averageFillPrice": 49.85,
+        "bestAvailablePrice": 49.85,
+        "worstAvailablePrice": 40,
+        "executions": [
+          {
+            "price": 49.85,
+            "quantity": 5,
+            "maker": "2e6b4156-3da4-4e38-97b0-f611313eb057"
+          }
+        ]
+      },
+      {
+        "time": 1796011863078,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.17,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 50.1,
+        "worstAvailablePrice": 60,
+        "executions": []
+      },
+      {
+        "time": 1796011863214,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 40.49,
+        "requestedQuantity": 2,
+        "filledQuantity": 2,
+        "canceledQuantity": 0,
+        "averageFillPrice": 49.9,
+        "bestAvailablePrice": 49.9,
+        "worstAvailablePrice": 40,
+        "executions": [
+          {
+            "price": 49.9,
+            "quantity": 2,
+            "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215"
+          }
+        ]
+      },
+      {
+        "time": 1796011865492,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.53,
+        "requestedQuantity": 2,
+        "filledQuantity": 0,
+        "canceledQuantity": 2,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 50.1,
+        "worstAvailablePrice": 53.73,
+        "executions": []
+      },
+      {
+        "time": 1796011867756,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.78,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 50.05,
+        "worstAvailablePrice": 53.73,
+        "executions": []
+      },
+      {
+        "time": 1796011871716,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 39,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 50.01,
+        "worstAvailablePrice": 53.73,
+        "executions": []
+      },
+      {
+        "time": 1796011884109,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 42.16,
+        "requestedQuantity": 4,
+        "filledQuantity": 4,
+        "canceledQuantity": 0,
+        "averageFillPrice": 50,
+        "bestAvailablePrice": 50,
+        "worstAvailablePrice": 45.73,
+        "executions": [
+          {
+            "price": 50,
+            "quantity": 4,
+            "maker": "d64c238b-9d51-4d19-90b8-15e861c644f5"
+          }
+        ]
+      },
+      {
+        "time": 1796011886214,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 45.81,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 50.01,
+        "worstAvailablePrice": 53.8,
+        "executions": []
+      },
+      {
+        "time": 1796011887151,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 45.04,
+        "requestedQuantity": 5,
+        "filledQuantity": 5,
+        "canceledQuantity": 0,
+        "averageFillPrice": 50,
+        "bestAvailablePrice": 50,
+        "worstAvailablePrice": 45.8,
+        "executions": [
+          {
+            "price": 50,
+            "quantity": 5,
+            "maker": "d64c238b-9d51-4d19-90b8-15e861c644f5"
+          }
+        ]
+      },
+      {
+        "time": 1796011887763,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 38.1,
+        "requestedQuantity": 4,
+        "filledQuantity": 4,
+        "canceledQuantity": 0,
+        "averageFillPrice": 50,
+        "bestAvailablePrice": 50,
+        "worstAvailablePrice": 45.85,
+        "executions": [
+          {
+            "price": 50,
+            "quantity": 1,
+            "maker": "d64c238b-9d51-4d19-90b8-15e861c644f5"
+          },
+          {
+            "price": 50,
+            "quantity": 3,
+            "maker": "469d30e3-2e7b-4f22-8132-7686c99969ef"
+          }
+        ]
+      },
+      {
+        "time": 1796011889206,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.2,
+        "requestedQuantity": 4,
+        "filledQuantity": 4,
+        "canceledQuantity": 0,
+        "averageFillPrice": 49.99,
+        "bestAvailablePrice": 49.99,
+        "worstAvailablePrice": 45.88,
+        "executions": [
+          {
+            "price": 49.99,
+            "quantity": 4,
+            "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215"
+          }
+        ]
+      },
+      {
+        "time": 1796011894740,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 42.89,
+        "requestedQuantity": 3,
+        "filledQuantity": 0,
+        "canceledQuantity": 3,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 49.99,
+        "worstAvailablePrice": 53.89,
+        "executions": []
+      },
+      {
+        "time": 1796011896658,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 42,
+        "requestedQuantity": 1,
+        "filledQuantity": 1,
+        "canceledQuantity": 0,
+        "averageFillPrice": 49.97,
+        "bestAvailablePrice": 49.97,
+        "worstAvailablePrice": 45.89,
+        "executions": [
+          {
+            "price": 49.97,
+            "quantity": 1,
+            "maker": "469d30e3-2e7b-4f22-8132-7686c99969ef"
+          }
+        ]
+      },
+      {
+        "time": 1796011900257,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.81,
+        "requestedQuantity": 5,
+        "filledQuantity": 5,
+        "canceledQuantity": 0,
+        "averageFillPrice": 49.95,
+        "bestAvailablePrice": 49.95,
+        "worstAvailablePrice": 45.9,
+        "executions": [
+          {
+            "price": 49.95,
+            "quantity": 5,
+            "maker": "2e6b4156-3da4-4e38-97b0-f611313eb057"
+          }
+        ]
+      },
+      {
+        "time": 1796011900693,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 44.12,
+        "requestedQuantity": 4,
+        "filledQuantity": 0,
+        "canceledQuantity": 4,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 50.01,
+        "worstAvailablePrice": 53.9,
+        "executions": []
+      },
+      {
+        "time": 1796011901420,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.66,
+        "requestedQuantity": 3,
+        "filledQuantity": 0,
+        "canceledQuantity": 3,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 50.01,
+        "worstAvailablePrice": 53.9,
+        "executions": []
+      },
+      {
+        "time": 1796011906632,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.73,
+        "requestedQuantity": 2,
+        "filledQuantity": 0,
+        "canceledQuantity": 2,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 50.01,
+        "worstAvailablePrice": 53.9,
+        "executions": []
+      },
+      {
+        "time": 1796011909770,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 40.21,
+        "requestedQuantity": 1,
+        "filledQuantity": 1,
+        "canceledQuantity": 0,
+        "averageFillPrice": 49.95,
+        "bestAvailablePrice": 49.95,
+        "worstAvailablePrice": 45.9,
+        "executions": [
+          {
+            "price": 49.95,
+            "quantity": 1,
+            "maker": "2e6b4156-3da4-4e38-97b0-f611313eb057"
+          }
+        ]
+      },
+      {
+        "time": 1796011909818,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 39.97,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 50.01,
+        "worstAvailablePrice": 53.9,
+        "executions": []
+      },
+      {
+        "time": 1796011910059,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.38,
+        "requestedQuantity": 3,
+        "filledQuantity": 0,
+        "canceledQuantity": 3,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 50.01,
+        "worstAvailablePrice": 53.9,
+        "executions": []
+      },
+      {
+        "time": 1796011913099,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 45.45,
+        "requestedQuantity": 4,
+        "filledQuantity": 0,
+        "canceledQuantity": 4,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 50.01,
+        "worstAvailablePrice": 53.91,
+        "executions": []
+      },
+      {
+        "time": 1796011913854,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 43.91,
+        "requestedQuantity": 5,
+        "filledQuantity": 5,
+        "canceledQuantity": 0,
+        "averageFillPrice": 49.95,
+        "bestAvailablePrice": 49.95,
+        "worstAvailablePrice": 45.91,
+        "executions": [
+          {
+            "price": 49.95,
+            "quantity": 5,
+            "maker": "2e6b4156-3da4-4e38-97b0-f611313eb057"
+          }
+        ]
+      },
+      {
+        "time": 1796011914074,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 42.38,
+        "requestedQuantity": 2,
+        "filledQuantity": 0,
+        "canceledQuantity": 2,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 50.01,
+        "worstAvailablePrice": 53.91,
+        "executions": []
+      },
+      {
+        "time": 1796011915070,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.76,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 50.01,
+        "worstAvailablePrice": 53.91,
+        "executions": []
+      },
+      {
+        "time": 1796011916234,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 45.93,
+        "requestedQuantity": 3,
+        "filledQuantity": 3,
+        "canceledQuantity": 0,
+        "averageFillPrice": 49.95,
+        "bestAvailablePrice": 49.95,
+        "worstAvailablePrice": 45.91,
+        "executions": [
+          {
+            "price": 49.95,
+            "quantity": 3,
+            "maker": "2e6b4156-3da4-4e38-97b0-f611313eb057"
+          }
+        ]
+      },
+      {
+        "time": 1796011916888,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.69,
+        "requestedQuantity": 4,
+        "filledQuantity": 0,
+        "canceledQuantity": 4,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 50.01,
+        "worstAvailablePrice": 53.91,
+        "executions": []
+      },
+      {
+        "time": 1796011925420,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 42.33,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 49.98,
+        "worstAvailablePrice": 53.91,
+        "executions": []
+      },
+      {
+        "time": 1796011926381,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 39.73,
+        "requestedQuantity": 2,
+        "filledQuantity": 2,
+        "canceledQuantity": 0,
+        "averageFillPrice": 49.9,
+        "bestAvailablePrice": 49.9,
+        "worstAvailablePrice": 45.91,
+        "executions": [
+          {
+            "price": 49.9,
+            "quantity": 2,
+            "maker": "40d3e508-e7da-423f-a108-8659fbfeb687"
+          }
+        ]
+      },
+      {
+        "time": 1796011927410,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 42.77,
+        "requestedQuantity": 3,
+        "filledQuantity": 3,
+        "canceledQuantity": 0,
+        "averageFillPrice": 49.9,
+        "bestAvailablePrice": 49.9,
+        "worstAvailablePrice": 45.91,
+        "executions": [
+          {
+            "price": 49.9,
+            "quantity": 3,
+            "maker": "40d3e508-e7da-423f-a108-8659fbfeb687"
+          }
+        ]
+      },
+      {
+        "time": 1796011927440,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.04,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 49.98,
+        "worstAvailablePrice": 53.91,
+        "executions": []
+      },
+      {
+        "time": 1796011928689,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.22,
+        "requestedQuantity": 4,
+        "filledQuantity": 4,
+        "canceledQuantity": 0,
+        "averageFillPrice": 47,
+        "bestAvailablePrice": 48.5,
+        "worstAvailablePrice": 45.91,
+        "executions": [
+          {
+            "price": 48.5,
+            "quantity": 1,
+            "maker": "3963786c-0971-45c4-95d3-80886c654798"
+          },
+          {
+            "price": 46.5,
+            "quantity": 3,
+            "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215"
+          }
+        ]
+      },
+      {
+        "time": 1796011930634,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 40.55,
+        "requestedQuantity": 4,
+        "filledQuantity": 4,
+        "canceledQuantity": 0,
+        "averageFillPrice": 49.85,
+        "bestAvailablePrice": 49.85,
+        "worstAvailablePrice": 45.69,
+        "executions": [
+          {
+            "price": 49.85,
+            "quantity": 4,
+            "maker": "d64c238b-9d51-4d19-90b8-15e861c644f5"
+          }
+        ]
+      },
+      {
+        "time": 1796011932109,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.23,
+        "requestedQuantity": 4,
+        "filledQuantity": 4,
+        "canceledQuantity": 0,
+        "averageFillPrice": 49.85,
+        "bestAvailablePrice": 49.85,
+        "worstAvailablePrice": 45.7,
+        "executions": [
+          {
+            "price": 49.85,
+            "quantity": 4,
+            "maker": "d64c238b-9d51-4d19-90b8-15e861c644f5"
+          }
+        ]
+      },
+      {
+        "time": 1796011932679,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.76,
+        "requestedQuantity": 4,
+        "filledQuantity": 4,
+        "canceledQuantity": 0,
+        "averageFillPrice": 49.175,
+        "bestAvailablePrice": 49.85,
+        "worstAvailablePrice": 45.71,
+        "executions": [
+          {
+            "price": 49.85,
+            "quantity": 2,
+            "maker": "d64c238b-9d51-4d19-90b8-15e861c644f5"
+          },
+          {
+            "price": 48.5,
+            "quantity": 2,
+            "maker": "cbcac217-b9e7-4999-a263-09870f51948b"
+          }
+        ]
+      },
+      {
+        "time": 1796011933675,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.04,
+        "requestedQuantity": 3,
+        "filledQuantity": 0,
+        "canceledQuantity": 3,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 49.98,
+        "worstAvailablePrice": 53.68,
+        "executions": []
+      },
+      {
+        "time": 1796011933756,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 43.01,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 49.98,
+        "worstAvailablePrice": 53.68,
+        "executions": []
+      },
+      {
+        "time": 1796011934368,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.64,
+        "requestedQuantity": 2,
+        "filledQuantity": 0,
+        "canceledQuantity": 2,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 49.98,
+        "worstAvailablePrice": 53.68,
+        "executions": []
+      },
+      {
+        "time": 1796011937090,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 42.44,
+        "requestedQuantity": 3,
+        "filledQuantity": 0,
+        "canceledQuantity": 3,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 49.98,
+        "worstAvailablePrice": 53.68,
+        "executions": []
+      },
+      {
+        "time": 1796011939859,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 42.62,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 49.85,
+        "worstAvailablePrice": 53.68,
+        "executions": []
+      },
+      {
+        "time": 1796011943370,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 42.34,
+        "requestedQuantity": 3,
+        "filledQuantity": 0,
+        "canceledQuantity": 3,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 49.85,
+        "worstAvailablePrice": 53.68,
+        "executions": []
+      },
+      {
+        "time": 1796011943589,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 42.21,
+        "requestedQuantity": 4,
+        "filledQuantity": 4,
+        "canceledQuantity": 0,
+        "averageFillPrice": 47.25,
+        "bestAvailablePrice": 47.5,
+        "worstAvailablePrice": 45.68,
+        "executions": [
+          {
+            "price": 47.5,
+            "quantity": 3,
+            "maker": "3963786c-0971-45c4-95d3-80886c654798"
+          },
+          {
+            "price": 46.5,
+            "quantity": 1,
+            "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215"
+          }
+        ]
+      },
+      {
+        "time": 1796011944523,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 42.47,
+        "requestedQuantity": 1,
+        "filledQuantity": 1,
+        "canceledQuantity": 0,
+        "averageFillPrice": 46.5,
+        "bestAvailablePrice": 46.5,
+        "worstAvailablePrice": 45.53,
+        "executions": [
+          {
+            "price": 46.5,
+            "quantity": 1,
+            "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215"
+          }
+        ]
+      },
+      {
+        "time": 1796011945363,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 42.21,
+        "requestedQuantity": 5,
+        "filledQuantity": 5,
+        "canceledQuantity": 0,
+        "averageFillPrice": 46.5,
+        "bestAvailablePrice": 46.5,
+        "worstAvailablePrice": 45.49,
+        "executions": [
+          {
+            "price": 46.5,
+            "quantity": 5,
+            "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215"
+          }
+        ]
+      },
+      {
+        "time": 1796011951364,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 42,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 49.85,
+        "worstAvailablePrice": 50.29,
+        "executions": []
+      },
+      {
+        "time": 1796011953430,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 40.75,
+        "requestedQuantity": 2,
+        "filledQuantity": 2,
+        "canceledQuantity": 0,
+        "averageFillPrice": 48.29,
+        "bestAvailablePrice": 48.29,
+        "worstAvailablePrice": 46.5,
+        "executions": [
+          {
+            "price": 48.29,
+            "quantity": 2,
+            "maker": "615617a3-a95a-4cb3-b021-2f07b92655c1"
+          }
+        ]
+      },
+      {
+        "time": 1796011955392,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 43.26,
+        "requestedQuantity": 3,
+        "filledQuantity": 0,
+        "canceledQuantity": 3,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 49.85,
+        "worstAvailablePrice": 50.1,
+        "executions": []
+      },
+      {
+        "time": 1796011955870,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 42.29,
+        "requestedQuantity": 1,
+        "filledQuantity": 1,
+        "canceledQuantity": 0,
+        "averageFillPrice": 48.3,
+        "bestAvailablePrice": 48.3,
+        "worstAvailablePrice": 48.05,
+        "executions": [
+          {
+            "price": 48.3,
+            "quantity": 1,
+            "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215"
+          }
+        ]
+      },
+      {
+        "time": 1796011958887,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 39.34,
+        "requestedQuantity": 1,
+        "filledQuantity": 1,
+        "canceledQuantity": 0,
+        "averageFillPrice": 48.3,
+        "bestAvailablePrice": 48.3,
+        "worstAvailablePrice": 48.04,
+        "executions": [
+          {
+            "price": 48.3,
+            "quantity": 1,
+            "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215"
+          }
+        ]
+      },
+      {
+        "time": 1796011959535,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.26,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 49.85,
+        "worstAvailablePrice": 50.1,
+        "executions": []
+      },
+      {
+        "time": 1796011960185,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 42.73,
+        "requestedQuantity": 3,
+        "filledQuantity": 3,
+        "canceledQuantity": 0,
+        "averageFillPrice": 48.3,
+        "bestAvailablePrice": 48.3,
+        "worstAvailablePrice": 48.03,
+        "executions": [
+          {
+            "price": 48.3,
+            "quantity": 3,
+            "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215"
+          }
+        ]
+      },
+      {
+        "time": 1796011961472,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 38.91,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 49.85,
+        "worstAvailablePrice": 50.1,
+        "executions": []
+      },
+      {
+        "time": 1796011961843,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.92,
+        "requestedQuantity": 2,
+        "filledQuantity": 0,
+        "canceledQuantity": 2,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 49.85,
+        "worstAvailablePrice": 50.1,
+        "executions": []
+      },
+      {
+        "time": 1796011961865,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 42.79,
+        "requestedQuantity": 2,
+        "filledQuantity": 2,
+        "canceledQuantity": 0,
+        "averageFillPrice": 48.3,
+        "bestAvailablePrice": 48.3,
+        "worstAvailablePrice": 47.99,
+        "executions": [
+          {
+            "price": 48.3,
+            "quantity": 2,
+            "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215"
+          }
+        ]
+      },
+      {
+        "time": 1796011965634,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 45.22,
+        "requestedQuantity": 2,
+        "filledQuantity": 0,
+        "canceledQuantity": 2,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 49.5,
+        "worstAvailablePrice": 50.1,
+        "executions": []
+      },
+      {
+        "time": 1796011965827,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 42.32,
+        "requestedQuantity": 3,
+        "filledQuantity": 3,
+        "canceledQuantity": 0,
+        "averageFillPrice": 47.97,
+        "bestAvailablePrice": 47.97,
+        "worstAvailablePrice": 47.97,
+        "executions": [
+          {
+            "price": 47.97,
+            "quantity": 3,
+            "maker": "615617a3-a95a-4cb3-b021-2f07b92655c1"
+          }
+        ]
+      },
+      {
+        "time": 1796011967323,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 43.05,
+        "requestedQuantity": 2,
+        "filledQuantity": 0,
+        "canceledQuantity": 2,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 49.5,
+        "worstAvailablePrice": 50.1,
+        "executions": []
+      },
+      {
+        "time": 1796011967505,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 37.54,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 49.5,
+        "worstAvailablePrice": 50.1,
+        "executions": []
+      },
+      {
+        "time": 1796011969560,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 40.45,
+        "requestedQuantity": 4,
+        "filledQuantity": 4,
+        "canceledQuantity": 0,
+        "averageFillPrice": 47.69,
+        "bestAvailablePrice": 47.69,
+        "worstAvailablePrice": 47.69,
+        "executions": [
+          {
+            "price": 47.69,
+            "quantity": 4,
+            "maker": "615617a3-a95a-4cb3-b021-2f07b92655c1"
+          }
+        ]
+      },
+      {
+        "time": 1796011971770,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.95,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 49.35,
+        "worstAvailablePrice": 50.1,
+        "executions": []
+      },
+      {
+        "time": 1796011977362,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 42.6,
+        "requestedQuantity": 4,
+        "filledQuantity": 0,
+        "canceledQuantity": 4,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 48.49,
+        "worstAvailablePrice": 50.1,
+        "executions": []
+      },
+      {
+        "time": 1796011977363,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 38.64,
+        "requestedQuantity": 5,
+        "filledQuantity": 1,
+        "canceledQuantity": 4,
+        "averageFillPrice": 47.2,
+        "bestAvailablePrice": 47.2,
+        "worstAvailablePrice": 47.2,
+        "executions": [
+          {
+            "price": 47.2,
+            "quantity": 1,
+            "maker": "615617a3-a95a-4cb3-b021-2f07b92655c1"
+          }
+        ]
+      },
+      {
+        "time": 1796011978136,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.38,
+        "requestedQuantity": 3,
+        "filledQuantity": 0,
+        "canceledQuantity": 3,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 48.49,
+        "worstAvailablePrice": 50.1,
+        "executions": []
+      },
+      {
+        "time": 1796011979206,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.01,
+        "requestedQuantity": 3,
+        "filledQuantity": 0,
+        "canceledQuantity": 3,
+        "averageFillPrice": null,
+        "bestAvailablePrice": null,
+        "worstAvailablePrice": null,
+        "executions": []
+      },
+      {
+        "time": 1796011980657,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 40.3,
+        "requestedQuantity": 3,
+        "filledQuantity": 0,
+        "canceledQuantity": 3,
+        "averageFillPrice": null,
+        "bestAvailablePrice": null,
+        "worstAvailablePrice": null,
+        "executions": []
+      },
+      {
+        "time": 1796011981450,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.26,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": null,
+        "worstAvailablePrice": null,
+        "executions": []
+      },
+      {
+        "time": 1796011986899,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 42.09,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 48.49,
+        "worstAvailablePrice": 50.1,
+        "executions": []
+      },
+      {
+        "time": 1796011987419,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 39.19,
+        "requestedQuantity": 4,
+        "filledQuantity": 0,
+        "canceledQuantity": 4,
+        "averageFillPrice": null,
+        "bestAvailablePrice": null,
+        "worstAvailablePrice": null,
+        "executions": []
+      },
+      {
+        "time": 1796011989698,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.5,
+        "requestedQuantity": 3,
+        "filledQuantity": 0,
+        "canceledQuantity": 3,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 48.49,
+        "worstAvailablePrice": 50.1,
+        "executions": []
+      },
+      {
+        "time": 1796011989722,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 44.89,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": null,
+        "worstAvailablePrice": null,
+        "executions": []
+      },
+      {
+        "time": 1796011991615,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 39.5,
+        "requestedQuantity": 4,
+        "filledQuantity": 0,
+        "canceledQuantity": 4,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 48.49,
+        "worstAvailablePrice": 50.1,
+        "executions": []
+      },
+      {
+        "time": 1796011992958,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 42.26,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 48.49,
+        "worstAvailablePrice": 50.1,
+        "executions": []
+      },
+      {
+        "time": 1796011994355,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.12,
+        "requestedQuantity": 3,
+        "filledQuantity": 0,
+        "canceledQuantity": 3,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 48.49,
+        "worstAvailablePrice": 50.1,
+        "executions": []
+      },
+      {
+        "time": 1796011997713,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.83,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 47,
+        "worstAvailablePrice": 50.1,
+        "executions": []
+      },
+      {
+        "time": 1796011999466,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.09,
+        "requestedQuantity": 1,
+        "filledQuantity": 1,
+        "canceledQuantity": 0,
+        "averageFillPrice": 45.5,
+        "bestAvailablePrice": 45.5,
+        "worstAvailablePrice": 45.5,
+        "executions": [
+          {
+            "price": 45.5,
+            "quantity": 1,
+            "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215"
+          }
+        ]
+      },
+      {
+        "time": 1796012000435,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.35,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 47,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012001664,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 42.01,
+        "requestedQuantity": 4,
+        "filledQuantity": 0,
+        "canceledQuantity": 4,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 47,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012003517,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.05,
+        "requestedQuantity": 2,
+        "filledQuantity": 0,
+        "canceledQuantity": 2,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 47,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012005790,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 38.47,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": null,
+        "worstAvailablePrice": null,
+        "executions": []
+      },
+      {
+        "time": 1796012006369,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 45.09,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": null,
+        "worstAvailablePrice": null,
+        "executions": []
+      },
+      {
+        "time": 1796012007965,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 42.37,
+        "requestedQuantity": 4,
+        "filledQuantity": 0,
+        "canceledQuantity": 4,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 46.99,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012008590,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 39.72,
+        "requestedQuantity": 3,
+        "filledQuantity": 0,
+        "canceledQuantity": 3,
+        "averageFillPrice": null,
+        "bestAvailablePrice": null,
+        "worstAvailablePrice": null,
+        "executions": []
+      },
+      {
+        "time": 1796012010042,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.14,
+        "requestedQuantity": 2,
+        "filledQuantity": 0,
+        "canceledQuantity": 2,
+        "averageFillPrice": null,
+        "bestAvailablePrice": null,
+        "worstAvailablePrice": null,
+        "executions": []
+      },
+      {
+        "time": 1796012010071,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 38.31,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 46.99,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012011692,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.5,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 46.99,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012026063,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 38.84,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 46.49,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012027927,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.36,
+        "requestedQuantity": 4,
+        "filledQuantity": 0,
+        "canceledQuantity": 4,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 46.49,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012028156,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 44.34,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 46.49,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012029500,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 42.58,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 46.49,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012035735,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 40.64,
+        "requestedQuantity": 1,
+        "filledQuantity": 1,
+        "canceledQuantity": 0,
+        "averageFillPrice": 45.5,
+        "bestAvailablePrice": 45.5,
+        "worstAvailablePrice": 45.5,
+        "executions": [
+          {
+            "price": 45.5,
+            "quantity": 1,
+            "maker": "cbcac217-b9e7-4999-a263-09870f51948b"
+          }
+        ]
+      },
+      {
+        "time": 1796012039332,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 43.21,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.99,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012039464,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.84,
+        "requestedQuantity": 4,
+        "filledQuantity": 0,
+        "canceledQuantity": 4,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.99,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012039834,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 42.36,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.99,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012040856,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.11,
+        "requestedQuantity": 3,
+        "filledQuantity": 3,
+        "canceledQuantity": 0,
+        "averageFillPrice": 45.5,
+        "bestAvailablePrice": 45.5,
+        "worstAvailablePrice": 45.5,
+        "executions": [
+          {
+            "price": 45.5,
+            "quantity": 3,
+            "maker": "cbcac217-b9e7-4999-a263-09870f51948b"
+          }
+        ]
+      },
+      {
+        "time": 1796012043179,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.6,
+        "requestedQuantity": 3,
+        "filledQuantity": 0,
+        "canceledQuantity": 3,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.99,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012044568,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.56,
+        "requestedQuantity": 3,
+        "filledQuantity": 0,
+        "canceledQuantity": 3,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.99,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012045123,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.88,
+        "requestedQuantity": 4,
+        "filledQuantity": 4,
+        "canceledQuantity": 0,
+        "averageFillPrice": 45.5,
+        "bestAvailablePrice": 45.5,
+        "worstAvailablePrice": 45.5,
+        "executions": [
+          {
+            "price": 45.5,
+            "quantity": 4,
+            "maker": "cbcac217-b9e7-4999-a263-09870f51948b"
+          }
+        ]
+      },
+      {
+        "time": 1796012045811,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 43.2,
+        "requestedQuantity": 3,
+        "filledQuantity": 3,
+        "canceledQuantity": 0,
+        "averageFillPrice": 45.5,
+        "bestAvailablePrice": 45.5,
+        "worstAvailablePrice": 45.5,
+        "executions": [
+          {
+            "price": 45.5,
+            "quantity": 3,
+            "maker": "cbcac217-b9e7-4999-a263-09870f51948b"
+          }
+        ]
+      },
+      {
+        "time": 1796012048624,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.29,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": null,
+        "worstAvailablePrice": null,
+        "executions": []
+      },
+      {
+        "time": 1796012052669,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 40.74,
+        "requestedQuantity": 3,
+        "filledQuantity": 3,
+        "canceledQuantity": 0,
+        "averageFillPrice": 45.5,
+        "bestAvailablePrice": 45.5,
+        "worstAvailablePrice": 45.5,
+        "executions": [
+          {
+            "price": 45.5,
+            "quantity": 3,
+            "maker": "cbcac217-b9e7-4999-a263-09870f51948b"
+          }
+        ]
+      },
+      {
+        "time": 1796012053767,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.77,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.99,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012055660,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 43.87,
+        "requestedQuantity": 2,
+        "filledQuantity": 2,
+        "canceledQuantity": 0,
+        "averageFillPrice": 45.5,
+        "bestAvailablePrice": 45.5,
+        "worstAvailablePrice": 45.5,
+        "executions": [
+          {
+            "price": 45.5,
+            "quantity": 2,
+            "maker": "cbcac217-b9e7-4999-a263-09870f51948b"
+          }
+        ]
+      },
+      {
+        "time": 1796012056632,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 42.82,
+        "requestedQuantity": 2,
+        "filledQuantity": 0,
+        "canceledQuantity": 2,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.99,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012058359,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.39,
+        "requestedQuantity": 3,
+        "filledQuantity": 0,
+        "canceledQuantity": 3,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.99,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012064785,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 39.42,
+        "requestedQuantity": 4,
+        "filledQuantity": 4,
+        "canceledQuantity": 0,
+        "averageFillPrice": 45.5,
+        "bestAvailablePrice": 45.5,
+        "worstAvailablePrice": 45.5,
+        "executions": [
+          {
+            "price": 45.5,
+            "quantity": 4,
+            "maker": "cbcac217-b9e7-4999-a263-09870f51948b"
+          }
+        ]
+      },
+      {
+        "time": 1796012066184,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 42.14,
+        "requestedQuantity": 3,
+        "filledQuantity": 3,
+        "canceledQuantity": 0,
+        "averageFillPrice": 45.5,
+        "bestAvailablePrice": 45.5,
+        "worstAvailablePrice": 45.5,
+        "executions": [
+          {
+            "price": 45.5,
+            "quantity": 3,
+            "maker": "cbcac217-b9e7-4999-a263-09870f51948b"
+          }
+        ]
+      },
+      {
+        "time": 1796012069698,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.54,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.54,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012070344,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 37.71,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.54,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012073729,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.81,
+        "requestedQuantity": 2,
+        "filledQuantity": 0,
+        "canceledQuantity": 2,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.54,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012075171,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 42.13,
+        "requestedQuantity": 5,
+        "filledQuantity": 5,
+        "canceledQuantity": 0,
+        "averageFillPrice": 45.5,
+        "bestAvailablePrice": 45.5,
+        "worstAvailablePrice": 45.5,
+        "executions": [
+          {
+            "price": 45.5,
+            "quantity": 5,
+            "maker": "cbcac217-b9e7-4999-a263-09870f51948b"
+          }
+        ]
+      },
+      {
+        "time": 1796012078367,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.72,
+        "requestedQuantity": 4,
+        "filledQuantity": 0,
+        "canceledQuantity": 4,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.54,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012079817,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.72,
+        "requestedQuantity": 2,
+        "filledQuantity": 0,
+        "canceledQuantity": 2,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.54,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012081984,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.81,
+        "requestedQuantity": 4,
+        "filledQuantity": 0,
+        "canceledQuantity": 4,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.54,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012082679,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 45.12,
+        "requestedQuantity": 2,
+        "filledQuantity": 0,
+        "canceledQuantity": 2,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.54,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012082834,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 42.12,
+        "requestedQuantity": 2,
+        "filledQuantity": 0,
+        "canceledQuantity": 2,
+        "averageFillPrice": null,
+        "bestAvailablePrice": null,
+        "worstAvailablePrice": null,
+        "executions": []
+      },
+      {
+        "time": 1796012083066,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.01,
+        "requestedQuantity": 4,
+        "filledQuantity": 0,
+        "canceledQuantity": 4,
+        "averageFillPrice": null,
+        "bestAvailablePrice": null,
+        "worstAvailablePrice": null,
+        "executions": []
+      },
+      {
+        "time": 1796012086232,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 39.8,
+        "requestedQuantity": 3,
+        "filledQuantity": 3,
+        "canceledQuantity": 0,
+        "averageFillPrice": 45.5,
+        "bestAvailablePrice": 45.5,
+        "worstAvailablePrice": 45.5,
+        "executions": [
+          {
+            "price": 45.5,
+            "quantity": 3,
+            "maker": "cbcac217-b9e7-4999-a263-09870f51948b"
+          }
+        ]
+      },
+      {
+        "time": 1796012088618,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 40.95,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": null,
+        "worstAvailablePrice": null,
+        "executions": []
+      },
+      {
+        "time": 1796012089541,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 43.04,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.54,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012090077,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.96,
+        "requestedQuantity": 3,
+        "filledQuantity": 0,
+        "canceledQuantity": 3,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.54,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012094192,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 42.84,
+        "requestedQuantity": 2,
+        "filledQuantity": 0,
+        "canceledQuantity": 2,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.54,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012094595,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.77,
+        "requestedQuantity": 4,
+        "filledQuantity": 4,
+        "canceledQuantity": 0,
+        "averageFillPrice": 45.5,
+        "bestAvailablePrice": 45.5,
+        "worstAvailablePrice": 45.5,
+        "executions": [
+          {
+            "price": 45.5,
+            "quantity": 4,
+            "maker": "cbcac217-b9e7-4999-a263-09870f51948b"
+          }
+        ]
+      },
+      {
+        "time": 1796012095118,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.25,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.54,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012097280,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 44.07,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.55,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012098212,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.69,
+        "requestedQuantity": 4,
+        "filledQuantity": 4,
+        "canceledQuantity": 0,
+        "averageFillPrice": 45.5,
+        "bestAvailablePrice": 45.5,
+        "worstAvailablePrice": 45.5,
+        "executions": [
+          {
+            "price": 45.5,
+            "quantity": 4,
+            "maker": "cbcac217-b9e7-4999-a263-09870f51948b"
+          }
+        ]
+      },
+      {
+        "time": 1796012100121,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 39.26,
+        "requestedQuantity": 5,
+        "filledQuantity": 5,
+        "canceledQuantity": 0,
+        "averageFillPrice": 45.5,
+        "bestAvailablePrice": 45.5,
+        "worstAvailablePrice": 45.5,
+        "executions": [
+          {
+            "price": 45.5,
+            "quantity": 5,
+            "maker": "cbcac217-b9e7-4999-a263-09870f51948b"
+          }
+        ]
+      },
+      {
+        "time": 1796012100418,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 39.4,
+        "requestedQuantity": 1,
+        "filledQuantity": 1,
+        "canceledQuantity": 0,
+        "averageFillPrice": 45.5,
+        "bestAvailablePrice": 45.5,
+        "worstAvailablePrice": 45.5,
+        "executions": [
+          {
+            "price": 45.5,
+            "quantity": 1,
+            "maker": "cbcac217-b9e7-4999-a263-09870f51948b"
+          }
+        ]
+      },
+      {
+        "time": 1796012101870,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 43.97,
+        "requestedQuantity": 2,
+        "filledQuantity": 0,
+        "canceledQuantity": 2,
+        "averageFillPrice": null,
+        "bestAvailablePrice": null,
+        "worstAvailablePrice": null,
+        "executions": []
+      },
+      {
+        "time": 1796012111832,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 39.25,
+        "requestedQuantity": 3,
+        "filledQuantity": 0,
+        "canceledQuantity": 3,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.42,
+        "worstAvailablePrice": 50.05,
+        "executions": []
+      },
+      {
+        "time": 1796012113810,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.5,
+        "requestedQuantity": 4,
+        "filledQuantity": 0,
+        "canceledQuantity": 4,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.42,
+        "worstAvailablePrice": 49.8,
+        "executions": []
+      },
+      {
+        "time": 1796012114201,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.67,
+        "requestedQuantity": 2,
+        "filledQuantity": 0,
+        "canceledQuantity": 2,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.42,
+        "worstAvailablePrice": 49.8,
+        "executions": []
+      },
+      {
+        "time": 1796012115709,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 43.38,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.41,
+        "worstAvailablePrice": 49.8,
+        "executions": []
+      },
+      {
+        "time": 1796012116030,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 42.04,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.4,
+        "worstAvailablePrice": 49.8,
+        "executions": []
+      },
+      {
+        "time": 1796012122356,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.97,
+        "requestedQuantity": 3,
+        "filledQuantity": 3,
+        "canceledQuantity": 0,
+        "averageFillPrice": 45.35,
+        "bestAvailablePrice": 45.35,
+        "worstAvailablePrice": 45.35,
+        "executions": [
+          {
+            "price": 45.35,
+            "quantity": 3,
+            "maker": "cbcac217-b9e7-4999-a263-09870f51948b"
+          }
+        ]
+      },
+      {
+        "time": 1796012124865,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 42.29,
+        "requestedQuantity": 4,
+        "filledQuantity": 2,
+        "canceledQuantity": 2,
+        "averageFillPrice": 45.35,
+        "bestAvailablePrice": 45.35,
+        "worstAvailablePrice": 45.35,
+        "executions": [
+          {
+            "price": 45.35,
+            "quantity": 2,
+            "maker": "cbcac217-b9e7-4999-a263-09870f51948b"
+          }
+        ]
+      },
+      {
+        "time": 1796012129562,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.73,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.39,
+        "worstAvailablePrice": 49.8,
+        "executions": []
+      },
+      {
+        "time": 1796012129563,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.76,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.39,
+        "worstAvailablePrice": 49.8,
+        "executions": []
+      },
+      {
+        "time": 1796012130325,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.71,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.39,
+        "worstAvailablePrice": 49.8,
+        "executions": []
+      },
+      {
+        "time": 1796012133759,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.92,
+        "requestedQuantity": 2,
+        "filledQuantity": 0,
+        "canceledQuantity": 2,
+        "averageFillPrice": null,
+        "bestAvailablePrice": null,
+        "worstAvailablePrice": null,
+        "executions": []
+      },
+      {
+        "time": 1796012135848,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.02,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": null,
+        "worstAvailablePrice": null,
+        "executions": []
+      },
+      {
+        "time": 1796012145097,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 39.9,
+        "requestedQuantity": 1,
+        "filledQuantity": 0,
+        "canceledQuantity": 1,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.39,
+        "worstAvailablePrice": 49.8,
+        "executions": []
+      },
+      {
+        "time": 1796012145713,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 40.32,
+        "requestedQuantity": 2,
+        "filledQuantity": 2,
+        "canceledQuantity": 0,
+        "averageFillPrice": 45.35,
+        "bestAvailablePrice": 45.35,
+        "worstAvailablePrice": 45.35,
+        "executions": [
+          {
+            "price": 45.35,
+            "quantity": 2,
+            "maker": "cbcac217-b9e7-4999-a263-09870f51948b"
+          }
+        ]
+      },
+      {
+        "time": 1796012145795,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 41.71,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.39,
+        "worstAvailablePrice": 49.8,
+        "executions": []
+      },
+      {
+        "time": 1796012147141,
+        "side": "sell",
+        "selection": "best",
+        "limitPrice": 41.62,
+        "requestedQuantity": 4,
+        "filledQuantity": 4,
+        "canceledQuantity": 0,
+        "averageFillPrice": 45.35,
+        "bestAvailablePrice": 45.35,
+        "worstAvailablePrice": 45.35,
+        "executions": [
+          {
+            "price": 45.35,
+            "quantity": 4,
+            "maker": "cbcac217-b9e7-4999-a263-09870f51948b"
+          }
+        ]
+      },
+      {
+        "time": 1796012148439,
+        "side": "buy",
+        "selection": "best",
+        "limitPrice": 40.51,
+        "requestedQuantity": 5,
+        "filledQuantity": 0,
+        "canceledQuantity": 5,
+        "averageFillPrice": null,
+        "bestAvailablePrice": 45.39,
+        "worstAvailablePrice": 49.8,
+        "executions": []
+      }
+    ],
+    "attempts": 147,
+    "maxAttempts": 147
+  },
+  "fills": [
+    {
+      "id": 2167,
+      "time": 1796012149249,
+      "price": 45.35,
+      "quantity": 4,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "DeepSeek V4.1 Flash · off"
+    },
+    {
+      "id": 2147,
+      "time": 1796012147141,
+      "price": 45.35,
+      "quantity": 4,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 2137,
+      "time": 1796012145713,
+      "price": 45.35,
+      "quantity": 2,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 2103,
+      "time": 1796012141067,
+      "price": 45.35,
+      "quantity": 10,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "DeepSeek V4.1 Flash · off"
+    },
+    {
+      "id": 2062,
+      "time": 1796012135679,
+      "price": 45.35,
+      "quantity": 10,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Muse Spark Open · medium"
+    },
+    {
+      "id": 2039,
+      "time": 1796012133003,
+      "price": 45.35,
+      "quantity": 10,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "DeepSeek V4.1 Flash · off"
+    },
+    {
+      "id": 1996,
+      "time": 1796012127709,
+      "price": 45.35,
+      "quantity": 10,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Muse Spark Open · medium"
+    },
+    {
+      "id": 1973,
+      "time": 1796012124865,
+      "price": 45.35,
+      "quantity": 2,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 1960,
+      "time": 1796012122356,
+      "price": 45.35,
+      "quantity": 3,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 1942,
+      "time": 1796012120715,
+      "price": 45.35,
+      "quantity": 5,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "GLM 5.3 · high + strategy"
+    },
+    {
+      "id": 1895,
+      "time": 1796012115792,
+      "price": 45.4,
+      "quantity": 10,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "GLM 5.3 · low"
+    },
+    {
+      "id": 1868,
+      "time": 1796012113112,
+      "price": 45.4,
+      "quantity": 10,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "GLM 5.3 · high + strategy"
+    },
+    {
+      "id": 1797,
+      "time": 1796012102412,
+      "price": 45.5,
+      "quantity": 10,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "GLM 5.3 · high + strategy"
+    },
+    {
+      "id": 1779,
+      "time": 1796012100418,
+      "price": 45.5,
+      "quantity": 1,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 1775,
+      "time": 1796012100121,
+      "price": 45.5,
+      "quantity": 5,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 1764,
+      "time": 1796012098212,
+      "price": 45.5,
+      "quantity": 4,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 1743,
+      "time": 1796012095829,
+      "price": 45.5,
+      "quantity": 6,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Muse Spark Open · medium"
+    },
+    {
+      "id": 1732,
+      "time": 1796012094595,
+      "price": 45.5,
+      "quantity": 4,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 1691,
+      "time": 1796012087073,
+      "price": 45.5,
+      "quantity": 7,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Muse Spark Open · medium"
+    },
+    {
+      "id": 1685,
+      "time": 1796012086232,
+      "price": 45.5,
+      "quantity": 3,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 1662,
+      "time": 1796012082369,
+      "price": 45.5,
+      "quantity": 5,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "3963786c-0971-45c4-95d3-80886c654798",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Inkling 2 Small · low"
+    },
+    {
+      "id": 1621,
+      "time": 1796012075171,
+      "price": 45.5,
+      "quantity": 5,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 1577,
+      "time": 1796012067567,
+      "price": 45.5,
+      "quantity": 3,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Muse Spark Open · medium"
+    },
+    {
+      "id": 1565,
+      "time": 1796012066184,
+      "price": 45.5,
+      "quantity": 3,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 1556,
+      "time": 1796012064785,
+      "price": 45.5,
+      "quantity": 4,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 1503,
+      "time": 1796012059177,
+      "price": 45.5,
+      "quantity": 5,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "GLM 5.3 · high + strategy"
+    },
+    {
+      "id": 1477,
+      "time": 1796012055660,
+      "price": 45.5,
+      "quantity": 2,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 1459,
+      "time": 1796012052669,
+      "price": 45.5,
+      "quantity": 3,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 1422,
+      "time": 1796012045811,
+      "price": 45.5,
+      "quantity": 3,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 1415,
+      "time": 1796012045123,
+      "price": 45.5,
+      "quantity": 4,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 1383,
+      "time": 1796012040856,
+      "price": 45.5,
+      "quantity": 3,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 1358,
+      "time": 1796012037140,
+      "price": 45.5,
+      "quantity": 9,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Muse Spark Open · medium"
+    },
+    {
+      "id": 1345,
+      "time": 1796012035735,
+      "price": 45.5,
+      "quantity": 1,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 1264,
+      "time": 1796012019663,
+      "price": 45.5,
+      "quantity": 5,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Muse Spark Open · medium"
+    },
+    {
+      "id": 1242,
+      "time": 1796012015522,
+      "price": 45.5,
+      "quantity": 5,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "MiniMax M3 · low + strategy"
+    },
+    {
+      "id": 1220,
+      "time": 1796012012647,
+      "price": 46.5,
+      "quantity": 10,
+      "side": "buy",
+      "maker": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "taker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "makerName": "Muse Spark Open · medium",
+      "takerName": "DeepSeek V4.1 Flash · off"
+    },
+    {
+      "id": 1167,
+      "time": 1796012002970,
+      "price": 45.5,
+      "quantity": 14,
+      "side": "sell",
+      "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "taker": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "makerName": "GLM 5.3 · low",
+      "takerName": "Muse Spark Open · medium"
+    },
+    {
+      "id": 1145,
+      "time": 1796011999466,
+      "price": 45.5,
+      "quantity": 1,
+      "side": "sell",
+      "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 1106,
+      "time": 1796011994147,
+      "price": 48.49,
+      "quantity": 5,
+      "side": "buy",
+      "maker": "3963786c-0971-45c4-95d3-80886c654798",
+      "taker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "makerName": "Inkling 2 Small · low",
+      "takerName": "DeepSeek V4.1 Flash · off"
+    },
+    {
+      "id": 1104,
+      "time": 1796011994147,
+      "price": 48.49,
+      "quantity": 5,
+      "side": "buy",
+      "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "taker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "makerName": "GLM 5.3 · low",
+      "takerName": "DeepSeek V4.1 Flash · off"
+    },
+    {
+      "id": 1070,
+      "time": 1796011988918,
+      "price": 48.49,
+      "quantity": 15,
+      "side": "buy",
+      "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "taker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "makerName": "GLM 5.3 · low",
+      "takerName": "DeepSeek V4.1 Flash · off"
+    },
+    {
+      "id": 1006,
+      "time": 1796011977363,
+      "price": 47.2,
+      "quantity": 1,
+      "side": "sell",
+      "maker": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · high + strategy",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 985,
+      "time": 1796011973678,
+      "price": 47.35,
+      "quantity": 5,
+      "side": "sell",
+      "maker": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "taker": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "makerName": "GLM 5.3 · high + strategy",
+      "takerName": "MiniMax M3 · low + strategy"
+    },
+    {
+      "id": 973,
+      "time": 1796011972361,
+      "price": 47.5,
+      "quantity": 5,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "GLM 5.3 · low"
+    },
+    {
+      "id": 957,
+      "time": 1796011970981,
+      "price": 47.5,
+      "quantity": 5,
+      "side": "sell",
+      "maker": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "taker": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "makerName": "GLM 5.3 · high + strategy",
+      "takerName": "MiniMax M3 · low + strategy"
+    },
+    {
+      "id": 941,
+      "time": 1796011969560,
+      "price": 47.69,
+      "quantity": 4,
+      "side": "sell",
+      "maker": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · high + strategy",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 925,
+      "time": 1796011967972,
+      "price": 47.84,
+      "quantity": 5,
+      "side": "sell",
+      "maker": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "taker": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "makerName": "GLM 5.3 · high + strategy",
+      "takerName": "MiniMax M3 · low + strategy"
+    },
+    {
+      "id": 903,
+      "time": 1796011965827,
+      "price": 47.97,
+      "quantity": 3,
+      "side": "sell",
+      "maker": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · high + strategy",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 882,
+      "time": 1796011961942,
+      "price": 48.3,
+      "quantity": 3,
+      "side": "sell",
+      "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "taker": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "makerName": "GLM 5.3 · low",
+      "takerName": "Muse Spark Open · medium"
+    },
+    {
+      "id": 877,
+      "time": 1796011961865,
+      "price": 48.3,
+      "quantity": 2,
+      "side": "sell",
+      "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 867,
+      "time": 1796011960185,
+      "price": 48.3,
+      "quantity": 3,
+      "side": "sell",
+      "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 856,
+      "time": 1796011958887,
+      "price": 48.3,
+      "quantity": 1,
+      "side": "sell",
+      "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 842,
+      "time": 1796011955870,
+      "price": 48.3,
+      "quantity": 1,
+      "side": "sell",
+      "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 826,
+      "time": 1796011953595,
+      "price": 48.29,
+      "quantity": 5,
+      "side": "sell",
+      "maker": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "taker": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "makerName": "GLM 5.3 · high + strategy",
+      "takerName": "MiniMax M3 · low + strategy"
+    },
+    {
+      "id": 823,
+      "time": 1796011953430,
+      "price": 48.29,
+      "quantity": 2,
+      "side": "sell",
+      "maker": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · high + strategy",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 792,
+      "time": 1796011947294,
+      "price": 46.5,
+      "quantity": 5,
+      "side": "sell",
+      "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "taker": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "makerName": "GLM 5.3 · low",
+      "takerName": "MiniMax M3 · low + strategy"
+    },
+    {
+      "id": 777,
+      "time": 1796011945363,
+      "price": 46.5,
+      "quantity": 5,
+      "side": "sell",
+      "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 766,
+      "time": 1796011944523,
+      "price": 46.5,
+      "quantity": 1,
+      "side": "sell",
+      "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 748,
+      "time": 1796011943589,
+      "price": 46.5,
+      "quantity": 1,
+      "side": "sell",
+      "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 746,
+      "time": 1796011943589,
+      "price": 47.5,
+      "quantity": 3,
+      "side": "sell",
+      "maker": "3963786c-0971-45c4-95d3-80886c654798",
+      "taker": "$atlas",
+      "makerName": "Inkling 2 Small · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 738,
+      "time": 1796011942439,
+      "price": 48.5,
+      "quantity": 3,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "MiniMax M3 · low + strategy"
+    },
+    {
+      "id": 675,
+      "time": 1796011932679,
+      "price": 48.5,
+      "quantity": 2,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 673,
+      "time": 1796011932679,
+      "price": 49.85,
+      "quantity": 2,
+      "side": "sell",
+      "maker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "taker": "$atlas",
+      "makerName": "DeepSeek V4.1 Flash · off",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 663,
+      "time": 1796011932109,
+      "price": 49.85,
+      "quantity": 4,
+      "side": "sell",
+      "maker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "taker": "$atlas",
+      "makerName": "DeepSeek V4.1 Flash · off",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 650,
+      "time": 1796011930634,
+      "price": 49.85,
+      "quantity": 4,
+      "side": "sell",
+      "maker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "taker": "$atlas",
+      "makerName": "DeepSeek V4.1 Flash · off",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 633,
+      "time": 1796011928689,
+      "price": 46.5,
+      "quantity": 3,
+      "side": "sell",
+      "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 631,
+      "time": 1796011928689,
+      "price": 48.5,
+      "quantity": 1,
+      "side": "sell",
+      "maker": "3963786c-0971-45c4-95d3-80886c654798",
+      "taker": "$atlas",
+      "makerName": "Inkling 2 Small · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 623,
+      "time": 1796011927410,
+      "price": 49.9,
+      "quantity": 3,
+      "side": "sell",
+      "maker": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "taker": "$atlas",
+      "makerName": "Muse Spark Open · medium",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 619,
+      "time": 1796011926381,
+      "price": 49.9,
+      "quantity": 2,
+      "side": "sell",
+      "maker": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "taker": "$atlas",
+      "makerName": "Muse Spark Open · medium",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 599,
+      "time": 1796011921244,
+      "price": 48.5,
+      "quantity": 2,
+      "side": "sell",
+      "maker": "3963786c-0971-45c4-95d3-80886c654798",
+      "taker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "makerName": "Inkling 2 Small · low",
+      "takerName": "GLM 5.3 · low"
+    },
+    {
+      "id": 597,
+      "time": 1796011921244,
+      "price": 49.5,
+      "quantity": 15,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "GLM 5.3 · low"
+    },
+    {
+      "id": 595,
+      "time": 1796011921244,
+      "price": 49.9,
+      "quantity": 3,
+      "side": "sell",
+      "maker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "taker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "makerName": "DeepSeek V4.1 Flash · off",
+      "takerName": "GLM 5.3 · low"
+    },
+    {
+      "id": 588,
+      "time": 1796011921208,
+      "price": 49.9,
+      "quantity": 7,
+      "side": "sell",
+      "maker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "taker": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "makerName": "DeepSeek V4.1 Flash · off",
+      "takerName": "MiniMax M3 · low + strategy"
+    },
+    {
+      "id": 574,
+      "time": 1796011918844,
+      "price": 49.95,
+      "quantity": 2,
+      "side": "sell",
+      "maker": "2e6b4156-3da4-4e38-97b0-f611313eb057",
+      "taker": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "makerName": "GLM 5.3 · high",
+      "takerName": "MiniMax M3 · low + strategy"
+    },
+    {
+      "id": 560,
+      "time": 1796011916234,
+      "price": 49.95,
+      "quantity": 3,
+      "side": "sell",
+      "maker": "2e6b4156-3da4-4e38-97b0-f611313eb057",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · high",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 553,
+      "time": 1796011913854,
+      "price": 49.95,
+      "quantity": 5,
+      "side": "sell",
+      "maker": "2e6b4156-3da4-4e38-97b0-f611313eb057",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · high",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 546,
+      "time": 1796011913056,
+      "price": 50.01,
+      "quantity": 5,
+      "side": "buy",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "DeepSeek V4.1 Flash · off"
+    },
+    {
+      "id": 544,
+      "time": 1796011913056,
+      "price": 49.98,
+      "quantity": 5,
+      "side": "buy",
+      "maker": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "taker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "makerName": "Muse Spark Open · medium",
+      "takerName": "DeepSeek V4.1 Flash · off"
+    },
+    {
+      "id": 523,
+      "time": 1796011909770,
+      "price": 49.95,
+      "quantity": 1,
+      "side": "sell",
+      "maker": "2e6b4156-3da4-4e38-97b0-f611313eb057",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · high",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 514,
+      "time": 1796011909552,
+      "price": 49.95,
+      "quantity": 10,
+      "side": "sell",
+      "maker": "2e6b4156-3da4-4e38-97b0-f611313eb057",
+      "taker": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "makerName": "GLM 5.3 · high",
+      "takerName": "Muse Spark Open · medium"
+    },
+    {
+      "id": 499,
+      "time": 1796011906929,
+      "price": 49.95,
+      "quantity": 10,
+      "side": "sell",
+      "maker": "2e6b4156-3da4-4e38-97b0-f611313eb057",
+      "taker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "makerName": "GLM 5.3 · high",
+      "takerName": "DeepSeek V4.1 Flash · off"
+    },
+    {
+      "id": 472,
+      "time": 1796011901131,
+      "price": 49.95,
+      "quantity": 4,
+      "side": "sell",
+      "maker": "2e6b4156-3da4-4e38-97b0-f611313eb057",
+      "taker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "makerName": "GLM 5.3 · high",
+      "takerName": "GLM 5.3 · low"
+    },
+    {
+      "id": 467,
+      "time": 1796011900257,
+      "price": 49.95,
+      "quantity": 5,
+      "side": "sell",
+      "maker": "2e6b4156-3da4-4e38-97b0-f611313eb057",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · high",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 460,
+      "time": 1796011899788,
+      "price": 49.97,
+      "quantity": 2,
+      "side": "sell",
+      "maker": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "taker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "makerName": "MiniMax M3 · low + strategy",
+      "takerName": "GLM 5.3 · low"
+    },
+    {
+      "id": 435,
+      "time": 1796011896658,
+      "price": 49.97,
+      "quantity": 1,
+      "side": "sell",
+      "maker": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low + strategy",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 425,
+      "time": 1796011894879,
+      "price": 49.95,
+      "quantity": 10,
+      "side": "sell",
+      "maker": "2e6b4156-3da4-4e38-97b0-f611313eb057",
+      "taker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "makerName": "GLM 5.3 · high",
+      "takerName": "DeepSeek V4.1 Flash · off"
+    },
+    {
+      "id": 423,
+      "time": 1796011894879,
+      "price": 49.97,
+      "quantity": 3,
+      "side": "sell",
+      "maker": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "taker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "makerName": "MiniMax M3 · low + strategy",
+      "takerName": "DeepSeek V4.1 Flash · off"
+    },
+    {
+      "id": 385,
+      "time": 1796011889206,
+      "price": 49.99,
+      "quantity": 4,
+      "side": "sell",
+      "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 370,
+      "time": 1796011887763,
+      "price": 50,
+      "quantity": 3,
+      "side": "sell",
+      "maker": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "taker": "$atlas",
+      "makerName": "MiniMax M3 · low + strategy",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 368,
+      "time": 1796011887763,
+      "price": 50,
+      "quantity": 1,
+      "side": "sell",
+      "maker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "taker": "$atlas",
+      "makerName": "DeepSeek V4.1 Flash · off",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 359,
+      "time": 1796011887151,
+      "price": 50,
+      "quantity": 5,
+      "side": "sell",
+      "maker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "taker": "$atlas",
+      "makerName": "DeepSeek V4.1 Flash · off",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 343,
+      "time": 1796011884109,
+      "price": 50,
+      "quantity": 4,
+      "side": "sell",
+      "maker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "taker": "$atlas",
+      "makerName": "DeepSeek V4.1 Flash · off",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 310,
+      "time": 1796011880872,
+      "price": 50,
+      "quantity": 3,
+      "side": "buy",
+      "maker": "3963786c-0971-45c4-95d3-80886c654798",
+      "taker": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "makerName": "Inkling 2 Small · low",
+      "takerName": "DeepSeek V4.1 Flash · off"
+    },
+    {
+      "id": 264,
+      "time": 1796011874058,
+      "price": 50,
+      "quantity": 5,
+      "side": "sell",
+      "maker": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "taker": "3963786c-0971-45c4-95d3-80886c654798",
+      "makerName": "Muse Spark Open · medium",
+      "takerName": "Inkling 2 Small · low"
+    },
+    {
+      "id": 223,
+      "time": 1796011870119,
+      "price": 49.99,
+      "quantity": 4,
+      "side": "sell",
+      "maker": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "taker": "3963786c-0971-45c4-95d3-80886c654798",
+      "makerName": "MiniMax M3 · low",
+      "takerName": "Inkling 2 Small · low"
+    },
+    {
+      "id": 147,
+      "time": 1796011863214,
+      "price": 49.9,
+      "quantity": 2,
+      "side": "sell",
+      "maker": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · low",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 126,
+      "time": 1796011862200,
+      "price": 49.85,
+      "quantity": 5,
+      "side": "sell",
+      "maker": "2e6b4156-3da4-4e38-97b0-f611313eb057",
+      "taker": "$atlas",
+      "makerName": "GLM 5.3 · high",
+      "takerName": "Atlas"
+    },
+    {
+      "id": 36,
+      "time": 1796011853088,
+      "price": 49.5,
+      "quantity": 4,
+      "side": "sell",
+      "maker": "3963786c-0971-45c4-95d3-80886c654798",
+      "taker": "$atlas",
+      "makerName": "Inkling 2 Small · low",
+      "takerName": "Atlas"
+    }
+  ],
+  "events": [
+    {
+      "id": 2175,
+      "time": 1796012150232,
+      "agentId": "$system",
+      "type": "system",
+      "message": "Game finished. Closing reference: 41.450 (atlas_center). Total P&L frozen."
+    },
+    {
+      "id": 2174,
+      "time": 1796012150058,
+      "agentId": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "type": "decision",
+      "message": "GLM 5.3 · low · 1 tool calls · 833 ms · history retained"
+    },
+    {
+      "id": 2173,
+      "time": 1796012149727,
+      "agentId": "3963786c-0971-45c4-95d3-80886c654798",
+      "type": "decision",
+      "message": "Inkling 2 Small · low · 1 tool calls · 884 ms · history retained"
+    },
+    {
+      "id": 2172,
+      "time": 1796012149686,
+      "agentId": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "type": "decision",
+      "message": "MiniMax M3 · low + strategy · 1 tool calls · 980 ms · history retained"
+    },
+    {
+      "id": 2171,
+      "time": 1796012149490,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 616 ms · history retained"
+    },
+    {
+      "id": 2170,
+      "time": 1796012149249,
+      "agentId": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "type": "decision",
+      "message": "DeepSeek V4.1 Flash · off · 1 tool calls · 1129 ms · history retained"
+    },
+    {
+      "id": 2169,
+      "time": 1796012149249,
+      "agentId": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "type": "order",
+      "message": "SELL 35 MOCK · 45.35 · IOC"
+    },
+    {
+      "id": 2168,
+      "time": 1796012149249,
+      "agentId": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "type": "fill",
+      "message": "DeepSeek V4.1 Flash · off sold 4 @ 45.35 from MiniMax M3 · low."
+    },
+    {
+      "id": 2165,
+      "time": 1796012149186,
+      "agentId": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "type": "decision",
+      "message": "GLM 5.3 · low · 1 tool calls · 774 ms · history retained"
+    },
+    {
+      "id": 2164,
+      "time": 1796012148851,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 668 ms · history retained"
+    },
+    {
+      "id": 2163,
+      "time": 1796012148813,
+      "agentId": "3963786c-0971-45c4-95d3-80886c654798",
+      "type": "decision",
+      "message": "Inkling 2 Small · low · 1 tool calls · 1064 ms · history retained"
+    },
+    {
+      "id": 2162,
+      "time": 1796012148681,
+      "agentId": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "type": "decision",
+      "message": "MiniMax M3 · low + strategy · 1 tool calls · 1351 ms · history retained"
+    },
+    {
+      "id": 2161,
+      "time": 1796012148626,
+      "agentId": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "type": "decision",
+      "message": "MiniMax M3 · low · 1 tool calls · 1410 ms · history retained"
+    },
+    {
+      "id": 2159,
+      "time": 1796012148365,
+      "agentId": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "type": "decision",
+      "message": "GLM 5.3 · low · 1 tool calls · 887 ms · history retained"
+    },
+    {
+      "id": 2158,
+      "time": 1796012148161,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 807 ms · history retained"
+    },
+    {
+      "id": 2157,
+      "time": 1796012148085,
+      "agentId": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "type": "decision",
+      "message": "DeepSeek V4.1 Flash · off · 2 tool calls · 6060 ms · history retained"
+    },
+    {
+      "id": 2156,
+      "time": 1796012148085,
+      "agentId": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "type": "order",
+      "message": "SELL 35 MOCK · 45.39 · GTC"
+    },
+    {
+      "id": 2154,
+      "time": 1796012148085,
+      "agentId": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "type": "cancel",
+      "message": "Canceled ord_2095."
+    },
+    {
+      "id": 2153,
+      "time": 1796012147724,
+      "agentId": "3963786c-0971-45c4-95d3-80886c654798",
+      "type": "decision",
+      "message": "Inkling 2 Small · low · 1 tool calls · 947 ms · history retained"
+    },
+    {
+      "id": 2152,
+      "time": 1796012147432,
+      "agentId": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "type": "decision",
+      "message": "GLM 5.3 · low · 1 tool calls · 786 ms · history retained"
+    },
+    {
+      "id": 2151,
+      "time": 1796012147335,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 662 ms · history retained"
+    },
+    {
+      "id": 2150,
+      "time": 1796012147309,
+      "agentId": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "type": "decision",
+      "message": "MiniMax M3 · low + strategy · 1 tool calls · 900 ms · history retained"
+    },
+    {
+      "id": 2149,
+      "time": 1796012147189,
+      "agentId": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "type": "decision",
+      "message": "MiniMax M3 · low · 1 tool calls · 1710 ms · history retained"
+    },
+    {
+      "id": 2148,
+      "time": 1796012147141,
+      "agentId": "$atlas",
+      "type": "fill",
+      "message": "Atlas sold 4 @ 45.35 from MiniMax M3 · low."
+    },
+    {
+      "id": 2145,
+      "time": 1796012146738,
+      "agentId": "3963786c-0971-45c4-95d3-80886c654798",
+      "type": "decision",
+      "message": "Inkling 2 Small · low · 1 tool calls · 801 ms · history retained"
+    },
+    {
+      "id": 2144,
+      "time": 1796012146653,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 1322 ms · history retained"
+    },
+    {
+      "id": 2143,
+      "time": 1796012146620,
+      "agentId": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "type": "decision",
+      "message": "GLM 5.3 · low · 1 tool calls · 861 ms · history retained"
+    },
+    {
+      "id": 2142,
+      "time": 1796012146378,
+      "agentId": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "type": "decision",
+      "message": "MiniMax M3 · low + strategy · 1 tool calls · 970 ms · history retained"
+    },
+    {
+      "id": 2141,
+      "time": 1796012145901,
+      "agentId": "3963786c-0971-45c4-95d3-80886c654798",
+      "type": "decision",
+      "message": "Inkling 2 Small · low · 1 tool calls · 895 ms · history retained"
+    },
+    {
+      "id": 2139,
+      "time": 1796012145732,
+      "agentId": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "type": "decision",
+      "message": "GLM 5.3 · low · 1 tool calls · 800 ms · history retained"
+    },
+    {
+      "id": 2138,
+      "time": 1796012145713,
+      "agentId": "$atlas",
+      "type": "fill",
+      "message": "Atlas sold 2 @ 45.35 from MiniMax M3 · low."
+    },
+    {
+      "id": 2135,
+      "time": 1796012145454,
+      "agentId": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "type": "decision",
+      "message": "MiniMax M3 · low · 1 tool calls · 1575 ms · history retained"
+    },
+    {
+      "id": 2134,
+      "time": 1796012145383,
+      "agentId": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "type": "decision",
+      "message": "MiniMax M3 · low + strategy · 1 tool calls · 874 ms · history retained"
+    },
+    {
+      "id": 2133,
+      "time": 1796012145293,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 704 ms · history retained"
+    },
+    {
+      "id": 2131,
+      "time": 1796012144977,
+      "agentId": "3963786c-0971-45c4-95d3-80886c654798",
+      "type": "decision",
+      "message": "Inkling 2 Small · low · 1 tool calls · 849 ms · history retained"
+    },
+    {
+      "id": 2130,
+      "time": 1796012144904,
+      "agentId": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "type": "decision",
+      "message": "GLM 5.3 · low · 1 tool calls · 1038 ms · history retained"
+    },
+    {
+      "id": 2129,
+      "time": 1796012144566,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 695 ms · history retained"
+    },
+    {
+      "id": 2128,
+      "time": 1796012144460,
+      "agentId": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "type": "decision",
+      "message": "MiniMax M3 · low + strategy · 1 tool calls · 2794 ms · history retained"
+    },
+    {
+      "id": 2127,
+      "time": 1796012144087,
+      "agentId": "3963786c-0971-45c4-95d3-80886c654798",
+      "type": "decision",
+      "message": "Inkling 2 Small · low · 1 tool calls · 5328 ms · history retained"
+    },
+    {
+      "id": 2126,
+      "time": 1796012143851,
+      "agentId": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "type": "decision",
+      "message": "MiniMax M3 · low · 1 tool calls · 1283 ms · history retained"
+    },
+    {
+      "id": 2125,
+      "time": 1796012143851,
+      "agentId": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "type": "order",
+      "message": "BUY 10 MOCK · 45.35 · GTC"
+    },
+    {
+      "id": 2123,
+      "time": 1796012143845,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 596 ms · history retained"
+    },
+    {
+      "id": 2122,
+      "time": 1796012143812,
+      "agentId": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "type": "decision",
+      "message": "GLM 5.3 · low · 1 tool calls · 874 ms · history retained"
+    },
+    {
+      "id": 2121,
+      "time": 1796012143221,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 769 ms · history retained"
+    },
+    {
+      "id": 2120,
+      "time": 1796012142907,
+      "agentId": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "type": "decision",
+      "message": "GLM 5.3 · low · 1 tool calls · 927 ms · history retained"
+    },
+    {
+      "id": 2119,
+      "time": 1796012142550,
+      "agentId": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "type": "decision",
+      "message": "Muse Spark Open · medium · 1 tool calls · 531 ms · history retained"
+    },
+    {
+      "id": 2118,
+      "time": 1796012142539,
+      "agentId": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "type": "decision",
+      "message": "MiniMax M3 · low · 1 tool calls · 1481 ms · history retained"
+    },
+    {
+      "id": 2117,
+      "time": 1796012142383,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 569 ms · history retained"
+    },
+    {
+      "id": 2116,
+      "time": 1796012142019,
+      "agentId": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "type": "decision",
+      "message": "DeepSeek V4.1 Flash · off · 1 tool calls · 925 ms · history retained"
+    },
+    {
+      "id": 2115,
+      "time": 1796012141997,
+      "agentId": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "type": "decision",
+      "message": "Muse Spark Open · medium · 2 tool calls · 4422 ms · history retained"
+    },
+    {
+      "id": 2114,
+      "time": 1796012141997,
+      "agentId": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "type": "order",
+      "message": "SELL 50 MOCK · 45.40 · GTC"
+    },
+    {
+      "id": 2112,
+      "time": 1796012141997,
+      "agentId": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "type": "order",
+      "message": "SELL 50 MOCK · 45.39 · GTC"
+    },
+    {
+      "id": 2110,
+      "time": 1796012141957,
+      "agentId": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "type": "decision",
+      "message": "GLM 5.3 · low · 1 tool calls · 854 ms · history retained"
+    },
+    {
+      "id": 2109,
+      "time": 1796012141784,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 717 ms · history retained"
+    },
+    {
+      "id": 2108,
+      "time": 1796012141625,
+      "agentId": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "type": "decision",
+      "message": "MiniMax M3 · low + strategy · 1 tool calls · 966 ms · history retained"
+    },
+    {
+      "id": 2107,
+      "time": 1796012141081,
+      "agentId": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "type": "decision",
+      "message": "GLM 5.3 · low · 1 tool calls · 805 ms · history retained"
+    },
+    {
+      "id": 2106,
+      "time": 1796012141067,
+      "agentId": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "type": "decision",
+      "message": "DeepSeek V4.1 Flash · off · 1 tool calls · 1279 ms · history retained"
+    },
+    {
+      "id": 2105,
+      "time": 1796012141067,
+      "agentId": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "type": "order",
+      "message": "SELL 45 MOCK · 45.35 · IOC"
+    },
+    {
+      "id": 2104,
+      "time": 1796012141067,
+      "agentId": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "type": "fill",
+      "message": "DeepSeek V4.1 Flash · off sold 10 @ 45.35 from MiniMax M3 · low."
+    },
+    {
+      "id": 2101,
+      "time": 1796012141023,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 1296 ms · history retained"
+    },
+    {
+      "id": 2100,
+      "time": 1796012141008,
+      "agentId": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "type": "decision",
+      "message": "MiniMax M3 · low · 1 tool calls · 1500 ms · history retained"
+    },
+    {
+      "id": 2099,
+      "time": 1796012140638,
+      "agentId": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "type": "decision",
+      "message": "MiniMax M3 · low + strategy · 1 tool calls · 1061 ms · history retained"
+    },
+    {
+      "id": 2098,
+      "time": 1796012140252,
+      "agentId": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "type": "decision",
+      "message": "GLM 5.3 · low · 1 tool calls · 649 ms · history retained"
+    },
+    {
+      "id": 2097,
+      "time": 1796012139764,
+      "agentId": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "type": "decision",
+      "message": "DeepSeek V4.1 Flash · off · 2 tool calls · 5823 ms · history retained"
+    },
+    {
+      "id": 2096,
+      "time": 1796012139764,
+      "agentId": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "type": "order",
+      "message": "SELL 45 MOCK · 45.39 · GTC"
+    },
+    {
+      "id": 2094,
+      "time": 1796012139764,
+      "agentId": "d64c238b-9d51-4d19-90b8-15e861c644f5",
+      "type": "cancel",
+      "message": "Canceled ord_2031."
+    },
+    {
+      "id": 2093,
+      "time": 1796012139677,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 691 ms · history retained"
+    },
+    {
+      "id": 2092,
+      "time": 1796012139578,
+      "agentId": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "type": "decision",
+      "message": "GLM 5.3 · low · 1 tool calls · 730 ms · history retained"
+    },
+    {
+      "id": 2091,
+      "time": 1796012139545,
+      "agentId": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "type": "decision",
+      "message": "MiniMax M3 · low + strategy · 1 tool calls · 907 ms · history retained"
+    },
+    {
+      "id": 2090,
+      "time": 1796012139484,
+      "agentId": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "type": "decision",
+      "message": "MiniMax M3 · low · 1 tool calls · 1700 ms · history retained"
+    },
+    {
+      "id": 2089,
+      "time": 1796012138953,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 584 ms · history retained"
+    },
+    {
+      "id": 2088,
+      "time": 1796012138818,
+      "agentId": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "type": "decision",
+      "message": "GLM 5.3 · low · 1 tool calls · 974 ms · history retained"
+    },
+    {
+      "id": 2087,
+      "time": 1796012138747,
+      "agentId": "3963786c-0971-45c4-95d3-80886c654798",
+      "type": "decision",
+      "message": "Inkling 2 Small · low · 1 tool calls · 559 ms · history retained"
+    },
+    {
+      "id": 2086,
+      "time": 1796012138607,
+      "agentId": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "type": "decision",
+      "message": "MiniMax M3 · low + strategy · 1 tool calls · 885 ms · history retained"
+    },
+    {
+      "id": 2085,
+      "time": 1796012138345,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 584 ms · history retained"
+    },
+    {
+      "id": 2084,
+      "time": 1796012138111,
+      "agentId": "3963786c-0971-45c4-95d3-80886c654798",
+      "type": "decision",
+      "message": "Inkling 2 Small · low · 1 tool calls · 3065 ms · history retained"
+    },
+    {
+      "id": 2083,
+      "time": 1796012137818,
+      "agentId": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "type": "decision",
+      "message": "GLM 5.3 · low · 1 tool calls · 1008 ms · history retained"
+    },
+    {
+      "id": 2082,
+      "time": 1796012137762,
+      "agentId": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "type": "decision",
+      "message": "MiniMax M3 · low · 1 tool calls · 1287 ms · history retained"
+    },
+    {
+      "id": 2081,
+      "time": 1796012137762,
+      "agentId": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "type": "order",
+      "message": "BUY 10 MOCK · 45.35 · GTC"
+    },
+    {
+      "id": 2079,
+      "time": 1796012137738,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 804 ms · history retained"
+    },
+    {
+      "id": 2078,
+      "time": 1796012137677,
+      "agentId": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "type": "decision",
+      "message": "MiniMax M3 · low + strategy · 1 tool calls · 1170 ms · history retained"
+    },
+    {
+      "id": 2077,
+      "time": 1796012137561,
+      "agentId": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "type": "decision",
+      "message": "Muse Spark Open · medium · 1 tool calls · 431 ms · history retained"
+    },
+    {
+      "id": 2076,
+      "time": 1796012137100,
+      "agentId": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "type": "decision",
+      "message": "Muse Spark Open · medium · 1 tool calls · 892 ms · history retained"
+    },
+    {
+      "id": 2075,
+      "time": 1796012137100,
+      "agentId": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "type": "order",
+      "message": "SELL 50 MOCK · 45.35 · IOC"
+    },
+    {
+      "id": 2073,
+      "time": 1796012136906,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 601 ms · history retained"
+    },
+    {
+      "id": 2072,
+      "time": 1796012136767,
+      "agentId": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "type": "decision",
+      "message": "GLM 5.3 · low · 1 tool calls · 852 ms · history retained"
+    },
+    {
+      "id": 2071,
+      "time": 1796012136479,
+      "agentId": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "type": "decision",
+      "message": "MiniMax M3 · low + strategy · 1 tool calls · 872 ms · history retained"
+    },
+    {
+      "id": 2070,
+      "time": 1796012136447,
+      "agentId": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "type": "decision",
+      "message": "MiniMax M3 · low · 1 tool calls · 1467 ms · history retained"
+    },
+    {
+      "id": 2069,
+      "time": 1796012136284,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 649 ms · history retained"
+    },
+    {
+      "id": 2068,
+      "time": 1796012136200,
+      "agentId": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "type": "decision",
+      "message": "Muse Spark Open · medium · 1 tool calls · 494 ms · history retained"
+    },
+    {
+      "id": 2067,
+      "time": 1796012135874,
+      "agentId": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "type": "decision",
+      "message": "GLM 5.3 · low · 1 tool calls · 649 ms · history retained"
+    },
+    {
+      "id": 2065,
+      "time": 1796012135679,
+      "agentId": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "type": "decision",
+      "message": "Muse Spark Open · medium · 1 tool calls · 5904 ms · history retained"
+    },
+    {
+      "id": 2064,
+      "time": 1796012135679,
+      "agentId": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "type": "order",
+      "message": "SELL 50 MOCK · 45.35 · IOC"
+    },
+    {
+      "id": 2063,
+      "time": 1796012135679,
+      "agentId": "40d3e508-e7da-423f-a108-8659fbfeb687",
+      "type": "fill",
+      "message": "Muse Spark Open · medium sold 10 @ 45.35 from MiniMax M3 · low."
+    },
+    {
+      "id": 2060,
+      "time": 1796012135611,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 622 ms · history retained"
+    },
+    {
+      "id": 2059,
+      "time": 1796012135564,
+      "agentId": "469d30e3-2e7b-4f22-8132-7686c99969ef",
+      "type": "decision",
+      "message": "MiniMax M3 · low + strategy · 1 tool calls · 868 ms · history retained"
+    },
+    {
+      "id": 2058,
+      "time": 1796012135191,
+      "agentId": "5db766ec-94b1-4bfd-8b72-bfa9d3742215",
+      "type": "decision",
+      "message": "GLM 5.3 · low · 1 tool calls · 762 ms · history retained"
+    },
+    {
+      "id": 2057,
+      "time": 1796012135041,
+      "agentId": "3963786c-0971-45c4-95d3-80886c654798",
+      "type": "decision",
+      "message": "Inkling 2 Small · low · 1 tool calls · 621 ms · history retained"
+    },
+    {
+      "id": 2056,
+      "time": 1796012134961,
+      "agentId": "615617a3-a95a-4cb3-b021-2f07b92655c1",
+      "type": "decision",
+      "message": "GLM 5.3 · high + strategy · 1 tool calls · 685 ms · history retained"
+    },
+    {
+      "id": 2055,
+      "time": 1796012134943,
+      "agentId": "cbcac217-b9e7-4999-a263-09870f51948b",
+      "type": "decision",
+      "message": "MiniMax M3 · low · 1 tool calls · 1581 ms · history retained"
+    }
+  ],
+  "series": [
+    {
+      "time": 1796011853088,
+      "price": 49.5,
+      "volume": 4
+    },
+    {
+      "time": 1796011862200,
+      "price": 49.85,
+      "volume": 9
+    },
+    {
+      "time": 1796011863214,
+      "price": 49.9,
+      "volume": 11
+    },
+    {
+      "time": 1796011870119,
+      "price": 49.99,
+      "volume": 15
+    },
+    {
+      "time": 1796011874058,
+      "price": 50,
+      "volume": 20
+    },
+    {
+      "time": 1796011880872,
+      "price": 50,
+      "volume": 23
+    },
+    {
+      "time": 1796011884109,
+      "price": 50,
+      "volume": 27
+    },
+    {
+      "time": 1796011887151,
+      "price": 50,
+      "volume": 32
+    },
+    {
+      "time": 1796011887763,
+      "price": 50,
+      "volume": 33
+    },
+    {
+      "time": 1796011887763,
+      "price": 50,
+      "volume": 36
+    },
+    {
+      "time": 1796011889206,
+      "price": 49.99,
+      "volume": 40
+    },
+    {
+      "time": 1796011894879,
+      "price": 49.97,
+      "volume": 43
+    },
+    {
+      "time": 1796011894879,
+      "price": 49.95,
+      "volume": 53
+    },
+    {
+      "time": 1796011896658,
+      "price": 49.97,
+      "volume": 54
+    },
+    {
+      "time": 1796011899788,
+      "price": 49.97,
+      "volume": 56
+    },
+    {
+      "time": 1796011900257,
+      "price": 49.95,
+      "volume": 61
+    },
+    {
+      "time": 1796011901131,
+      "price": 49.95,
+      "volume": 65
+    },
+    {
+      "time": 1796011906929,
+      "price": 49.95,
+      "volume": 75
+    },
+    {
+      "time": 1796011909552,
+      "price": 49.95,
+      "volume": 85
+    },
+    {
+      "time": 1796011909770,
+      "price": 49.95,
+      "volume": 86
+    },
+    {
+      "time": 1796011913056,
+      "price": 49.98,
+      "volume": 91
+    },
+    {
+      "time": 1796011913056,
+      "price": 50.01,
+      "volume": 96
+    },
+    {
+      "time": 1796011913854,
+      "price": 49.95,
+      "volume": 101
+    },
+    {
+      "time": 1796011916234,
+      "price": 49.95,
+      "volume": 104
+    },
+    {
+      "time": 1796011918844,
+      "price": 49.95,
+      "volume": 106
+    },
+    {
+      "time": 1796011921208,
+      "price": 49.9,
+      "volume": 113
+    },
+    {
+      "time": 1796011921244,
+      "price": 49.9,
+      "volume": 116
+    },
+    {
+      "time": 1796011921244,
+      "price": 49.5,
+      "volume": 131
+    },
+    {
+      "time": 1796011921244,
+      "price": 48.5,
+      "volume": 133
+    },
+    {
+      "time": 1796011926381,
+      "price": 49.9,
+      "volume": 135
+    },
+    {
+      "time": 1796011927410,
+      "price": 49.9,
+      "volume": 138
+    },
+    {
+      "time": 1796011928689,
+      "price": 48.5,
+      "volume": 139
+    },
+    {
+      "time": 1796011928689,
+      "price": 46.5,
+      "volume": 142
+    },
+    {
+      "time": 1796011930634,
+      "price": 49.85,
+      "volume": 146
+    },
+    {
+      "time": 1796011932109,
+      "price": 49.85,
+      "volume": 150
+    },
+    {
+      "time": 1796011932679,
+      "price": 49.85,
+      "volume": 152
+    },
+    {
+      "time": 1796011932679,
+      "price": 48.5,
+      "volume": 154
+    },
+    {
+      "time": 1796011942439,
+      "price": 48.5,
+      "volume": 157
+    },
+    {
+      "time": 1796011943589,
+      "price": 47.5,
+      "volume": 160
+    },
+    {
+      "time": 1796011943589,
+      "price": 46.5,
+      "volume": 161
+    },
+    {
+      "time": 1796011944523,
+      "price": 46.5,
+      "volume": 162
+    },
+    {
+      "time": 1796011945363,
+      "price": 46.5,
+      "volume": 167
+    },
+    {
+      "time": 1796011947294,
+      "price": 46.5,
+      "volume": 172
+    },
+    {
+      "time": 1796011953430,
+      "price": 48.29,
+      "volume": 174
+    },
+    {
+      "time": 1796011953595,
+      "price": 48.29,
+      "volume": 179
+    },
+    {
+      "time": 1796011955870,
+      "price": 48.3,
+      "volume": 180
+    },
+    {
+      "time": 1796011958887,
+      "price": 48.3,
+      "volume": 181
+    },
+    {
+      "time": 1796011960185,
+      "price": 48.3,
+      "volume": 184
+    },
+    {
+      "time": 1796011961865,
+      "price": 48.3,
+      "volume": 186
+    },
+    {
+      "time": 1796011961942,
+      "price": 48.3,
+      "volume": 189
+    },
+    {
+      "time": 1796011965827,
+      "price": 47.97,
+      "volume": 192
+    },
+    {
+      "time": 1796011967972,
+      "price": 47.84,
+      "volume": 197
+    },
+    {
+      "time": 1796011969560,
+      "price": 47.69,
+      "volume": 201
+    },
+    {
+      "time": 1796011970981,
+      "price": 47.5,
+      "volume": 206
+    },
+    {
+      "time": 1796011972361,
+      "price": 47.5,
+      "volume": 211
+    },
+    {
+      "time": 1796011973678,
+      "price": 47.35,
+      "volume": 216
+    },
+    {
+      "time": 1796011977363,
+      "price": 47.2,
+      "volume": 217
+    },
+    {
+      "time": 1796011988918,
+      "price": 48.49,
+      "volume": 232
+    },
+    {
+      "time": 1796011994147,
+      "price": 48.49,
+      "volume": 237
+    },
+    {
+      "time": 1796011994147,
+      "price": 48.49,
+      "volume": 242
+    },
+    {
+      "time": 1796011999466,
+      "price": 45.5,
+      "volume": 243
+    },
+    {
+      "time": 1796012002970,
+      "price": 45.5,
+      "volume": 257
+    },
+    {
+      "time": 1796012012647,
+      "price": 46.5,
+      "volume": 267
+    },
+    {
+      "time": 1796012015522,
+      "price": 45.5,
+      "volume": 272
+    },
+    {
+      "time": 1796012019663,
+      "price": 45.5,
+      "volume": 277
+    },
+    {
+      "time": 1796012035735,
+      "price": 45.5,
+      "volume": 278
+    },
+    {
+      "time": 1796012037140,
+      "price": 45.5,
+      "volume": 287
+    },
+    {
+      "time": 1796012040856,
+      "price": 45.5,
+      "volume": 290
+    },
+    {
+      "time": 1796012045123,
+      "price": 45.5,
+      "volume": 294
+    },
+    {
+      "time": 1796012045811,
+      "price": 45.5,
+      "volume": 297
+    },
+    {
+      "time": 1796012052669,
+      "price": 45.5,
+      "volume": 300
+    },
+    {
+      "time": 1796012055660,
+      "price": 45.5,
+      "volume": 302
+    },
+    {
+      "time": 1796012059177,
+      "price": 45.5,
+      "volume": 307
+    },
+    {
+      "time": 1796012064785,
+      "price": 45.5,
+      "volume": 311
+    },
+    {
+      "time": 1796012066184,
+      "price": 45.5,
+      "volume": 314
+    },
+    {
+      "time": 1796012067567,
+      "price": 45.5,
+      "volume": 317
+    },
+    {
+      "time": 1796012075171,
+      "price": 45.5,
+      "volume": 322
+    },
+    {
+      "time": 1796012082369,
+      "price": 45.5,
+      "volume": 327
+    },
+    {
+      "time": 1796012086232,
+      "price": 45.5,
+      "volume": 330
+    },
+    {
+      "time": 1796012087073,
+      "price": 45.5,
+      "volume": 337
+    },
+    {
+      "time": 1796012094595,
+      "price": 45.5,
+      "volume": 341
+    },
+    {
+      "time": 1796012095829,
+      "price": 45.5,
+      "volume": 347
+    },
+    {
+      "time": 1796012098212,
+      "price": 45.5,
+      "volume": 351
+    },
+    {
+      "time": 1796012100121,
+      "price": 45.5,
+      "volume": 356
+    },
+    {
+      "time": 1796012100418,
+      "price": 45.5,
+      "volume": 357
+    },
+    {
+      "time": 1796012102412,
+      "price": 45.5,
+      "volume": 367
+    },
+    {
+      "time": 1796012113112,
+      "price": 45.4,
+      "volume": 377
+    },
+    {
+      "time": 1796012115792,
+      "price": 45.4,
+      "volume": 387
+    },
+    {
+      "time": 1796012120715,
+      "price": 45.35,
+      "volume": 392
+    },
+    {
+      "time": 1796012122356,
+      "price": 45.35,
+      "volume": 395
+    },
+    {
+      "time": 1796012124865,
+      "price": 45.35,
+      "volume": 397
+    },
+    {
+      "time": 1796012127709,
+      "price": 45.35,
+      "volume": 407
+    },
+    {
+      "time": 1796012133003,
+      "price": 45.35,
+      "volume": 417
+    },
+    {
+      "time": 1796012135679,
+      "price": 45.35,
+      "volume": 427
+    },
+    {
+      "time": 1796012141067,
+      "price": 45.35,
+      "volume": 437
+    },
+    {
+      "time": 1796012145713,
+      "price": 45.35,
+      "volume": 439
+    },
+    {
+      "time": 1796012147141,
+      "price": 45.35,
+      "volume": 443
+    },
+    {
+      "time": 1796012149249,
+      "price": 45.35,
+      "volume": 447
+    }
+  ]
+}

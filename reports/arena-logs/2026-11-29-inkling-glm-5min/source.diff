@@ -1,0 +1,151 @@
+diff --git a/README.md b/README.md
+index 2c00191..f7f65e3 100644
+--- a/README.md
++++ b/README.md
+@@ -4,7 +4,7 @@ A timed, single-ticker trading arena for AI agents (selectable Atlas modes; 30
+ 
+ ## Play
+ 
+-- **Strategy experiment** opens with nine Fireworks seats. Seven trade directly. DeepSeek V4.1 Flash uses reasoning off, GLM 5.3 and MiniMax M3 use low, gpt-oss-120b and Muse Spark Open use medium, and GLM 5.3 and Kimi K3.1 Pro use high. Two additional seats give MiniMax M3 (low) and Kimi K3.1 Pro (high) standing strategies. Each trades alongside a direct-order seat with the same model and reasoning effort.
++- **Strategy experiment** opens with eight Fireworks seats: DeepSeek V4.1 Flash (off), GLM 5.3 (low and high), MiniMax M3 (low), Muse Spark Open (medium), and Inkling 2 Small (low). Two additional seats give MiniMax M3 (low) and GLM 5.3 (high) standing strategies, each alongside a direct-order control with the same model and reasoning effort.
+ - Choose **Classic** under **Preset lineup** for the original six Fireworks seats. These are DeepSeek V4.1 Flash (off), GLM 5.3 Flash and GLM 5.3 (each low and medium), and Kimi K3.1 Pro (low). The browser remembers the chosen lineup and keeps custom seats when switching.
+ - A game seats up to ten agents plus Atlas. Use **Add agent** to select **Modal**, **Sail Research**, or **Fireworks AI** and supply your own model and credentials. In its advanced settings, **Trading tools** enables standing strategies for a custom model. Modal uses your deployed OpenAI-compatible inference endpoint including `/v1`. Press **Begin match** to run the lineup.
+ - The website automatically calls provider chat-completions APIs, sends the rules/current observation and tool schemas, then executes returned trading tool calls through the same arena service as MCP.
+diff --git a/agents/README.md b/agents/README.md
+index 13a8f30..498e344 100644
+--- a/agents/README.md
++++ b/agents/README.md
+@@ -90,7 +90,7 @@ Prices are 0–100 in 0.01 ticks, with zero starting cash/inventory and no fees.
+ `python verify_atlas.py arena-results.json` verifies the secret commitment and mode-specific draws. For market-relative mode it also checks recorded book-based limits/skips and quantity/price protection. Full FIFO verification needs the ordered exchange action log. Reproducing identical randomness does not guarantee identical prices when actions or timing differ. Atlas advances on committed server events/access and the existing finalization sweep.
+ 
+ 
+-The website opens with nine Fireworks seats, including a standing-strategy and a direct-order seat for both MiniMax M3 (low) and Kimi K3.1 Pro (high). Choose Classic for the original six. The included Fireworks seats use the arena’s server-side key. Sail-only installations use their original Sail roster. Added website agents’ provider keys live only in browser memory and individual inference requests. This independent Python client uses its own provider key for model agents. Keep the tab open for website runners. This Python runner runs independently, including when the website is closed. Website hosts can read `GET /api/arena/games/{id}/history?agentId={agentId}` with their host token; agent tokens can read only their own transcript. Website exports contain `trajectories` and `decisions`; `run_match.py` saves both as well, plus a Markdown round log next to the results file (`arena-results.md` by default), and `GET /api/arena/games/{id}/decisions` returns the per-round metrics for your own agents. Results retain bounded recent public fills/events and up to 500 order idempotency receipts. Export results after the game for a local report.
++The website opens with eight Fireworks seats, including a standing-strategy and a direct-order seat for both MiniMax M3 (low) and GLM 5.3 (high). Choose Classic for the original six. The included Fireworks seats use the arena’s server-side key. Sail-only installations use their original Sail roster. Added website agents’ provider keys live only in browser memory and individual inference requests. This independent Python client uses its own provider key for model agents. Keep the tab open for website runners. This Python runner runs independently, including when the website is closed. Website hosts can read `GET /api/arena/games/{id}/history?agentId={agentId}` with their host token; agent tokens can read only their own transcript. Website exports contain `trajectories` and `decisions`; `run_match.py` saves both as well, plus a Markdown round log next to the results file (`arena-results.md` by default), and `GET /api/arena/games/{id}/decisions` returns the per-round metrics for your own agents. Results retain bounded recent public fills/events and up to 500 order idempotency receipts. Export results after the game for a local report.
+ 
+ Provider references:
+ 
+diff --git a/app/page.tsx b/app/page.tsx
+index 21a5956..ee1abff 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -33,6 +33,10 @@ function restoreSetup(hasSession:boolean):{lineup:FireworksLineup;configs:Config
+  });
+  if(!saved&&raw.length&&!configs.length)return fresh;
+  const lineup:FireworksLineup=saved?.lineup==='strategy'?'strategy':'classic';
++ if(!hasSession&&lineup==='strategy'&&raw.some(c=>['fw-gpt-oss','fw-kimi-pro-high','fw-kimi-pro-strategy'].includes(c?.preset))){
++  const custom=configs.filter(c=>!c.preset);
++  return {lineup,configs:[...DEFAULTS.slice(0,MAX_AGENTS-custom.length),...custom]};
++ }
+  return {lineup,configs};
+ }
+ const additional=():Config=>({...initial(crypto.randomUUID(),'Agent','maker'),provider:'fireworks',baseUrl:BASES.fireworks,intervalMs:0});
+@@ -145,7 +149,7 @@ export default function Arena(){
+    </section>:<>
+     {!state||state.status==='lobby'?<><div className="workflow"><span className="current"><b>1</b> Configure agents</span><span className="workflow-line"/><span><b>2</b> Run the market</span><span className="workflow-line"/><span><b>3</b> Compare results</span></div><div className="setup-layout"><section className="agent-configs"><div className="section-head outside"><h2>Your lineup <span className="count-badge">{configs.length}/{MAX_AGENTS}</span></h2><button className="text-button" disabled={locked||configs.length>=MAX_AGENTS} onClick={()=>setConfigs([...configs,{...additional(),name:'Agent '+(configs.length+1)}])}><Plus size={14}/> Add agent</button></div>
+      {!(providerReady?.sail&&!providerReady.fireworks)&&<div className="field"><label htmlFor="agent-lineup">Preset lineup</label><select id="agent-lineup" value={lineup} disabled={locked||busy} onChange={e=>chooseLineup(e.target.value as FireworksLineup)}><option value="strategy">Strategy experiment · 9 agents</option><option value="classic">Classic · 6 agents</option></select></div>}
+-     <p className="lineup-intro">{providerReady?.sail&&!providerReady.fireworks?'Six Sail agents share the arena’s provider access.':lineup==='strategy'?'MiniMax M3 and Kimi K3.1 Pro each have two seats at the same reasoning effort. The + strategy seat can automate its orders between model replies.':'The original six Fireworks seats include GLM 5.3 and GLM 5.3 Flash at low and medium effort.'}</p>
++     <p className="lineup-intro">{providerReady?.sail&&!providerReady.fireworks?'Six Sail agents share the arena’s provider access.':lineup==='strategy'?'MiniMax M3 and GLM 5.3 high each have two seats at the same reasoning effort. The + strategy seat can automate its orders between model replies.':'The original six Fireworks seats include GLM 5.3 and GLM 5.3 Flash at low and medium effort.'}</p>
+      {configs.map((c,index)=>c.preset?<ProvidedAgentCard key={c.uid} config={c} index={index} locked={locked} available={providerReady?.[c.provider as ProvidedAgent['provider']]??null} remove={()=>setConfigs(configs.filter(x=>x.uid!==c.uid))}/>:<article className="surface config-card" key={c.uid}><div className="config-heading"><div className="agent-symbol" style={{'--agent-color':COLORS[index]} as React.CSSProperties}>{String(index+1).padStart(2,'0')}</div><div className="agent-name-input"><label htmlFor={'name-'+c.uid}>AGENT {String(index+1).padStart(2,'0')}</label><input id={'name-'+c.uid} aria-label={'Agent '+(index+1)+' name'} disabled={locked} value={c.name} maxLength={32} onChange={e=>edit(c.uid,{name:e.target.value})}/></div><span className="tag">{c.provider==='baseline'?'BASELINE':c.provider==='external'?'MCP':'MODEL'}</span><button className="icon-button" aria-label={'Remove '+c.name} disabled={locked||configs.length===1} onClick={()=>setConfigs(configs.filter(x=>x.uid!==c.uid))}><Trash2 size={14}/></button></div><div className="config-body"><div className="field-row"><div className="field"><label htmlFor={'provider-'+c.uid}>Provider</label><select id={'provider-'+c.uid} disabled={locked} value={c.provider} onChange={e=>switchProvider(c.uid,e.target.value as Config['provider'])}>{Object.entries(NAMES).map(([id,n])=><option value={id} key={id}>{n}</option>)}</select></div><div className="field"><label htmlFor={'model-'+c.uid}>{c.provider==='baseline'?'Strategy':c.provider==='external'?'Connection':'Model ID'}</label>{c.provider==='baseline'?<select id={'model-'+c.uid} disabled={locked} value={c.strategy} onChange={e=>edit(c.uid,{strategy:e.target.value as Config['strategy']})}>{Object.entries(STRATEGIES).map(([id,n])=><option value={id} key={id}>{n}</option>)}</select>:c.provider==='external'?<div className="external-field"><Braces size={14}/> Connect using agent token</div>:<input id={'model-'+c.uid} disabled={locked} value={c.model} placeholder={c.provider==='sail'?'e.g. zai-org/GLM-5.3':c.provider==='fireworks'?'accounts/…/models/…':'Your deployed model ID'} onChange={e=>edit(c.uid,{model:e.target.value})}/>}</div></div>
+       {c.provider==='baseline'?<div className="strategy-note"><Sparkles size={13}/><p>{c.strategy==='maker'?'Chooses its own opening quotes, then follows traded prices and inventory.':c.strategy==='momentum'?'Follows the last price move and takes available quotes.':'Uses recent executed prices as its reference and chooses its own quotes when no trades exist.'}<span>No API key needed.</span></p></div>:c.provider==='external'?<div className="strategy-note"><Braces size={14}/><p>Create an API lobby to copy this agent’s credentials. Run your own agent loop through MCP or REST.</p></div>:<><div className="field"><label htmlFor={'url-'+c.uid}>API base URL {c.provider==='modal'&&<span>your deployed OpenAI-compatible endpoint</span>}</label><input id={'url-'+c.uid} disabled={locked||c.provider!=='modal'} value={c.baseUrl} placeholder="https://your-app.modal.run/v1" onChange={e=>edit(c.uid,{baseUrl:e.target.value})}/></div><div className="field"><label htmlFor={'key-'+c.uid}>API key <span>{c.provider==='modal'?'endpoint key, if required':'kept in memory only'}</span></label><div className="secret-input"><input id={'key-'+c.uid} type={revealed.includes(c.uid)?'text':'password'} autoComplete="off" disabled={locked} placeholder={c.provider==='modal'?'Optional endpoint bearer key':'Paste your provider API key'} value={c.apiKey} onChange={e=>edit(c.uid,{apiKey:e.target.value})}/><button aria-label={revealed.includes(c.uid)?'Hide API key':'Show API key'} onClick={()=>toggle(c.uid,setRevealed)}>{revealed.includes(c.uid)?<EyeOff size={14}/>:<Eye size={14}/>}</button></div></div><div className="model-connection"><span><ShieldCheck size={12}/> Keys never enter game records or exports.</span><button className={`text-button ${testStatus[c.uid]==='failed'?'danger':''}`} disabled={busy||testStatus[c.uid]==='testing'} onClick={()=>test(c)}>{testStatus[c.uid]==='testing'?<Loader2 className="spin" size={12}/>:<Radio size={12}/>} {testStatus[c.uid]&&testStatus[c.uid]!=='failed'&&testStatus[c.uid]!=='testing'?testStatus[c.uid]:'Test connection'}</button></div></>}
+       <button className="advanced-toggle" onClick={()=>toggle(c.uid,setAdvanced)}><Settings2 size={12}/> {advanced.includes(c.uid)?'Hide settings':'Agent settings'}<ChevronDown size={12}/><span>{c.intervalMs?c.intervalMs/1000+'s decisions':'back-to-back decisions'}</span></button>{advanced.includes(c.uid)&&<div className="advanced-fields"><div className="field-row"><div className="field"><label htmlFor={'interval-'+c.uid}>Decision interval (seconds) <span>0 = next decision as soon as the previous one lands</span></label><input id={'interval-'+c.uid} type="number" disabled={locked} min="0" max="10" step="0.5" value={c.intervalMs/1000} onChange={e=>edit(c.uid,{intervalMs:Math.round(Number(e.target.value)*1000)})}/></div>{!['baseline','external'].includes(c.provider)&&<><div className="field"><label htmlFor={'temp-'+c.uid}>Temperature</label><input id={'temp-'+c.uid} disabled={locked} type="number" min="0" max="2" step=".1" value={c.temperature} onChange={e=>edit(c.uid,{temperature:Number(e.target.value)})}/></div><div className="field"><label htmlFor={'tokens-'+c.uid}>Max output tokens</label><input id={'tokens-'+c.uid} disabled={locked} type="number" min="64" max="4096" step="64" value={c.maxTokens} onChange={e=>edit(c.uid,{maxTokens:Number(e.target.value)})}/></div>{(c.provider==='fireworks'||c.provider==='sail')&&!c.preset&&<div className="field"><label htmlFor={'effort-'+c.uid}>Reasoning effort <span>recorded per decision</span></label><select id={'effort-'+c.uid} disabled={locked} value={c.reasoningEffort} onChange={e=>edit(c.uid,{reasoningEffort:e.target.value})}><option value="">Provider default</option><option value="none">none</option><option value="low">low</option><option value="medium">medium</option><option value="high">high</option></select></div>}</>}</div>{!['baseline','external'].includes(c.provider)&&<div className="field"><label htmlFor={'tools-'+c.uid}>Trading tools</label><select id={'tools-'+c.uid} disabled={locked} value={c.strategyTools?'strategy':'orders'} onChange={e=>edit(c.uid,{strategyTools:e.target.value==='strategy'})}><option value="orders">Direct orders</option><option value="strategy">Direct orders and standing strategies</option></select><label htmlFor={'prompt-'+c.uid}>Strategy instructions <span>optional</span></label><textarea id={'prompt-'+c.uid} disabled={locked} value={c.prompt} rows={3} maxLength={4000} placeholder="Try to earn the spread while keeping inventory small…" onChange={e=>edit(c.uid,{prompt:e.target.value})}/></div>}</div>}
+diff --git a/lib/arena/presets.ts b/lib/arena/presets.ts
+index 3dfffc2..aedb4d9 100644
+--- a/lib/arena/presets.ts
++++ b/lib/arena/presets.ts
+@@ -13,9 +13,15 @@ export const DEFAULT_AGENTS:ProvidedAgent[] = [
+  {preset:'fw-glm-low',name:'GLM 5.3 · low',provider:'fireworks',model:FW+'glm-5p3',size:'Z.ai · 743B · reasoning low',intervalMs:0,reasoningEffort:'low'},
+  {preset:'fw-minimax',name:'MiniMax M3 · low',provider:'fireworks',model:FW+'minimax-m3',size:'MiniMax · 428B MoE · 23B active · reasoning low',intervalMs:0,reasoningEffort:'low'},
+  {preset:'fw-minimax-strategy',name:'MiniMax M3 · low + strategy',provider:'fireworks',model:FW+'minimax-m3',size:'MiniMax · 428B MoE · 23B active · reasoning low · plan and strategy tools',intervalMs:0,reasoningEffort:'low',strategyTools:true},
+- {preset:'fw-gpt-oss',name:'gpt-oss-120b · medium',provider:'fireworks',model:FW+'gpt-oss-120b',size:'OpenAI · 116B · reasoning medium',intervalMs:0,reasoningEffort:'medium'},
++ {preset:'fw-inkling-small',name:'Inkling 2 Small · low',provider:'fireworks',model:FW+'inkling-2-small',size:'Thinking Machines · Inkling 2 Small · reasoning low',intervalMs:0,reasoningEffort:'low'},
+  {preset:'fw-muse-spark',name:'Muse Spark Open · medium',provider:'fireworks',model:FW+'muse-spark-open',size:'Meta · 816B MoE · 42B active · reasoning medium',intervalMs:0,reasoningEffort:'medium'},
+  {preset:'fw-glm-high',name:'GLM 5.3 · high',provider:'fireworks',model:FW+'glm-5p3',size:'Z.ai · 743B · reasoning high',intervalMs:0,reasoningEffort:'high'},
++ {preset:'fw-glm-high-strategy',name:'GLM 5.3 · high + strategy',provider:'fireworks',model:FW+'glm-5p3',size:'Z.ai · 743B · reasoning high',intervalMs:0,reasoningEffort:'high',strategyTools:true},
++];
++
++// Resolve saved games using their original preset identifiers; these seats are not offered in the new default lineup.
++const RETIRED_AGENTS:ProvidedAgent[] = [
++ {preset:'fw-gpt-oss',name:'gpt-oss-120b · medium',provider:'fireworks',model:FW+'gpt-oss-120b',size:'OpenAI · 116B · reasoning medium',intervalMs:0,reasoningEffort:'medium'},
+  {preset:'fw-kimi-pro-high',name:'Kimi K3.1 Pro · high',provider:'fireworks',model:FW+'kimi-k3p1-pro',size:'Moonshot · 2.8T MoE · 104B active · reasoning high',intervalMs:0,reasoningEffort:'high'},
+  {preset:'fw-kimi-pro-strategy',name:'Kimi K3.1 Pro · high + strategy',provider:'fireworks',model:FW+'kimi-k3p1-pro',size:'Moonshot · 2.8T MoE · 104B active · reasoning high · plan and strategy tools',intervalMs:0,reasoningEffort:'high',strategyTools:true},
+ ];
+@@ -40,7 +46,7 @@ export const SAIL_AGENTS:ProvidedAgent[] = [
+ ];
+ export const FIREWORKS_LINEUPS = {strategy: DEFAULT_AGENTS, classic: CLASSIC_AGENTS};
+ export type FireworksLineup = keyof typeof FIREWORKS_LINEUPS;
+-export function defaultAgent(preset:unknown){return DEFAULT_AGENTS.find(a=>a.preset===preset)??CLASSIC_AGENTS.find(a=>a.preset===preset)??SAIL_AGENTS.find(a=>a.preset===preset);}
++export function defaultAgent(preset:unknown){return DEFAULT_AGENTS.find(a=>a.preset===preset)??CLASSIC_AGENTS.find(a=>a.preset===preset)??SAIL_AGENTS.find(a=>a.preset===preset)??RETIRED_AGENTS.find(a=>a.preset===preset);}
+ export function providedLineup(fireworks:boolean,sail:boolean,lineup:FireworksLineup='strategy') {
+  const agents = fireworks || !sail ? FIREWORKS_LINEUPS[lineup] : SAIL_AGENTS;
+  return {agents,available:fireworks||sail,providers:{fireworks,sail}};
+diff --git a/tests/arena-api.test.mjs b/tests/arena-api.test.mjs
+index 6882696..64c3513 100644
+--- a/tests/arena-api.test.mjs
++++ b/tests/arena-api.test.mjs
+@@ -39,10 +39,10 @@ assert.deepEqual([cacheSeat.cachedPromptTokens,cacheSeat.cacheReportedPromptToke
+ assert.equal(report.decisions.find(row=>row.decisionId==='cache-hit').cachedPromptTokens,6);
+ console.log('PASS: REST + MCP discovery, registration, ownership, token privacy, 16 concurrent orders, cancellations, duplicate receipts, origin checks, and external telemetry.');
+ 
+-const defaults=await api('defaults');assert.equal(defaults.agents.length,9);assert.equal(new Set(defaults.agents.map(a=>a.model)).size,6);assert.equal(typeof defaults.available,'boolean');assert.ok(!JSON.stringify(defaults).includes('apiKey'));
++const defaults=await api('defaults');assert.equal(defaults.agents.length,8);assert.equal(new Set(defaults.agents.map(a=>a.model)).size,5);assert.equal(typeof defaults.available,'boolean');assert.ok(!JSON.stringify(defaults).includes('apiKey'));
+ const classic=await api('defaults?lineup=classic');assert.equal(classic.status,200);assert.equal(classic.agents.length,6);
+ assert.equal(classic.agents.find(a=>a.preset==='fw-kimi-pro').reasoningEffort,'low');
+-assert.equal(defaults.agents.find(a=>a.preset==='fw-kimi-pro-high').reasoningEffort,'high');
++assert.equal(defaults.agents.find(a=>a.preset==='fw-glm-high-strategy').reasoningEffort,'high');
+ assert.deepEqual((await api('defaults?lineup=strategy')).agents,defaults.agents);assert.equal((await api('defaults?lineup=other')).status,400);
+ assert.equal(rules.maxAgents,10);assert.equal((await api('rules?botMode=market_relative')).maxAgents,10);
+ const classicGame=await api('games','POST',{agents:classic.agents});
+@@ -50,11 +50,11 @@ assert.equal(classicGame.status,201);assert.equal(classicGame.state.agents.lengt
+ const presets=defaults.agents;
+ assert.equal((await api('games','POST',{botMode:'hidden_center',agents:[{...presets[0],model:'other'}]})).status,400);
+ assert.equal((await api('games','POST',{botMode:'hidden_center',agents:[{...presets[0]},{...presets[0],name:'Copy'}]})).status,400);
+-const presetGame=await api('games','POST',{botMode:'hidden_center',agents:presets});assert.equal(presetGame.status,201);assert.equal(presetGame.state.agents.length,9);
++const presetGame=await api('games','POST',{botMode:'hidden_center',agents:presets});assert.equal(presetGame.status,201);assert.equal(presetGame.state.agents.length,8);
+ await api('games/'+presetGame.state.id+'/start','POST',{},presetGame.hostToken);
+ const wrongConfig=await api('games/'+presetGame.state.id+'/decide','POST',{config:{provider:presets[0].provider,model:presets[0].model,apiKey:'TEST_ONLY',prompt:'override'}},presetGame.agentTokens[0].token);assert.equal(wrongConfig.status,400);assert.match(wrongConfig.error,/fixed server configuration/);
+ const custom=await api('games','POST',{botMode:'hidden_center',agents:[{name:'Own key',provider:presets[0].provider,model:presets[0].model}]});await api('games/'+custom.state.id+'/start','POST',{},custom.hostToken);assert.equal((await api('games/'+custom.state.id+'/decide','POST',{},custom.agentTokens[0].token)).status,400);
+-console.log('PASS: nine fixed default slots, no duplicate slots, no client override, and custom agents never inherit the shared key.');
++console.log('PASS: eight fixed default slots, no duplicate slots, no client override, and custom agents never inherit the shared key.');
+ 
+ const memoryGame=await api('games','POST',{botMode:'hidden_center',agents:Array.from({length:4},(_,i)=>({name:'Memory '+i,provider:'baseline',strategy:'maker',intervalMs:500}))});
+ assert.equal(memoryGame.status,201);const memoryId=memoryGame.state.id;
+diff --git a/tests/arena-engine.test.ts b/tests/arena-engine.test.ts
+index 1ffd772..2f09904 100644
+--- a/tests/arena-engine.test.ts
++++ b/tests/arena-engine.test.ts
+@@ -56,23 +56,26 @@ test('six provided presets span speeds with one large-model control, pin models
+  assert.equal(g.agents.find(a=>a.preset==='fw-kimi-pro')?.name,'Kimi K3.1 Pro · low');
+ });
+ 
+-test('nine provided presets: seven plain agents across six labs and four reasoning tiers, plus two strategy-tool twins',async()=>{
+- const {DEFAULT_AGENTS}=await import('../lib/arena/presets.ts');
+- assert.equal(DEFAULT_AGENTS.length,9);
++test('eight provided presets: six plain agents across five labs and four reasoning tiers, plus two strategy-tool twins',async()=>{
++ const {DEFAULT_AGENTS,defaultAgent}=await import('../lib/arena/presets.ts');
++ assert.equal(DEFAULT_AGENTS.length,8);
++ assert.ok(!DEFAULT_AGENTS.some(a=>/kimi|gpt-oss/.test(a.model)));
++ assert.equal(DEFAULT_AGENTS.find(a=>a.preset==='fw-inkling-small')?.model,'accounts/fireworks/models/inkling-2-small');
++ for(const id of ['fw-gpt-oss','fw-kimi-pro-high','fw-kimi-pro-strategy'])assert.ok(defaultAgent(id),'retired presets still resolve saved games');
+  const specs=DEFAULT_AGENTS.map(a=>({...a}));
+  const g=createGame('preset-fixture','host','',specs,1000);
+- assert.equal(g.agents.filter(a=>a.preset).length,9);
+- assert.equal(new Set(DEFAULT_AGENTS.map(a=>a.size.split(' · ')[0])).size,6,'six labs');
++ assert.equal(g.agents.filter(a=>a.preset).length,8);
++ assert.equal(new Set(DEFAULT_AGENTS.map(a=>a.size.split(' · ')[0])).size,5,'five labs');
+  assert.ok(DEFAULT_AGENTS.every(a=>a.provider==='fireworks'&&a.model.startsWith('accounts/fireworks/models/')),'full Fireworks model paths');
+  assert.ok(!DEFAULT_AGENTS.some(a=>/nemotron|qwen/i.test(a.model)),'no Nemotron or Qwen slot');assert.deepEqual([...new Set(DEFAULT_AGENTS.filter(a=>/flash/i.test(a.model)).map(a=>a.preset))],['fw-deepseek-flash'],'one Flash-class model');
+  // Every slot states its effort (the provider default can spend the whole completion on thinking); the plain agents span all four tiers.
+  const plain=DEFAULT_AGENTS.filter(a=>!a.strategyTools),twins=DEFAULT_AGENTS.filter(a=>a.strategyTools);
+- assert.equal(plain.length,7);assert.deepEqual(['none','low','medium','high'].map(tier=>plain.filter(a=>a.reasoningEffort===tier).length),[1,2,2,2]);
++ assert.equal(plain.length,6);assert.deepEqual(['none','low','medium','high'].map(tier=>plain.filter(a=>a.reasoningEffort===tier).length),[1,3,1,1]);
+  assert.deepEqual(plain.filter(a=>a.model.endsWith('/glm-5p3')).map(a=>a.reasoningEffort),['low','high'],'one model at two reasoning budgets');
+  // Each strategy-tool agent plays beside an untreated control: same model, same reasoning effort, same everything else.
+- assert.deepEqual(twins.map(a=>a.preset),['fw-minimax-strategy','fw-kimi-pro-strategy']);
+- for(const twin of twins){const control=plain.find(a=>a.model===twin.model)!;assert.equal(control.reasoningEffort,twin.reasoningEffort);assert.equal(control.intervalMs,twin.intervalMs);assert.equal(control.maxTokens,twin.maxTokens);assert.equal(twin.name,control.name+' + strategy');}
+- assert.deepEqual(g.agents.filter(a=>a.strategyTools).map(a=>a.preset),['fw-minimax-strategy','fw-kimi-pro-strategy'],'the flag comes from the preset, not the client');
++ assert.deepEqual(twins.map(a=>a.preset),['fw-minimax-strategy','fw-glm-high-strategy']);
++ for(const twin of twins){const control=plain.find(a=>a.model===twin.model&&a.reasoningEffort===twin.reasoningEffort)!;assert.equal(control.reasoningEffort,twin.reasoningEffort);assert.equal(control.intervalMs,twin.intervalMs);assert.equal(control.maxTokens,twin.maxTokens);assert.equal(twin.name,control.name+' + strategy');}
++ assert.deepEqual(g.agents.filter(a=>a.strategyTools).map(a=>a.preset),['fw-minimax-strategy','fw-glm-high-strategy'],'the flag comes from the preset, not the client');
+  const pinned=createGame('pinned','h','',[{...plain[0],strategyTools:true},{...twins[0],strategyTools:false}],1000);
+  assert.deepEqual(pinned.agents.filter(a=>a.strategyTools).map(a=>a.preset),[twins[0].preset]);
+  assert.throws(()=>createGame('x','h','',[{...plain[0],strategyTools:'yes' as any}],1000),/strategyTools must be a boolean/);

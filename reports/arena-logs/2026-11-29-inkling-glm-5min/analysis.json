@@ -1,0 +1,312 @@
+{
+  "gameId": "game_68a0ed6b-f07b-47e1-8e88-1f925ac10b89",
+  "durationSeconds": 300.0,
+  "settlementPrice": 40.69,
+  "fills": 198,
+  "contracts": 2418,
+  "allBalancesReconciled": true,
+  "seats": [
+    {
+      "name": "Muse Spark Open · medium",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "preset": "fw-muse-spark",
+      "strategyTools": false,
+      "pnl": 9291.64,
+      "finalPosition": -995,
+      "filledQuantity": 1013,
+      "calls": 224,
+      "serverRecords": 224,
+      "successfulReplies": 223,
+      "emptyActionReplies": 0,
+      "medianSuccessfulReplySeconds": 0.582,
+      "successfulToolCalls": {
+        "get_order_book": 31,
+        "place_order": 52,
+        "get_atlas_history": 25,
+        "wait": 157,
+        "get_fills": 4,
+        "cancel_all": 3,
+        "cancel_order": 1,
+        "get_position": 2,
+        "get_rules": 1
+      },
+      "providerAndToolErrors": {
+        "Game ended before the model replied; no action was executed.": 1
+      },
+      "strategyInstalls": 0,
+      "program": null,
+      "automaticErrors": {},
+      "promptTokens": 6347050,
+      "completionTokens": 55526,
+      "cachedPromptTokens": 6154752,
+      "reconciled": true
+    },
+    {
+      "name": "GLM 5.3 · low",
+      "model": "accounts/fireworks/models/glm-5p3",
+      "preset": "fw-glm-low",
+      "strategyTools": false,
+      "pnl": 5209.42,
+      "finalPosition": -558,
+      "filledQuantity": 652,
+      "calls": 263,
+      "serverRecords": 263,
+      "successfulReplies": 262,
+      "emptyActionReplies": 0,
+      "medianSuccessfulReplySeconds": 0.9375,
+      "successfulToolCalls": {
+        "place_order": 17,
+        "replace_order": 11,
+        "get_atlas_history": 2,
+        "get_fills": 1,
+        "wait": 234,
+        "get_position": 2,
+        "get_order_book": 1,
+        "cancel_order": 1
+      },
+      "providerAndToolErrors": {
+        "Game ended before the model replied; no action was executed.": 1
+      },
+      "strategyInstalls": 0,
+      "program": null,
+      "automaticErrors": {},
+      "promptTokens": 5186438,
+      "completionTokens": 9069,
+      "cachedPromptTokens": 5138358,
+      "reconciled": true
+    },
+    {
+      "name": "Inkling 2 Small · low",
+      "model": "accounts/fireworks/models/inkling-2-small",
+      "preset": "fw-inkling-small",
+      "strategyTools": false,
+      "pnl": 777.28,
+      "finalPosition": -83,
+      "filledQuantity": 87,
+      "calls": 376,
+      "serverRecords": 376,
+      "successfulReplies": 375,
+      "emptyActionReplies": 0,
+      "medianSuccessfulReplySeconds": 0.635,
+      "successfulToolCalls": {
+        "place_order": 21,
+        "wait": 305,
+        "get_order_book": 4,
+        "get_atlas_history": 43,
+        "cancel_order": 7,
+        "get_position": 1
+      },
+      "providerAndToolErrors": {
+        "POST_ONLY_WOULD_CROSS: order would immediately execute.": 1,
+        "Game ended before the model replied; no action was executed.": 1
+      },
+      "strategyInstalls": 0,
+      "program": null,
+      "automaticErrors": {},
+      "promptTokens": 12554213,
+      "completionTokens": 25155,
+      "cachedPromptTokens": 12218368,
+      "reconciled": true
+    },
+    {
+      "name": "MiniMax M3 · low + strategy",
+      "model": "accounts/fireworks/models/minimax-m3",
+      "preset": "fw-minimax-strategy",
+      "strategyTools": true,
+      "pnl": 1.2,
+      "finalPosition": 0,
+      "filledQuantity": 30,
+      "calls": 251,
+      "serverRecords": 251,
+      "successfulReplies": 250,
+      "emptyActionReplies": 0,
+      "medianSuccessfulReplySeconds": 0.975,
+      "successfulToolCalls": {
+        "set_plan": 1,
+        "place_order": 32,
+        "get_order_book": 8,
+        "get_atlas_history": 10,
+        "wait": 190,
+        "replace_order": 13,
+        "cancel_all": 10,
+        "cancel_order": 1
+      },
+      "providerAndToolErrors": {
+        "Order not found, already filled, or not owned by this agent.": 11,
+        "Game ended before the model replied; no action was executed.": 1
+      },
+      "strategyInstalls": 0,
+      "program": {
+        "versions": 0,
+        "status": "none",
+        "actions": 0,
+        "rejected": 0,
+        "makerFills": 0,
+        "makerQuantity": 0,
+        "takerQuantity": 0
+      },
+      "automaticErrors": {},
+      "promptTokens": 9923621,
+      "completionTokens": 41944,
+      "cachedPromptTokens": 9703706,
+      "reconciled": true
+    },
+    {
+      "name": "GLM 5.3 · high",
+      "model": "accounts/fireworks/models/glm-5p3",
+      "preset": "fw-glm-high",
+      "strategyTools": false,
+      "pnl": -47.7,
+      "finalPosition": 5,
+      "filledQuantity": 119,
+      "calls": 205,
+      "serverRecords": 205,
+      "successfulReplies": 203,
+      "emptyActionReplies": 0,
+      "medianSuccessfulReplySeconds": 0.752,
+      "successfulToolCalls": {
+        "place_order": 14,
+        "cancel_order": 3,
+        "get_order_book": 1,
+        "get_atlas_history": 3,
+        "wait": 176,
+        "get_fills": 5,
+        "replace_order": 11
+      },
+      "providerAndToolErrors": {
+        "Order not found, already filled, or not owned by this agent.": 2,
+        "POST_ONLY_WOULD_CROSS: order would immediately execute.": 1,
+        "The model produced no trading decision (possibly exhausted its token budget).": 1,
+        "Game ended before the model replied; no action was executed.": 1
+      },
+      "strategyInstalls": 0,
+      "program": null,
+      "automaticErrors": {},
+      "promptTokens": 3560349,
+      "completionTokens": 21552,
+      "cachedPromptTokens": 3512938,
+      "reconciled": true
+    },
+    {
+      "name": "GLM 5.3 · high + strategy",
+      "model": "accounts/fireworks/models/glm-5p3",
+      "preset": "fw-glm-high-strategy",
+      "strategyTools": true,
+      "pnl": -107.05,
+      "finalPosition": 25,
+      "filledQuantity": 161,
+      "calls": 41,
+      "serverRecords": 41,
+      "successfulReplies": 36,
+      "emptyActionReplies": 0,
+      "medianSuccessfulReplySeconds": 1.9365,
+      "successfulToolCalls": {
+        "set_plan": 1,
+        "set_strategy": 7,
+        "get_order_book": 3,
+        "get_atlas_history": 3,
+        "get_strategy": 1,
+        "wait": 22,
+        "get_fills": 1,
+        "replace_order": 2
+      },
+      "providerAndToolErrors": {
+        "The model produced no trading decision (possibly exhausted its token budget).": 3,
+        "Provider timed out. The game clock keeps running.": 1,
+        "Game ended before the model replied; no action was executed.": 1
+      },
+      "strategyInstalls": 7,
+      "program": {
+        "versions": 7,
+        "status": "stopped",
+        "actions": 106,
+        "rejected": 97,
+        "makerFills": 23,
+        "makerQuantity": 161,
+        "takerQuantity": 0
+      },
+      "automaticErrors": {
+        "POST_ONLY_WOULD_CROSS: order would immediately execute.": 97
+      },
+      "promptTokens": 460758,
+      "completionTokens": 27015,
+      "cachedPromptTokens": 433088,
+      "reconciled": true
+    },
+    {
+      "name": "DeepSeek V4.1 Flash · off",
+      "model": "accounts/fireworks/models/deepseek-v4p1-flash-1017",
+      "preset": "fw-deepseek-flash",
+      "strategyTools": false,
+      "pnl": -2741.33,
+      "finalPosition": 298,
+      "filledQuantity": 516,
+      "calls": 140,
+      "serverRecords": 140,
+      "successfulReplies": 139,
+      "emptyActionReplies": 1,
+      "medianSuccessfulReplySeconds": 1.351,
+      "successfulToolCalls": {
+        "place_order": 28,
+        "get_order_book": 51,
+        "replace_order": 15,
+        "get_atlas_history": 2,
+        "get_fills": 1,
+        "get_position": 2,
+        "wait": 38,
+        "cancel_order": 4
+      },
+      "providerAndToolErrors": {
+        "POST_ONLY_WOULD_CROSS: order would immediately execute.": 4,
+        "Order not found, already filled, or not owned by this agent.": 2,
+        "Game ended before the model replied; no action was executed.": 1
+      },
+      "strategyInstalls": 0,
+      "program": null,
+      "automaticErrors": {},
+      "promptTokens": 4748244,
+      "completionTokens": 51891,
+      "cachedPromptTokens": 4533520,
+      "reconciled": true
+    },
+    {
+      "name": "MiniMax M3 · low",
+      "model": "accounts/fireworks/models/minimax-m3",
+      "preset": "fw-minimax",
+      "strategyTools": false,
+      "pnl": -14025.77,
+      "finalPosition": 1488,
+      "filledQuantity": 2078,
+      "calls": 220,
+      "serverRecords": 220,
+      "successfulReplies": 218,
+      "emptyActionReplies": 0,
+      "medianSuccessfulReplySeconds": 0.99,
+      "successfulToolCalls": {
+        "place_order": 132,
+        "get_order_book": 19,
+        "get_atlas_history": 26,
+        "cancel_order": 26,
+        "wait": 37
+      },
+      "providerAndToolErrors": {
+        "POST_ONLY_WOULD_CROSS: order would immediately execute.": 1,
+        "The model produced no trading decision (possibly exhausted its token budget).": 1,
+        "The tool call arguments were not a valid JSON object, so nothing was executed (received: {\"side\": \"sell\"). Send the call again with complete arguments.": 1,
+        "Game ended before the model replied; no action was executed.": 1
+      },
+      "strategyInstalls": 0,
+      "program": null,
+      "automaticErrors": {},
+      "promptTokens": 5500597,
+      "completionTokens": 50638,
+      "cachedPromptTokens": 5361995,
+      "reconciled": true
+    }
+  ],
+  "limitations": [
+    "Single round per duration, with different random markets; not evidence of a causal duration effect.",
+    "P&L curves use the same final revealed C for every point; this is retrospective valuation, not information available to models.",
+    "Strategy tools are optional; compare actual installations and automated fills, not seat labels alone."
+  ]
+}

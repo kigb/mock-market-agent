@@ -1,0 +1,320 @@
+[
+  {
+    "run": "30A",
+    "preset": "fw-glm-high-strategy",
+    "seconds": 588.096,
+    "decisionId": "9bcd045d-0074-4687-9e24-b83fd1b98b0e",
+    "note": "I'm flat at -450 realized, but the analysis is now clear: early Atlas sells executed at 41.3–41.5 (sell limits ≥ 41.3 ⇒ C ≥ 36.3), and no Atlas buys lifted asks above ~41.8 for a long stretch (⇒ C < ~46.8). So C ∈ [36, 47], likely ~41 — the crash to 20 was pure panic, and the current 26.5 ask is far below fair value. I need to get long aggressively. Checking the book for available asks.",
+    "reasoning": "I'm flat now, P&L -450.67 (realized losses). The market is repricing upward toward C. If C ≥ 36, buying at 26.5 is still profitable. The ask at 26.5 — I just took 15. Now book: bid 23.4, ask 26.5 (maybe more size). I should get long again — buy at 26.5 if still available, since C is likely much higher. Let me check the book and buy more.\n\nActually let me think about C more carefully. Early Atlas sells executed at 41.3-41.5 (hitting resting bids). Those sells had limits ≥ bid price; their limits are C + offset where offset ∈ [-5, +5]. A sell executes if its limit ≥ resting bid. The resting bids at 41.3-41.5 were hit, meaning sell limits ≥ 41.3, so C ≥ 36.3. Also no Atlas buys lifted asks at 40.87-41.8 for a while — buy limits < 40.87, so C < 45.87. So C ∈ [36.3, 45.87]. Hmm, but wait — actually the early sells at 41.3-41.5: those were the first 17 fills. Actually the very first fills were at 44.5/49.7 spread. The 17 fills included buys and sells presumably.\n\nActually more carefully: C ∈ [36.3, 45.9] roughly. The crash to 20 was driven by other agents' panic (or their own inference errors), not Atlas. Atlas buys with limits C±5 ≥ 31.3 would eat asks below 31.3. That's why asks at 20.9-23 got eaten by buys. And no Atlas sells hit bids at 20-22.4 because sell limits C-5 ≥ 31.3 > 22.4. Consistent.\n\nSo C ∈ [36.3, 45.9]. Midpoint ~41. Current price 26.5. Huge upside! I should buy aggressively at 26.5 and hold. The market will converge toward C as other agents figure it out.\n\nBut wait — why did the market crash to 20 in the first place? Other agents presumably inferred wrongly. But now the market is racing up (bid 23.4, ask 26.5). Other agents are buying too. The price will converge to ~C eventually. With 20 minutes left, buying at 26.5 with C ≥ 36 is +9.8 per contract minimum.\n\nRisk: my inference could be wrong. Let me double check the early sells. The first 17 Atlas fills: at 44.5/49.7 book. I don't know sides for sure — the history showed \"Atlas sell 5 @ 41.5 → other-2\" etc. for fills 18-28. Those were sells hitting bids at 41.3-41.5. Sell limit ≥ 41.3 → C ≥ 36.3. Solid.\n\nAlso buys: \"Atlas buy 5 @ 40.62 → you\" — buy limit ≥ 40.62? No wait, a buy executes at resting asks ≤ its limit. My ask was 40.62, buy filled at 40.62, so buy limit ≥ 40.62 → C ≥ 35.62. Consistent.\n\nAnd the absence of buys lifting asks at 41.8+ for a period: buy limits < 41.8 → C < 46.8.\n\nSo C ∈ [36.3, 46.8], likely ~41 (also the initial trading range 41-44.5 was probably near C).\n\nCurrent ask 26.5. Buy! I'll take whatever's available up to ~35. Let me check the book first, then buy aggressively. Position cap: quantity limits per order 1-1000, position bounds? \"Obey the per-game quantity and reserved position bounds\" — maxPosition in strategy was up to 100. Game rules don't state explicit position limit besides strategy maxPosition. I'll buy a solid size, e.g., 50-100 contracts at up to 35.\n\nActually careful: I have 20 minutes left. If C ~41, buying 100 at 26.5 nets +1450. But if my inference is wrong... the evidence is strong. Let me be aggressive but not insane: target position ~60-80.\n\nLet me check the book for available asks.",
+    "actions": [
+      {
+        "action": "get_order_book",
+        "ok": true
+      }
+    ],
+    "source": "2026-11-29-inkling-glm-30min/round-trace.json.gz"
+  },
+  {
+    "run": "30A",
+    "preset": "fw-glm-high",
+    "seconds": 865.413,
+    "decisionId": "d57dc955-bcbf-4507-8586-ce887c400d63",
+    "note": "Now I have the full picture: Atlas buys have filled at asks up to 26.4 (implying C ≥ 21.4) and Atlas sells at bids of 24.06–24.16 (implying C ≤ 29.1), with the flow clusters symmetric around ~25.2 — my best estimate of C. My short 126 (sold mostly at 26.25) is profitable at that estimate, and my bid at 24.16 buys below C while my ask at 26.25 sells above C. I'll keep the spread running.",
+    "reasoning": "Now I have full data. Key observations:\n\n- Atlas buys filled at asks up to 26.4 (multiple, maker \"you\"). A buy fills at ask ≤ its limit. So limits ≥ 26.4 exist → C ≥ 21.4.\n- Atlas sells filled at bids 24.06–24.16 (maker \"you\" and other-1). A sell fills at bid ≥ its limit → limit ≤ 24.16 → C ≤ 29.16.\n- Highest buy fill: 26.4 → C ≥ 21.4. Lowest sell fill recently: 24.06 → C ≤ 29.06.\n\nHmm, that's a wide range. But statistically: buys cluster at 20.9-23.5 and 26.4; sells cluster at 24.06-24.16 and earlier 41-49 (when market was high).\n\nActually the informative ones: recent sells at 24.1 mean C ≤ 29.1. Recent buys at 26.4 mean C ≥ 21.4. The distribution of offsets is symmetric t with 59% within ±1. Buys at 26.4 with C=21.4 would need +5 offset (max). Multiple buys at 26.4 (about 8 of them) suggests C is closer to 26.4. Similarly sells at 24.1 suggest C close to 24.1 from above... wait sells at 24.1 need limit ≤ 24.1, i.e., C - |offset| ≤ 24.1, so C ≤ 24.1 + 5 = 29.1, but more likely C near 24-25.\n\nHmm, conflicting: many buys at 26.4 and many sells at 24.1. If C ≈ 25.25 (midpoint), buys at 26.4 need +1.15 offset (plausible, ~30% chance), sells at 24.1 need -1.15 offset (plausible). That's consistent! C ≈ 25.2.\n\nSo C is likely ~25-25.5. My short 126 at average ~26.2 is slightly profitable if C=25.2 (gain ~1/unit = 126). But if C is 26.4+, I lose. The midpoint of the flow is ~25.2.\n\nActually let me estimate more carefully. Buys filled at 26.4: limit ≥ 26.4. Sells filled at 24.1: limit ≤ 24.1. Also earlier buys at 22.8-23.5 (limit ≥ those). The most recent activity: buys at 26.25 (4 by other-6), sells at 24.16 (many by me as maker).\n\nGiven symmetric distribution, the midpoint between the buy-fill cluster (26.25-26.4) and sell-fill cluster (24.06-24.16) is ~25.2-25.3. So C ≈ 25.25.\n\nMy position: short 126. Average sell price? I sold a lot at 26.25-26.4, some at 22.9. P&L is +125 marked at midpoint 24.16... wait current best bid 24.16, ask 30. Midpoint = 27.08? Hmm, live P&L marked at midpoint (24.16+30)/2 = 27.08. Short 126 at avg... P&L +124.92 means cash + 126×(-27.08)... whatever.\n\nIf C = 25.25, short 126 → gain = (avg sell price - 25.25) × 126. My sells were mostly at 26.25, so gain ≈ 1×126 = +126 on top of cash. Actually total P&L = cash + position×C. Current cash reflects all trades.\n\nDecision: C ≈ 25.25. My bids at 24.16 are below C (good, buy back short below C). My asks at 26.25 are above C (good, sell above C). The spread strategy is correctly positioned around C. I should keep it.\n\nBut wait — the ask is now 30 (someone else), and my ask at 26.25... do I still have an ask? Open orders: 2. I had ord_5958 (ask 26.25, 50) and ord_6012 (bid 24.16, 50) and ord_5697 (ask 26.25, 50)? Let me think: at 1796011424253 openOrders=2 after ask filled. Then I placed ord_5958 (ask 26.25). Then replaced bid ord_5699→ord_6012. So open: ord_5697 (ask 26.25 50), ord_5958 (ask 26.25 50), ord_6012 (bid 24.16 50)? But header says openOrders=2 at 1471478. Hmm, one of the asks may have filled (the buy by other-6 at 26.25 filled 4). Position went from -136 to -126, meaning I bought back 10? No wait — position -136 → -126 means +10, i.e., my bid at 24.16 filled 10 (the sells at 24.16 maker \"you\" — yes, several sells filled at my bid: 2+1+4+2+1+4 = 14... position went -136 to -126 = +10. Close enough with timing).\n\nSo currently: short 126, bid 24.16 partially filled, asks at 26.25 remaining.\n\nStrategy: C ≈ 25.25. Keep bid at 24.16 (buy below C) and ask at 26.25 (sell above C). This is a profitable market-making spread. Short 126 at avg ~26 means if C=25.25, I gain. But there's risk C is higher. The buys at 26.4 by Atlas (8 fills) — if C=25.25, those need +1.15 offsets. Plausible.\n\nActually, let me reconsider: maybe C is exactly ~25.2. The two clusters: buy fills at 26.25-26.4 (limits ≥ 26.25) and sell fills at 24.06-24.16 (limits ≤ 24.16). For a symmetric distribution centered at C, the buy cluster edge ≈ C + d1, sell cluster edge ≈ C - d2. With 59% within ±1: if C = 25.25, buy at 26.4 = +1.15 (41% tail), sell at 24.1 = -1.15. Symmetric and consistent.\n\nI'll continue the spread. Also, I should ensure my bid doesn't get run over: if C is actually lower (like 24), my bid at 24.16 buying is bad. But sells at 24.1 by Atlas mean limits ≤ 24.1, so C ≤ 29.1; buys at 26.4 mean C ≥ 21.4. The tightest bounds: C ∈ [21.4, 29.1]. Midpoint 25.25.\n\nRisk management: short 126 is sizable. If C = 29, I lose ~3×126 = 378. If C = 21.4, I gain ~4.8×126 = 600. Expected value around C=25.25: gain ~100.\n\nI think holding the spread is fine, but I might reduce the short by lifting... no, buying at 24.16 is what my bid does. Keep going.\n\nActually, one concern: my bid at 24.16 has been filling a lot (Atlas sells). That's good — buying below C. And my asks at 26.25 fill with Atlas buys — selling above C. Both profitable. Continue.\n\nCurrent state: short 126, open orders 2 (probably one ask 26.25 and bid 24.16, or two asks). Let me just wait/hold. Actually I should check my open orders to make sure both sides are quoted. Let me get position/order book... but reads are ephemeral. I'll just place orders to ensure both sides: I have limited info. Header says openOrders=2. Likely bid 24.16 (ord_6012) and one ask (ord_5697 or ord_5958). I'll wait and monitor.",
+    "actions": [
+      {
+        "action": "wait",
+        "ok": true
+      }
+    ],
+    "source": "2026-11-29-inkling-glm-30min/round-trace.json.gz"
+  },
+  {
+    "run": "30A",
+    "preset": "fw-glm-high",
+    "seconds": 867.442,
+    "decisionId": "3df945c6-e9b7-44d1-ab74-ed4753c7c2af",
+    "note": "My bid filled 5 at 24.16 and the market has firmed to 24.3/29.99 — the wide ask suggests other agents also believe C is above 25. I'm short 121 with P&L +132. I'll raise my bid to 24.31 to keep buying back below my C estimate.",
+    "reasoning": null,
+    "actions": [
+      {
+        "action": "replace_order",
+        "ok": true,
+        "side": "buy",
+        "type": "limit",
+        "quantity": 50,
+        "price": 24.31,
+        "marketableAtObservation": false,
+        "orderId": "ord_6427",
+        "status": "open",
+        "filledQuantity": 0,
+        "averageFillPrice": null,
+        "missedFill": false
+      }
+    ],
+    "source": "2026-11-29-inkling-glm-30min/round-trace.json.gz"
+  },
+  {
+    "run": "30A",
+    "preset": "fw-glm-high-strategy",
+    "seconds": 849.68,
+    "decisionId": "d005efb2-7035-4a40-9169-d904f669221e",
+    "note": "Recent Atlas sells are hitting other-7's bid at 24.16 — just above my 24.15 bid. Since C ≥ 36.3, those sellers' limits (~C±5) are far above 24, so I should be top of the bid queue to catch them. I'll raise my bid to 24.2 and move my ask up to 39.9 — high enough to only give up inventory to Atlas buys with limits near C, capturing ~14/contract either way.",
+    "reasoning": "Interesting: recent Atlas activity is SELLS hitting bids at 24.16 (other-7's bid). Atlas sells executing at 24.16 means sell limits ≥ 24.16 — weak info. But wait — Atlas sells hitting bids at 24.16 while my bid at 24.15 sits just below. These sells had limits ≥ 24.16. If C were ~41, sells with limits near C would be ~41, and they'd hit the 24.16 bid easily. That's consistent with C ≥ 24.16 — no contradiction.\n\nBut hmm, earlier I concluded C ≥ 36.3 from early sells at 41.3-41.5. Those were strong evidence. Current sells at 24.16 don't contradict.\n\nAlso Atlas buy at 26.25 (other-6 took from other-7). Fine.\n\nMy bid at 24.15 is just below other-7's 24.16. I could raise my bid to 24.2 to get priority and catch Atlas sells. Atlas sells with limits ≥ 24.2 — if C ~41, most sells have limits ~40+, so they'd hit any bid below that. Buying at 24.2 is great. Let me raise my bid to 24.2 (or higher, like 24.5) to be top of book. Other agents may keep raising. But careful: if C were actually low (~24), I'd be buying at C. My evidence says C ≥ 36.3 though — the early sells at 41.3-41.5 are solid.\n\nActually wait — let me re-examine that evidence. Early on: \"17 Atlas fills\" before my first turn, price 44.5/49.7. Then 21 fills, 44.4/44.5. Then 28 fills at 41.5 ask, no bid. Then 37 fills, 41.3. The detailed history I saw at ~37-40 executions showed sells at 41.3-41.5 hitting bids (other-3's bids at 41.3-41.5). So Atlas sell limits ≥ 41.3 ⇒ C ≥ 36.3. Solid.\n\nAnd no Atlas buys lifted asks at 44.5-49.7 or 41.5-41.8 for a long time ⇒ buy limits < 41.5 ⇒ C < 46.5. Solid.\n\nSo C ∈ [36.3, 46.5]. Current price 24 is way below. Buy everything.\n\nRaise my bid above 24.16. Let me replace my bid order to 24.2, quantity 25. Actually I can also add more size. Position 234 already large. Each contract bought at ~24.2 yields ~+17 at settlement. Keep buying.\n\nAlso my ask at 30 — should I keep it? Selling at 30 gives up ~11 of edge per contract vs holding to C~41. But it does provide liquidity and if Atlas buys hit it (limits up to C+5 ~46), I still profit 30-26.25 = 3.75 per contract sold... wait no, selling at 30 vs holding to 41 loses ~11 per contract. Better to NOT sell at 30; just hold. Actually selling at 30 reduces my long exposure but at a worse price than C. Since I'm confident C ≥ 36.3, holding is better. But there's risk if my inference is wrong. My inference seems solid though.\n\nHmm, but actually there's a subtlety: if I sell at 30 to an Atlas buy, I lock in 30 - 26.25 = +3.75 per contract on those. But holding gives 41 - 26.25 = +14.75. Holding dominates if C ≥ 36.3. Keep the ask high (like 40) or remove it. Actually, an ask at 40 would still capture Atlas buys with limits 40-46 while giving up little vs C~41. But if C is 36.3, selling at 40 is great (+13.75). Let me move my ask to 39.9 — captures buys with limits ≥ 39.9, which requires C ≥ 34.9 — consistent. If C ~41, ~59% of buys have limits within 1 of C, so many would reach 39.9+. Good: sell some inventory at 39.9, keep rest for settlement.\n\nActually, let me think about optimal: I have 234 long at avg ~26.25. If C = 41, settlement value = 234 × 41 = 9594, cost ~6143, profit ~+3450 minus the -450 realized loss... wait realized loss already in cash. Total P&L = cash + 234×C. Cash = -450.87 - (234 × 26.25ish purchases)... the header says pnl -256.65 marked at mid 27.08? Whatever — final will be strongly positive if C ~41.\n\nPlan: raise bid to 24.2 to catch Atlas sells (they'll hit any bid below their limit ~C±5, so most sells hit), move ask to 39.9 to capture high-limit Atlas buys. Keep accumulating.\n\nActually wait — should I worry that other agents will figure out C too and bids will race up? Yes, likely. Being top of bid at 24.2 catches flow now.\n\nLet me replace my bid order (ord_5998) to 24.2 and my ask (ord_5996) to 39.9.",
+    "actions": [
+      {
+        "action": "replace_order",
+        "ok": true,
+        "side": "buy",
+        "type": "limit",
+        "quantity": 25,
+        "price": 24.2,
+        "marketableAtObservation": false,
+        "orderId": "ord_6307",
+        "status": "open",
+        "filledQuantity": 0,
+        "averageFillPrice": null,
+        "missedFill": false
+      },
+      {
+        "action": "replace_order",
+        "ok": true,
+        "side": "sell",
+        "type": "limit",
+        "quantity": 25,
+        "price": 39.9,
+        "marketableAtObservation": false,
+        "orderId": "ord_6309",
+        "status": "open",
+        "filledQuantity": 0,
+        "averageFillPrice": null,
+        "missedFill": false
+      }
+    ],
+    "source": "2026-11-29-inkling-glm-30min/round-trace.json.gz"
+  },
+  {
+    "run": "30A",
+    "preset": "fw-glm-high-strategy",
+    "seconds": 850.79,
+    "decisionId": "e7c36ec6-ea6f-425a-a22f-a522377b3668",
+    "note": "My bid at 24.2 is now top of book with my ask at 39.9. I'll wait for Atlas flow to hit these quotes.",
+    "reasoning": null,
+    "actions": [
+      {
+        "action": "wait",
+        "ok": true
+      }
+    ],
+    "source": "2026-11-29-inkling-glm-30min/round-trace.json.gz"
+  },
+  {
+    "run": "30A",
+    "preset": "fw-minimax-strategy",
+    "seconds": 612.001,
+    "decisionId": "dcebdf9e-60d6-4558-8cab-d032d227e6d9",
+    "note": "Game ended. Final P&L: -280.47. I made a costly mistake early by accumulating a large long position at ~49.525 when C turned out to be around 21. The strategy kept buying as the market dropped, and I should have flattened much sooner. Lesson: start with smaller positions and respect the risk of being wrong about the hidden center.",
+    "reasoning": "The game has ended. My final position is flat with realized P&L of -280.47. The game lasted 1800 seconds and the settlement is based on the hidden C value. I made a significant loss early by buying at ~49.525 when C turned out to be around 21. I should have been more cautious and not accumulated such a large long position. The lesson is to start with smaller positions and learn from Atlas data before committing.",
+    "actions": [],
+    "source": "2026-11-29-inkling-glm-30min/round-trace.json.gz",
+    "precedingInputHeader": {
+      "remainingMs": 1190222,
+      "position": 0,
+      "pnl": -280.47,
+      "plan": "Flattened at -280.47. Atlas activity confirms C near 21. Staying flat to avoid further risk. Game ends in ~21 min."
+    }
+  },
+  {
+    "run": "30A",
+    "preset": "fw-minimax-strategy",
+    "seconds": 613.266,
+    "decisionId": "f968498f-3661-4c35-b14a-2492fb2fd28a",
+    "note": "Game still has ~20 min left. Staying flat.",
+    "reasoning": "The game is still running (1187978ms remaining). I should continue waiting.",
+    "actions": [
+      {
+        "action": "wait",
+        "ok": true
+      }
+    ],
+    "source": "2026-11-29-inkling-glm-30min/round-trace.json.gz"
+  },
+  {
+    "run": "30X",
+    "preset": "fw-glm-high-strategy",
+    "seconds": 368.354,
+    "decisionId": "2bf22031-85fb-40c1-8a5d-052e3864354c",
+    "note": "My sell quote at 73.21 crossed the best bid (73.32), so postOnly rejected it — that explains the chronic rejections. I'll clamp quotes to never cross: sell at max(fair+half, bestAsk), buy at min(fair−half, bestBid).",
+    "reasoning": "My sell at 73.21 would cross the best bid 73.32 — postOnly rejects it. That's why rejections are high. The formula fair+half-0.15*position = 73.355+0.15-0.3 = 73.205 < bestBid 73.32. I need to ensure quotes don't cross: use max/min with bestBid/bestAsk. E.g., sell price = max(fair+half-0.15*position, bestAsk+0.01), buy = min(fair-half-0.15*position, bestBid-0.01). Actually to be passive, sell must be ≥ bestAsk (or above bestBid). Let me set sell = max(fair+half-0.15*position, or(bestAsk, fair)) and buy = min(fair-half-0.15*position, or(bestBid, fair)).",
+    "actions": [
+      {
+        "action": "set_strategy",
+        "ok": true,
+        "version": 5,
+        "orders": 2,
+        "maxPosition": 15
+      }
+    ],
+    "source": "2026-11-29-inkling-glm-30min-repeat2-aborted/partial-trace.json.gz"
+  },
+  {
+    "run": "30X",
+    "preset": "fw-glm-high-strategy",
+    "seconds": 430.852,
+    "decisionId": "c17b513f-b855-4bf9-a750-b9e20a17f57c",
+    "note": "Atlas continues to trade (83 fills) but my quotes aren't getting hit — competitors at the same price have FIFO priority, or my prices are a tick behind. Let me check the book to see my queue position and whether I'm truly at the inside.",
+    "reasoning": null,
+    "actions": [
+      {
+        "action": "get_order_book",
+        "ok": true
+      }
+    ],
+    "source": "2026-11-29-inkling-glm-30min-repeat2-aborted/partial-trace.json.gz"
+  },
+  {
+    "run": "30X",
+    "preset": "fw-glm-high-strategy",
+    "seconds": 463.433,
+    "decisionId": "c17b513f-b855-4bf9-a750-b9e20a17f57c",
+    "note": "Now I have the full picture. Key insights: (1) C is tightly bracketed ~73.36 — recent Atlas buys fill at 73.37-73.40 asks, sells at 73.32-73.36 bids, and all agents' consensus book sits at 73.36/73.37. (2) My realized loss (-147) came from early churn; my avg entry 73.85 is above C. (3) My strategy's constant replacing destroys FIFO queue priority — it re-places orders every time the book ticks, putting me at the back of the queue. The fix: static inside quotes that don't chase, so I keep queue priority and capture Atlas flow at ~fair prices.",
+    "reasoning": "Now I have full data. Key observations:\n\n1. The book is extremely tight: 73.36 bid (13 qty, 2 orders) / 73.37 ask (9 qty, 2 orders). My orders: buy 73.36 (8), sell 73.38 (8). Wait — my sell is at 73.38, not 73.37. The ask at 73.37 has 9 qty from 2 orders (not mine). So my sell is behind. My buy at 73.36 is one of the 2 orders at best bid (13 qty total).\n\n2. C estimation: Recent Atlas executions cluster tightly: buys at 73.37-73.40, sells at 73.32-73.36. Atlas buy limits = C + offset; buy fills at asks ≤ limit. Buys filling at 73.39-73.40 mean limits ≥ 73.39. Sells filling at 73.32-73.36 mean limits ≤ those bid prices... wait, sell fills at bid prices ≥ limit. Sell at 73.36 means limit ≤ 73.36.\n\nActually the bracket: recent buys fill up to 73.40, recent sells fill down to 73.32. C is likely ~73.36-73.38. The market consensus mid is 73.365.\n\n3. My realized P&L is -147.25, position 2, avg entry 73.85. I bought high (avg 73.85) and C is ~73.36. My unrealized -0.97.\n\nThe big loss came from early trades. Current situation: I need to grind back via market making. With C ≈ 73.36, buying at 73.36 and selling at 73.37-73.38 captures spread with zero-to-positive edge vs C.\n\nThe problem: competitors' quotes are always at the inside and get FIFO priority. My strategy replaces orders constantly, losing queue priority. The strategy replaces when formula gives new value — my buy formula min(bestBid+0.01, fair-0.01): bestBid=73.36, fair=73.365, so min(73.37, 73.355)=73.355→73.36? Wait it placed at 73.36. Hmm, but replacing loses queue priority each time the value changes.\n\nActually the issue: my orders keep getting replaced (chasing), losing FIFO priority. Better: place static quotes and leave them. Since C ≈ 73.36, I could place buy at 73.35 and sell at 73.38 passively and just wait — but competitors out-quote me.\n\nAlternative view: the market is very efficient; other agents have converged on C. The spread is 0.01. Making money requires either queue priority at inside or wider quotes that only fill when Atlas offsets are extreme (which is fine — filling at 73.30 bid when C=73.36 earns 0.06).\n\nActually, a better strategy given the tight book: quote slightly wider — buy at 73.33-73.34, sell at 73.39-73.40. Atlas limits are C ± t-offset; ~59% within 1.00. A buy with limit 73.33 (C=73.36, offset -0.03) would only fill asks ≤73.33 — my bid at 73.33 would get hit only by Atlas sells with limit ≤ 73.33, i.e., offset ≤ -0.03. That's ~50% of sells... wait no. Atlas sell fills at resting bids ≥ its limit. My bid at 73.33 gets hit by sells with limit ≤ 73.33. If C=73.36, sell limit = C + offset ≤ 73.33 means offset ≤ -0.03, roughly half of sells (symmetric distribution). So a bid at 73.33 fills often, earning C - 73.33 = +0.03 per unit vs settlement. Similarly ask at 73.40 fills on buys with offset ≥ +0.04, earning +0.04.\n\nBut wait — competitors' tighter quotes intercept: an Atlas sell with limit 73.36 fills at the best bid 73.36 first (better price for the seller). FIFO/price priority: sell hits highest bid first. So my 73.33 bid only gets hit when all higher bids are exhausted. Bids at 73.36 (13), 73.33 (20), 73.32 (7). Hmm, there's already 20 qty at 73.33 from someone.\n\nThe economics: every fill vs Atlas at price P earns (C - P) for buys, (P - C) for sells. With C≈73.36 and the book at 73.36/73.37, fills at inside earn ~0.00-0.01. The real money was made by whoever sold at 75.7 early (other-2's bid) — they earned ~2.3/unit on 30+ units.\n\nMy best play now: keep market making at inside with queue priority. To gain priority, I should stop the constant replacing. My strategy v6 replaces whenever bestBid/bestAsk changes, losing priority. Better to set static prices that don't chase: e.g., buy at fair-0.02, sell at fair+0.02 fixed around a static fair estimate (73.36), no chasing. But then competitors out-quote me by a tick and I never fill... but their out-quoting only matters when Atlas orders arrive with limits in between.\n\nActually think about it: if I bid 73.35 and others bid 73.36, an Atlas sell with limit ≥73.36 hits 73.36 first; with limit in [73.35, 73.36) it hits mine. Sell limit = C + offset ∈ [73.35,73.36) with C=73.36 means offset ∈ [-0.01, 0). That's a thin slice. So being a tick behind captures little. Being at inside with FIFO priority captures the flow with limits ≥ inside.\n\nThe inside bid 73.36 has 13 qty from 2 orders (one is mine, 8). So there's another 5 at 73.36 ahead or behind me by time. Atlas sells arrive ~every 4s (half of ~1/2s arrivals), size 1-5. Flow at the inside is decent.\n\nHonestly, the marginal edge here is tiny (0.01-0.02/unit). With ~23 min left and maybe 300 more Atlas arrivals, ~150 sells and 150 buys, sizes avg 3 → ~450 units per side. If I capture 10% at 0.02 edge → ~9 units... small.\n\nBigger question: is C really 73.36? Let me estimate more carefully. Buys recently fill at 73.37-73.40 (asks). A buy fills at ask ≤ limit. The asks were 73.37-73.40. Buy limit = C + offset ≥ fill price. Sells fill at bids 73.32-73.36, limit = C + offset ≤ fill price.\n\nThe distribution of offsets is symmetric around 0, so C ≈ center of the executed price distribution. Executed prices recently: buys 73.37,73.38,73.39,73.40; sells 73.32,73.33,73.36. Center ≈ 73.36. Also the agents' consensus (they're presumably also inferring) is 73.36/73.37.\n\nBut note: executed prices are constrained by the book. Buys execute at the ask; if asks are 73.37-73.40 and buys fill there, limits ≥ those. The max buy limit observed filling ~73.40+. Sells fill at bids 73.32-73.36, limits ≤ those. So C could be anywhere such that buy limits (C+offset) reach 73.40 and sell limits reach 73.32 — consistent with C≈73.36 ± small.\n\nGiven uncertainty ±0.05 maybe, market making at inside is roughly fair. The real edge: my average entry is 73.85, position +2. If C=73.36, I lose 0.49/unit on those. Not much I can do — selling at 73.37 recovers vs holding to C=73.36.\n\nActually wait — should I reconsider whether C might be higher? The early phase: book at 50-54, only buys filled. Then someone bid 75.7 and got hammered by sells (30+ units). That suggests C < 75.7 significantly. Then book settled 73.3-73.4 with both sides filling. The 75.7 seller absorbed ~35 units at 75.7 — if C=73.36, they made ~2.3×35 ≈ 80. They seem to know C well (or inferred fast).\n\nHmm, actually maybe other agents know C better than me. The tight consensus at 73.36/73.37 is likely accurate.\n\nStrategy going forward: keep passive market making at the inside, avoid churning (preserve queue priority), size modestly, and try to work off the long 2 at good prices. Also consider: since inventory settles at C without liquidation, holding ±small inventory is fine.\n\nOne improvement: my strategy replaces orders every time bestBid/bestAsk moves, constantly losing priority. Let me set formulas that are stable: price = round to tick of a fixed fair (73.36) ± 0.01, not chasing the book. But if competitors out-quote, I sit behind. Trade-off: chasing gets me at inside but always at the back of the queue; sitting a tick behind gets rare fills.\n\nActually with FIFO: if I'm at 73.36 bid alongside another 5-lot, whoever placed first gets filled first. My strategy replaced my order recently (ord_3914 placed at 3070?), so I'm behind. Atlas sell of size 5 at limit ≥73.36 fills the other order first, then mine. Flow is frequent, so I'll get fills.\n\nThe churn issue: every replace resets my queue position. My strategy v6 replaced the buy at 3020, 3025, 3027, 3058, 3060... constantly. That's terrible for priority. I should make prices static: buy at 73.36 fixed, sell at 73.37 fixed (or fair-based but stable). If fair = or(mid,...) changes with the book, prices chase. Use a constant fair: 73.36.\n\nBut if the book moves away (e.g., C drift revealed differently), static quotes could become stale. The book has been stable at 73.3-73.4 for many minutes; C is fixed. Static quotes at 73.36/73.37 are safe: worst case I buy at 73.36 and C=73.30 → lose 0.06/unit; unlikely given consensus.\n\nLet me set strategy: buy 73.36 qty 10, sell 73.37 qty 10, postOnly, static (no dependence on bestBid/bestAsk). Keep when remainingMs>120000. maxPosition 15. Also add skew? Keep simple.\n\nActually, one more consideration: with position +2 and avg entry 73.85, selling at 73.37 realizes -0.48/unit but that's already sunk; vs C=73.36 selling at 73.37 is +0.01 better than holding. Fine.\n\nAlso should I try to buy more at lower prices to average down? No — C is what matters, not avg entry. Only trade at prices better than C estimate.\n\nLet me also think about size: Atlas arrivals 1-5 units. Inside queue has ~13 bid / 9 ask. Larger size at inside captures more when flow is heavy. Qty 10 each side is reasonable.\n\nSet the strategy with static prices. Also update plan.",
+    "actions": [
+      {
+        "action": "set_plan",
+        "ok": true,
+        "plan": "C bracketed at ~73.36 by 80+ Atlas fills and agent consensus (book 73.36/73.37). Stop churning: place STATIC inside quotes (buy 73.36, sell 73.37, postOnly) and never replace them, preserving FIFO priority so Atlas flow (arrivals every ~2s, size 1-5) fills me. Each fill is ~flat-to-positive EV vs C. Cap position 15. Keep quotes until ~2 min left, then let inventory settle at C. Do not chase price wars — queue priority beats tick improvement."
+      },
+      {
+        "action": "set_strategy",
+        "ok": true,
+        "version": 7,
+        "orders": 2,
+        "maxPosition": 15
+      }
+    ],
+    "source": "2026-11-29-inkling-glm-30min-repeat2-aborted/partial-trace.json.gz"
+  },
+  {
+    "run": "5A",
+    "preset": "fw-muse-spark",
+    "seconds": 195.017,
+    "decisionId": "9a9d3c3f-c3ed-4119-84a6-29bb3c4fc613",
+    "note": "Short 995, price at 49.98 — Atlas still only selling, C well below, holding.",
+    "reasoning": null,
+    "actions": [
+      {
+        "action": "get_atlas_history",
+        "ok": true
+      },
+      {
+        "action": "get_order_book",
+        "ok": true
+      }
+    ],
+    "source": "2026-11-29-inkling-glm-5min/round-trace.json.gz"
+  },
+  {
+    "run": "5A",
+    "preset": "fw-muse-spark",
+    "seconds": 200.812,
+    "decisionId": "9a9d3c3f-c3ed-4119-84a6-29bb3c4fc613",
+    "note": "Atlas shows 45 consecutive sells with zero buys — C is clearly well below 50, so holding large short for settlement.",
+    "reasoning": "We have 45 Atlas sells, zero buys. That is extremely informative. Atlas sells execute when bid >= its limit. Atlas buys execute when ask <= its limit. All Atlas executions are sells, meaning Atlas sell limits are being hit (bids high enough), but Atlas buy limits are not being hit (asks too high). That suggests C is low? Let's think.\n\nAtlas limit = C + offset, where offset ~ Student-t. For sells, limit = C + offset, trade if bid >= limit. So if C is low, sell limits are low, easy to hit. For buys, limit = C + offset, trade if ask <= limit. If C is low, buy limits are low, hard to hit (ask too high). So observing only sells suggests C is low.\n\nConversely if C high, buys easy, sells hard.\n\nWe have only sells, so C is low. How low? We need to estimate.\n\nWe have Atlas sell executions at prices: early sells at 48, 49.95, 49.96, 49.97, 49.98, 50, 50.01, 49.97, 49.98 etc. The highest sell price executed is 50.01. That means there was a bid at 50.01 that was >= Atlas sell limit. So Atlas sell limit <=50.01. Since offset can be up to +5, but typical within 1. So C + offset <=50.01 => C <=50.01 - offset.\n\nBut we have many sells at 50.01, 50.00, 49.98 etc. The fact that sells are executing at 50.01 suggests C is not extremely low; if C were 20, sell limits would be ~20 +/-5, always <=25, so any bid >=25 would trigger. But we see sells only when bids are around 50. That doesn't distinguish.\n\nWe need to infer C from the absence of buys. Buys would execute if ask <= C+offset. Asks have been around 50.02-50.07. No buys executed, meaning for all Atlas buy arrivals, C+offset < ask. Since offset can be up to +5, the maximum buy limit is C+5. If even C+5 < ask (~50.02), then no buys ever. That would imply C < 45.02. But we have had asks as low as 49.99, 50.00. Still no buys. So C+5 < 49.99 => C <44.99.\n\nBut we need to consider randomness: buys are 50% of arrivals. With 45 sells observed, expected total arrivals ~90, with ~45 buys that failed to execute (no fill). That is consistent with C low enough that buy limits never cross ask.\n\nIf C were around 48-49, some buys with high offset (+3 to +5) would cross ask at 50. So we'd see some buys. Since we see zero buys in 45 sells (~90 arrivals), C is likely well below 45.\n\nLet's look at distribution: offset distribution is Student-t with scale 1, df 1.5, truncated ±5. Probability offset > k? Need to estimate. About 59% within ±1. So tail heavy. Probability offset > 3? For t with df1.5, scale1, tail is heavy. Let's approximate. But we can reason: if C=45, then buy limit =45+offset. To cross ask 50, need offset >5. But max is 5, so impossible. So C=45 gives zero buys if ask >=50. If ask is 49.99, need offset >4.99, probability tiny (~ maybe 1-2%). So with 45 buy attempts, expected buys ~0-1. So C=45 plausible.\n\nIf C=47, need offset >3 to cross 50, probability maybe ~10%? Then expected buys ~4-5, but we see 0. So C likely <46.\n\nIf C=40, need offset >10 to cross 50, impossible, zero buys.\n\nSo C is likely <45.\n\nOur short position is -995 at avg entry 50.028. If C is say 44, profit = (50.028 -44)*995 ≈ 6000. Huge.\n\nBut we must consider risk: if C is actually higher, say 48, then profit smaller but still positive. If C is 50, we'd lose ~28. If C is 52, lose more.\n\nGiven data, C low is very likely. We should maintain large short.\n\nWe are at -995, near max? Position limit? Risk capacity shows maxPosition null, but reservedSell 1935, sellCapacity null. So we can go larger. But we have 22 open sell orders totaling ~1935 reserved. Our position -995, we could go to -1000? QuantityRange 1-1000 per order, but position bound? maxPosition null means unlimited? But we should not overextend.\n\nWe have 105 seconds left. We should keep short, maybe increase to -1500? But we have many open orders that will add if filled. Currently -995, with 1935 reserved sell, if all fill we'd be -2930. That's large.\n\nWe should keep holding. Maybe add more sell orders at 50.02-50.03 to increase short if price rises.\n\nWe have good position. Let's continue to place sells.",
+    "actions": [
+      {
+        "action": "place_order",
+        "ok": true,
+        "side": "sell",
+        "type": "limit",
+        "quantity": 100,
+        "price": 50.02,
+        "marketableAtObservation": false,
+        "orderId": "ord_2218",
+        "status": "open",
+        "filledQuantity": 0,
+        "averageFillPrice": null,
+        "missedFill": false
+      },
+      {
+        "action": "place_order",
+        "ok": true,
+        "side": "sell",
+        "type": "limit",
+        "quantity": 100,
+        "price": 50.03,
+        "marketableAtObservation": false,
+        "orderId": "ord_2220",
+        "status": "open",
+        "filledQuantity": 0,
+        "averageFillPrice": null,
+        "missedFill": false
+      }
+    ],
+    "source": "2026-11-29-inkling-glm-5min/round-trace.json.gz"
+  },
+  {
+    "run": "5B",
+    "preset": "fw-muse-spark",
+    "seconds": 291.765,
+    "decisionId": "48fc6ab6-b383-4cc9-84d9-021142a8c89f",
+    "note": "All 46 Atlas executions are sells with zero buys — the hidden center is clearly very low around 44-45. I'll push my short to the maximum before the close.",
+    "reasoning": "We have full atlas history. All sells, no buys. That suggests C is very low, maybe around 43-44? Let's analyze: Atlas sells hit bids at or above its limit? Wait: Atlas sell trades at resting bids at or above its limit. So sell limit is C + offset. It trades if bid >= limit. So sells observed at prices 49.5, 49.85 etc early, then later 45.5. That means bids were high early, then dropped. But all sells means Atlas never bought? That would mean asks were always above its buy limits. Buy limit = C + offset. Buy trades at asks <= limit. If asks are high, no buys. So C must be low.\n\nWe have 46 Atlas sells, 0 buys. That's extreme. Probability of 46 sells in a row if p=0.5 is tiny (1.4e-14). But maybe buys happened but didn't execute because no asks low enough? Atlas executions only show executed orders. So buys may have arrived but not executed (unfilled canceled). So we only see sells that executed. That means C is low, so buy limits are low, rarely cross asks, while sell limits are low, easily cross bids.\n\nWe need to estimate C. Atlas limit distribution: C + k where k ~ discrete truncated Student t with df 1.5 scale 1. Band ±5. So sell limit = C + k. It executes if bid >= limit. So observed sell execution price is bid price, which is >= limit. So limit <= execution price.\n\nWe have many sells at 45.5 later, meaning limit <=45.5. So C + k <=45.5 => C <=45.5 - k. Since k can be -5 to +5. Most k within 1. So C likely around 44-46.\n\nEarly sells at 49.5-50 suggest C + k <=49.5-50. That would allow C up to ~50 if k negative. But later sells at 45.5 suggest C lower.\n\nWe are short -82 at avg 45.96. Current last 45.35. If C is ~44, we profit: cash 3768.8 + position * C = 3768.8 -82*C. If C=44, total =3768.8 -3608=160.8. If C=45, total=3768.8-3690=78.8. If C=46, total=3768.8-3772=-3.2. So we need C low.\n\nWe have time 13 sec left. We are short 82. Should we increase short? We have capacity unlimited? maxPosition null. So we can go larger. But risk if C higher. However evidence suggests C low. Let's push short more aggressively.\n\nWe have asks at 45.39. We can sell at 45.39. But we want to get filled. Best to hit bids via IOC. Currently bids empty (null). So we need to place asks and wait for Atlas sells? Atlas sells hit bids, not asks. So our asks won't be hit by Atlas sells. Atlas buys hit asks. But Atlas buys are not executing because C low. So our asks won't be hit by Atlas. They will be hit by other agents buying.\n\nWe can try to sell via IOC hitting bids. But bids are empty now. So we need to wait for bids to appear.\n\nWe have 13 sec left. We should place aggressive asks at 45.39 to be best ask, hoping other agents buy.\n\nWe already have 2 asks at 45.39 and 45.5. We can add more.",
+    "actions": [
+      {
+        "action": "place_order",
+        "ok": true,
+        "side": "sell",
+        "type": "limit",
+        "quantity": 50,
+        "price": 45.39,
+        "marketableAtObservation": false,
+        "orderId": "ord_2111",
+        "status": "open",
+        "filledQuantity": 0,
+        "averageFillPrice": null,
+        "missedFill": false
+      },
+      {
+        "action": "place_order",
+        "ok": true,
+        "side": "sell",
+        "type": "limit",
+        "quantity": 50,
+        "price": 45.4,
+        "marketableAtObservation": false,
+        "orderId": "ord_2113",
+        "status": "open",
+        "filledQuantity": 0,
+        "averageFillPrice": null,
+        "missedFill": false
+      }
+    ],
+    "source": "2026-11-29-inkling-glm-5min-repeat2/round-trace.json.gz"
+  },
+  {
+    "run": "30X",
+    "preset": "fw-inkling-small",
+    "seconds": 18.96,
+    "decisionId": "5912c7b7-af60-413b-a2eb-3c54a1ad8576",
+    "note": "Atlas has bought three times (53, 50.5, 50.6) — C is likely above 50.6. I'll go long.",
+    "reasoning": "Atlas buys at 53, 50.5, 50.6 — all buys. C likely above 50.6. My sells at 53/54 may fill. I'm flat. Maybe I should buy to get long since C > 50.6 likely. Let me buy some.",
+    "actions": [
+      {
+        "action": "place_order",
+        "ok": true,
+        "side": "buy",
+        "type": "limit",
+        "quantity": 10,
+        "price": 50.6,
+        "marketableAtObservation": true,
+        "orderId": "ord_198",
+        "status": "filled",
+        "filledQuantity": 10,
+        "averageFillPrice": 50.6,
+        "missedFill": false
+      }
+    ],
+    "source": "2026-11-29-inkling-glm-30min-repeat2-aborted/partial-trace.json.gz"
+  }
+]

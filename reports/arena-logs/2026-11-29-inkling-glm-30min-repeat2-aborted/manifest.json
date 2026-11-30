@@ -1,0 +1,113 @@
+{
+  "gameId": "game_e7b9c5a9-e0e3-4d95-89aa-fd24984d3bd4",
+  "seed": 375568471,
+  "durationMs": 1800000,
+  "startedAt": 1796012642163,
+  "endsAt": 1796014442163,
+  "commitment": "e6411c517ce388b773e33abeb5ddc1a05891d8da2d8146574996c56cc94129f9",
+  "sourceCommit": "ab059ff59de1caa64d9f30cc1494479490f4474d",
+  "sourceDiffSha256": "85924c843666e04645cd554861ae97a1192197eaed1ec49e23c5d4c2aad05821",
+  "bundleSha256": "3f82869b0293d22b8bde2c4860ccb17ecdc65449a7a18ea9f76f12401d1ef31c",
+  "mode": "hidden_center",
+  "environment": "Isolated local SQLite D1-compatible adapter; current production service, conversation, provider and matching code; live Fireworks; continuous wall clock.",
+  "privateOverrides": {
+    "maxDurationSeconds": 1800,
+    "roundCallAllowance": 10000,
+    "perSeatCallLimit": 3600
+  },
+  "cadence": "No extra model pacing. Production 250ms floor; each seat starts next decision once the prior decision ends. Transient provider errors retry after a bounded backoff.",
+  "temperature": 0.3,
+  "maxTokens": 4096,
+  "strategyIntervalMs": 500,
+  "agents": [
+    {
+      "preset": "fw-deepseek-flash",
+      "name": "DeepSeek V4.1 Flash · off",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/deepseek-v4p1-flash-1017",
+      "size": "DeepSeek · 755B · reasoning off",
+      "intervalMs": 0,
+      "reasoningEffort": "none",
+      "id": "012699e8-c691-4134-b9e1-2acaa5039878",
+      "strategyTools": false
+    },
+    {
+      "preset": "fw-glm-low",
+      "name": "GLM 5.3 · low",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/glm-5p3",
+      "size": "Z.ai · 743B · reasoning low",
+      "intervalMs": 0,
+      "reasoningEffort": "low",
+      "id": "1782ca6c-cc5e-441f-8ee5-47939f279695",
+      "strategyTools": false
+    },
+    {
+      "preset": "fw-minimax",
+      "name": "MiniMax M3 · low",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/minimax-m3",
+      "size": "MiniMax · 428B MoE · 23B active · reasoning low",
+      "intervalMs": 0,
+      "reasoningEffort": "low",
+      "id": "86facaf7-d399-4be5-b6bc-57e0d48bd59b",
+      "strategyTools": false
+    },
+    {
+      "preset": "fw-minimax-strategy",
+      "name": "MiniMax M3 · low + strategy",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/minimax-m3",
+      "size": "MiniMax · 428B MoE · 23B active · reasoning low · plan and strategy tools",
+      "intervalMs": 0,
+      "reasoningEffort": "low",
+      "strategyTools": true,
+      "id": "3205330f-249c-4af4-b4e8-c0bdedb53e25"
+    },
+    {
+      "preset": "fw-inkling-small",
+      "name": "Inkling 2 Small · low",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/inkling-2-small",
+      "size": "Thinking Machines · Inkling 2 Small · reasoning low",
+      "intervalMs": 0,
+      "reasoningEffort": "low",
+      "id": "53f36876-33e6-4f8c-80d9-e8534172d23f",
+      "strategyTools": false
+    },
+    {
+      "preset": "fw-muse-spark",
+      "name": "Muse Spark Open · medium",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "size": "Meta · 816B MoE · 42B active · reasoning medium",
+      "intervalMs": 0,
+      "reasoningEffort": "medium",
+      "id": "f96009fe-424c-4c3f-8cca-232dbec2e4d5",
+      "strategyTools": false
+    },
+    {
+      "preset": "fw-glm-high",
+      "name": "GLM 5.3 · high",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/glm-5p3",
+      "size": "Z.ai · 743B · reasoning high",
+      "intervalMs": 0,
+      "reasoningEffort": "high",
+      "id": "7ac90777-c2d2-40ab-855e-622822a85ae9",
+      "strategyTools": false
+    },
+    {
+      "preset": "fw-glm-high-strategy",
+      "name": "GLM 5.3 · high + strategy",
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/glm-5p3",
+      "size": "Z.ai · 743B · reasoning high",
+      "intervalMs": 0,
+      "reasoningEffort": "high",
+      "strategyTools": true,
+      "id": "39ad9e1b-10fb-43e5-9033-6a7d94923962"
+    }
+  ],
+  "inklingSource": "https://fireworks.ai/models/fireworks/inkling-2-small"
+}

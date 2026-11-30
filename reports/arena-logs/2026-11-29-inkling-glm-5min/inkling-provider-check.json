@@ -1,0 +1,17 @@
+{
+  "model": "accounts/fireworks/models/inkling-2-small",
+  "effort": "low",
+  "latencyMs": 757,
+  "usage": {
+    "promptTokens": 3388,
+    "completionTokens": 68,
+    "cachedPromptTokens": 3072
+  },
+  "actions": [
+    {
+      "reason": "connection test",
+      "action": "wait"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,94 @@
+{
+  "gameId": "game_e7b9c5a9-e0e3-4d95-89aa-fd24984d3bd4",
+  "elapsedSeconds": 794,
+  "remainingSeconds": 1006,
+  "status": "running",
+  "volume": 888,
+  "calls": 4256,
+  "errors": 70,
+  "paused": {},
+  "seats": [
+    {
+      "name": "DeepSeek V4.1 Flash · off",
+      "calls": 670,
+      "errors": 13,
+      "pnl": -130.395,
+      "position": -13,
+      "filledQuantity": 33
+    },
+    {
+      "name": "GLM 5.3 · low",
+      "calls": 701,
+      "errors": 10,
+      "pnl": -12.53,
+      "position": -42,
+      "filledQuantity": 316
+    },
+    {
+      "name": "MiniMax M3 · low",
+      "calls": 506,
+      "errors": 13,
+      "pnl": -135.965,
+      "position": -5,
+      "filledQuantity": 61
+    },
+    {
+      "name": "MiniMax M3 · low + strategy",
+      "calls": 450,
+      "errors": 16,
+      "pnl": -53.95,
+      "position": -20,
+      "filledQuantity": 176,
+      "program": {
+        "versions": 19,
+        "status": "running",
+        "actions": 71,
+        "rejected": 0,
+        "makerFills": 50,
+        "makerQuantity": 151,
+        "takerQuantity": 0
+      }
+    },
+    {
+      "name": "Inkling 2 Small · low",
+      "calls": 767,
+      "errors": 7,
+      "pnl": 545.15,
+      "position": -10,
+      "filledQuantity": 96
+    },
+    {
+      "name": "Muse Spark Open · medium",
+      "calls": 299,
+      "errors": 8,
+      "pnl": -195.69,
+      "position": -10,
+      "filledQuantity": 254
+    },
+    {
+      "name": "GLM 5.3 · high",
+      "calls": 582,
+      "errors": 11,
+      "pnl": -414.665,
+      "position": -5,
+      "filledQuantity": 155
+    },
+    {
+      "name": "GLM 5.3 · high + strategy",
+      "calls": 281,
+      "errors": 14,
+      "pnl": -147.755,
+      "position": -15,
+      "filledQuantity": 135,
+      "program": {
+        "versions": 7,
+        "status": "running",
+        "actions": 239,
+        "rejected": 165,
+        "makerFills": 41,
+        "makerQuantity": 135,
+        "takerQuantity": 0
+      }
+    }
+  ]
+}

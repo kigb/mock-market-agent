@@ -1,0 +1,7 @@
+{
+  "fills": 257,
+  "contracts": 888,
+  "cashAndPositionsReconciled": true,
+  "finalPnlNotComputed": true,
+  "note": "Partial, externally stopped run. Provisional P&L in snapshots is not final settlement."
+}

@@ -1,0 +1,3 @@
+Commitment OK: SHA-256(secret) = 8b68f4f468a55bf52d41b8474ef67944af49d2d3fa4ab19bfc0fa12e98d8b154
+Center OK: C = 41.45
+Plan OK: 147 arrivals match the revealed ticks. The round was not altered after creation.

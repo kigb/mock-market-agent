@@ -1,0 +1,9 @@
+{
+  "note": "User explicitly requested immediate launch of the second 5-minute game while the 30-minute game was active. Delayed launch canceled before immediate start. These rounds overlap and may share provider load; response speed is not isolated between rounds.",
+  "overlappingGameIds": [
+    "game_9cfe6203-79d5-4f7e-9f88-e99080738a97",
+    "game_962b4e78-787c-4053-bd2a-5a35e0e52fe4"
+  ],
+  "overlapStartedAt": 1796011850232,
+  "expectedOverlapEndsAt": 1796012150232
+}
