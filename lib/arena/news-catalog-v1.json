@@ -1,0 +1,54 @@
+{
+  "dispatches": [
+    {
+      "source": "Grid Dispatch",
+      "headline": "Utilities expand their battery orders",
+      "body": "Regional utilities have exercised options for additional storage cabinets from Vale Battery. Crews have been assigned to the new installations.",
+      "direction": 1
+    },
+    {
+      "source": "Grid Dispatch",
+      "headline": "Utility postpones a storage project",
+      "body": "A utility has pushed its next installation beyond the delivery window. Vale Battery has released the production slots it had reserved for the project.",
+      "direction": -1
+    },
+    {
+      "source": "Freight Ledger",
+      "headline": "Rail route opens for battery shipments",
+      "body": "Vale Battery can now ship packed cells by rail directly to customers. The company had been paying for refrigerated trucks on that route.",
+      "direction": 1
+    },
+    {
+      "source": "Freight Ledger",
+      "headline": "Freight disruption forces an airlift",
+      "body": "Vale Battery intends to meet its delivery commitments. With its usual freight route closed, the company will charter cargo aircraft at its own expense.",
+      "direction": -1
+    },
+    {
+      "source": "Factory Wire",
+      "headline": "Inspector clears a second assembly line",
+      "body": "An inspector has signed off on an additional line at Vale Battery. The plant can now fill orders that had been waiting for production slots.",
+      "direction": 1
+    },
+    {
+      "source": "Factory Wire",
+      "headline": "Inspection sends finished packs back for rework",
+      "body": "A batch of Vale Battery packs must return to the factory for testing. The manufacturer will cover the work under warranty.",
+      "direction": -1
+    }
+  ],
+  "projects": [
+    "North Quay",
+    "Bellwater",
+    "Alder Ridge",
+    "Port Rowan",
+    "Marsh End",
+    "South Ferry",
+    "Lake Strand",
+    "Gale Point",
+    "Iron Vale",
+    "Ash Creek",
+    "East Gate",
+    "Pine Crossing"
+  ]
+}

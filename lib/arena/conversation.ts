@@ -25,7 +25,7 @@ export type ChatMessage={role:'user'|'assistant'|'tool';content:string|null;tool
 export type Completion={message:ChatMessage;calls:{id:string;intent:Intent}[];reasoning?:string;latencyMs:number;usage:TokenUsage};
 // replay: when set, this is what the model sees on later turns instead of the stored message (ephemeral read results).
 export type TranscriptEntry={id:number;time:number;decisionId:string;step:number;message:ChatMessage;replay?:ChatMessage|null};
-export const READ_TOOLS=new Set(['get_rules','get_order_book','get_position','get_atlas_history','get_fills','get_strategy']);
+export const READ_TOOLS=new Set(['get_rules','get_order_book','get_position','get_atlas_history','get_fills','get_news','get_strategy']);
 // Tools after which the model gets a follow-up round in the same decision: reads, and recording a plan.
 export const FOLLOW_UP_TOOLS=new Set([...READ_TOOLS,'set_plan']);
 export type PartyLabels=Map<string,string>;
@@ -41,13 +41,14 @@ export const leanOrders=(orders:any[],serverTime:number)=>orders.map(x=>({id:x.i
 export function headerSnapshot(o:any,sinceTime:number){
  const ticks:any[]=Array.isArray(o?.atlas?.ticks)?o.atlas.ticks:[],filled=ticks.filter(t=>t.filledQuantity>0);
  return {serverTime:o.serverTime,remainingMs:o.remainingMs,lastPrice:o.lastPrice??null,bestBid:o.book?.bestBid??null,bestAsk:o.book?.bestAsk??null,position:o.position?.position??0,pnl:o.position?.pnl??0,openOrders:Array.isArray(o.openOrders)?o.openOrders.length:0,atlasFillsSinceLastTurn:filled.filter(t=>t.time>sinceTime).length,atlasFillsTotal:filled.length,
+  ...(o.news?{news:{latestId:o.news.latestId,stories:o.news.stories.filter((story:{time:number})=>story.time>sinceTime)}}:{}),
   // Agents with plan and strategy tools also see their current plan and what their standing strategy has done.
   ...(o&&'strategy' in o?{plan:o.plan??null,strategy:o.strategy??null}:{})};
 }
 // One-line stand-in for a read result on later turns; the full result stays in the transcript for logs and exports.
 export function readSummary(action:string,result:any){
  const n=(v:unknown)=>Array.isArray(v)?v.length:0;
- const text=action==='get_order_book'?`Viewed the order book (${n(result?.book?.bids)+n(result?.book?.asks)} levels), your ${n(result?.openOrders)} open orders, position, recent fills and ${n(result?.atlas?.ticks)} Atlas executions`:action==='get_atlas_history'?`Viewed ${n(result?.ticks)} Atlas executions`:action==='get_fills'?`Viewed ${n(result?.fills)} recent fills`:action==='get_position'?`Viewed your position and ${n(result?.openOrders)} open orders`:action==='get_strategy'?'Viewed your plan and standing strategy':'Viewed the rules';
+ const text=action==='get_news'?`Read ${n(result?.stories)} public stories through ID ${result?.latestId??0}`:action==='get_order_book'?`Viewed the order book (${n(result?.book?.bids)+n(result?.book?.asks)} levels), your ${n(result?.openOrders)} open orders, position, recent fills and ${n(result?.atlas?.ticks)} Atlas executions`:action==='get_atlas_history'?`Viewed ${n(result?.ticks)} Atlas executions`:action==='get_fills'?`Viewed ${n(result?.fills)} recent fills`:action==='get_position'?`Viewed your position and ${n(result?.openOrders)} open orders`:action==='get_strategy'?'Viewed your plan and standing strategy':'Viewed the rules';
  return {ephemeral:true,note:text+' on that turn; call the tool again for current data.'};
 }
 export function replayView(entries:TranscriptEntry[]):ChatMessage[]{return entries.map(e=>e.replay??e.message);}

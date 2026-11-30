@@ -1,7 +1,7 @@
 import {DEFAULT_BOT_MODE,type BotMode} from './modes.ts';
 import {env} from 'cloudflare:workers';
 import {defaultAgent,DEFAULT_MAX_TOKENS,DEFAULT_STRATEGY,presetCallLimit} from './presets.ts';
-import {addAgent,addEvent,ArenaError,callLimit,createGame,DURATION,durationOf,ensureRunning,intent,MIN_DECISION_GAP_MS,observation,orderBook,publicState,RULES,modeRules,rulesFor,startGame,strategyView,type AgentSpec,type Game,type Intent} from './engine.ts';
+import {addAgent,addEvent,ArenaError,callLimit,createGame,DURATION,durationOf,ensureRunning,intent,newsFeed,MIN_DECISION_GAP_MS,observation,orderBook,publicState,RULES,modeRules,rulesFor,startGame,strategyView,type AgentSpec,type Game,type Intent} from './engine.ts';
 import {agentAuth,authenticate,change,insertGame,replayMessages,reserveDefaultCall} from './store.ts';
 import {converse,headerSnapshot,labelParty,labelTicks,leanOrders,leanPosition,leanSnapshot,leanToolResult,partyLabels,READ_TOOLS,readSummary,scriptedCompletion,type ChatMessage,type Completion} from './conversation.ts';
 import {addTokenUsage} from './usage.ts';
@@ -10,6 +10,7 @@ export async function makeGame(specs:AgentSpec[]=[],seed=42,owner='',durationMs:
 export function runAction(g:Game,agentToken:string,input:any,now:number){
  const a=agentAuth(g,agentToken);
  if(input.action==='invalid_tool_arguments')throw new ArenaError('The tool call arguments were not a valid JSON object, so nothing was executed'+(typeof input.reason==='string'&&input.reason?' (received: '+input.reason.slice(0,300)+')':'')+'. Send the call again with complete arguments.');
+ if(input.action==='get_news')return newsFeed(g,now,input.after_id);
  if(input.action==='get_rules')return rulesFor(g);
  if(input.action==='get_order_book')return observation(g,a,now);
  if(input.action==='get_strategy')return strategyView(g,a,now);
@@ -45,6 +46,10 @@ export async function callTool(name:string,args:any,owner=''){
   a.calls++;a.latencySamples=(a.latencySamples??0)+1;a.latencyMs+=args.latencyMs;addTokenUsage(a,usage);
   tx.record({agentId:a.id,decisionId:args.requestId,round,source:'self_reported',provider:'external',model:args.model??a.model??null,reasoningEffort:args.reasoningEffort??null,observationTime,responseTime,executionTime,llmMs:Math.round(args.latencyMs),executionMs:responseTime!==null&&executionTime!==null?executionTime-responseTime:null,stalenessMs:observationTime!==null&&executionTime!==null?executionTime-observationTime:null,...usage,late:false,actions:args.actions??null,note:args.note??null,reasoning:args.reasoning??null});
   const result={recorded:true};g.receipts.push({agentId:a.id,id:args.requestId,result});g.receipts=g.receipts.slice(-500);return result;});
+ if(name==='get_news'){
+  const {result,revision}=await change(args.gameId,(g,now)=>{authenticate(g,args.agentToken);return newsFeed(g,now,args.after_id);});
+  return {result,revision};
+ }
  if(name==='get_results')return change(args.gameId,(g)=>{authenticate(g,args.token);return {status:g.status};});
  if(!['get_order_book','get_position','get_atlas_history','get_fills','place_order','replace_order','cancel_order','cancel_all','wait'].includes(name))throw new ArenaError('Unknown MCP tool.',404);
  return change(args.gameId,(g,now)=>runAction(g,args.agentToken,{...args,action:name},now));

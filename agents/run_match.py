@@ -21,7 +21,7 @@ def main():
     p.add_argument('--url', default=os.getenv('ARENA_URL', 'http://127.0.0.1:5173'))
     p.add_argument('--transport', choices=['auto', 'mcp', 'rest'], default=os.getenv('ARENA_TRANSPORT', 'auto'))
     p.add_argument('--seed', type=int, default=42)
-    p.add_argument('--bot-mode', choices=['market_relative', 'hidden_center'], default=os.getenv('ARENA_BOT_MODE', 'market_relative'))
+    p.add_argument('--bot-mode', choices=['market_relative', 'hidden_center', 'hidden_center_news'], default=os.getenv('ARENA_BOT_MODE', 'market_relative'))
     p.add_argument('--duration', type=int, default=int(os.environ['ARENA_DURATION_SECONDS']) if os.getenv('ARENA_DURATION_SECONDS') else None,
                    help='Round length in seconds, 30–600 (default depends on bot mode).')
     p.add_argument('--interval', type=float, default=0,

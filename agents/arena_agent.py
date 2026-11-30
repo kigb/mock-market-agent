@@ -143,6 +143,11 @@ class ArenaMCP:
             return self._rest(game+'/agents', 'POST', {'name': a['name']}, a.get('hostToken'))
         if name == 'start_game':
             return self._rest(game+'/start', 'POST', {}, a.get('hostToken'))
+        if name == 'get_news':
+            cursor = a.get('after_id', 0)
+            if type(cursor) is not int or cursor < 0:
+                raise ValueError('after_id must be a nonnegative integer')
+            return self._rest(game+'/news?after_id='+str(cursor), token=token)
         if name in ('get_order_book', 'get_position', 'get_atlas_history', 'get_fills'):
             data = self._rest(game+'/book', token=token)
             o = data['result']
@@ -272,7 +277,7 @@ class BaseAgent:
                     return
             time.sleep(max(.25, self.interval - (time.monotonic() - started)))
 
-READ_TOOLS = ('get_rules', 'get_order_book', 'get_position', 'get_atlas_history', 'get_fills')
+READ_TOOLS = ('get_news', 'get_rules', 'get_order_book', 'get_position', 'get_atlas_history', 'get_fills')
 
 def completion_usage(data: dict, headers, provider: str) -> dict:
     def count(value):
@@ -312,6 +317,7 @@ def header_snapshot(o: dict, since_time: float) -> dict:
             'bestBid': (o.get('book') or {}).get('bestBid'), 'bestAsk': (o.get('book') or {}).get('bestAsk'),
             'position': (o.get('position') or {}).get('position', 0), 'pnl': (o.get('position') or {}).get('pnl', 0),
             'openOrders': len(o.get('openOrders') or []),
+            **({'news': {'latestId': o['news']['latestId'], 'stories': [s for s in o['news']['stories'] if s['time'] > since_time]}} if 'news' in o else {}),
             'atlasFillsSinceLastTurn': sum(1 for t in ticks if (t.get('time') or 0) > since_time), 'atlasFillsTotal': len(ticks)}
 
 def read_summary(action: str, result) -> dict:
@@ -322,6 +328,8 @@ def read_summary(action: str, result) -> dict:
         text = f"Viewed the order book ({n((r.get('book') or {}).get('bids')) + n((r.get('book') or {}).get('asks'))} levels), your {n(r.get('openOrders'))} open orders, position, recent fills and {n((r.get('atlas') or {}).get('ticks'))} Atlas executions"
     elif action == 'get_atlas_history':
         text = f"Viewed {n(r.get('ticks'))} Atlas executions"
+    elif action == 'get_news':
+        text = f"Read {n(r.get('stories'))} public stories through ID {r.get('latestId', 0)}"
     elif action == 'get_fills':
         text = f"Viewed {n(r.get('fills'))} recent fills"
     elif action == 'get_position':
@@ -558,7 +566,7 @@ class ModelAgent(BaseAgent):
                 self.cache_session = f'{self.game_id}:{seat_id}'
             headers['x-session-affinity'] = self.cache_session
         system = ('Compete in this timed trading arena; the rules give durationSeconds and every snapshot gives remainingMs. Maximize final total P&L: cash plus inventory valued according to this game’s selected settlement rule. '
-                  'Market-relative mode has no hidden value and settles at trade VWAP; infer C only when hidden_center mode is explicitly selected. Obey reserved position capacity and use protected prices for taking. No opening price is supplied. '
+                  'Market-relative mode has no hidden value and settles at trade VWAP; in hidden_center and hidden_center_news modes infer C. In public news mode read the stories in each header or call get_news for earlier reports. Obey reserved position capacity and use protected prices for taking. No opening price is supplied. '
                   'Your conversation from this round is retained; each turn you get only a short header (time left, last price, best bid/ask, position, P&L, open-order count, Atlas fills since your last turn) and pull details with get_order_book, get_atlas_history, get_fills or get_position. Read results are shown only within the current decision; later turns see a one-line reminder, so read again when you need current data. '
                   'Begin every reply with one or two plain sentences saying what you see and why you act (they are logged), then call the tools in the same reply. Use the provided tool contract and server action-rate bounds. All prices are dollars. Supply quotes when needed. Read the public Atlas mechanism: the exact arrival, price protection, quantity, and settlement rules for this game. Rules: '
                   + json.dumps(o.get('rules', self.rules)) + '\nStrategy: ' + self.prompt)
@@ -566,7 +574,7 @@ class ModelAgent(BaseAgent):
         for index, reasoning in self.turn_reasoning.items():
             replayed[index] = {**replayed[index], 'reasoning_content': reasoning}
         payload = {'model': self.model, 'messages': [{'role': 'system', 'content': system}, *replayed],
-                   'tools': self.model_tools, 'tool_choice': 'auto', 'temperature': self.temperature, 'stream': False}
+                   'tools': [t for t in self.model_tools if t['function']['name'] != 'get_news' or 'news' in o], 'tool_choice': 'auto', 'temperature': self.temperature, 'stream': False}
         payload['max_completion_tokens' if self.provider == 'sail' else 'max_tokens'] = self.max_tokens
         if self.provider == 'fireworks':
             # Fireworks shortens an over-long prompt by default; ask for an error so history is never silently truncated.

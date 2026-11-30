@@ -51,6 +51,11 @@ async function route(request:Request,context:Context){
   if(!resource&&method==='GET')return json(await change(id,(g)=>{authenticate(g,token);return {}; }));
   if(resource==='start'&&method==='POST')return json(await callTool('start_game',{gameId:id,hostToken:token}));
   if(resource==='agents'&&method==='POST')return json(await callTool('register_agent',{gameId:id,hostToken:token,name:body.name}));
+  if(resource==='news'&&method==='GET'){
+   const cursor=new URL(request.url).searchParams.get('after_id');
+   if(cursor!==null&&!/^\d+$/.test(cursor))throw new ArenaError('after_id must be a nonnegative integer.');
+   return json(await callTool('get_news',{gameId:id,agentToken:token,after_id:cursor===null?0:Number(cursor)}));
+  }
   if(resource==='book'&&method==='GET')return json(await change(id,(g,now)=>observation(g,agentAuth(g,token),now)));
   if(resource==='replace'&&method==='POST')return json(await callTool('replace_order',{...body,gameId:id,agentToken:token}));
   if(resource==='orders'&&method==='POST')return json(await callTool('place_order',{...body,gameId:id,agentToken:token}));

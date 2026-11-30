@@ -46,7 +46,8 @@
               "type": "string",
               "enum": [
                 "market_relative",
-                "hidden_center"
+                "hidden_center",
+                "hidden_center_news"
               ]
             },
             "description": "Omit for default market_relative rules."
@@ -134,13 +135,14 @@
                     "type": "integer",
                     "minimum": 30,
                     "maximum": 600,
-                    "description": "Round length 30\u2013600 seconds; defaults to 60 in market_relative, 180 in hidden_center."
+                    "description": "Round length 30\u2013600 seconds; defaults to 60 in market_relative, 180 in both hidden-value modes."
                   },
                   "botMode": {
                     "type": "string",
                     "enum": [
                       "market_relative",
-                      "hidden_center"
+                      "hidden_center",
+                      "hidden_center_news"
                     ],
                     "default": "market_relative",
                     "description": "Fixed bot + settlement/risk mode for this game."
@@ -372,7 +374,7 @@
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 1000,
-                    "description": "1\u201320 in market_relative, 1\u20131000 in hidden_center; reserved position capacity is also checked."
+                    "description": "1\u201320 in market_relative, 1\u20131000 in either hidden-value mode; reserved position capacity is also checked."
                   },
                   "price": {
                     "type": "number",
@@ -861,7 +863,7 @@
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 1000,
-                    "description": "1\u201320 in market_relative, 1\u20131000 in hidden_center; reserved position capacity is also checked."
+                    "description": "1\u201320 in market_relative, 1\u20131000 in either hidden-value mode; reserved position capacity is also checked."
                   },
                   "price": {
                     "type": "number",
@@ -904,6 +906,49 @@
           }
         }
       }
+    },
+    "/api/arena/games/{id}/news": {
+      "get": {
+        "summary": "Read the published Vale Battery newswire (participant or host token)",
+        "security": [
+          {
+            "arenaToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result contains latestId and an ordered stories array with id, time, source, headline, body and optional follows."
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid token"
+          },
+          "409": {
+            "description": "This round has no public news feed or is busy"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "after_id",
+          "schema": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Exclusive story ID cursor."
+        }
+      ]
     }
   }
 }

@@ -5,7 +5,7 @@ export type Value=number|null;
 export class StrategyError extends Error{}
 // Market variables a formula may read. Prices are dollars. bestBid/bestAsk/mid/spread exclude the agent's own orders,
 // so a quote defined relative to the book does not chase itself.
-export const STRATEGY_VARIABLES=['bestBid','bestAsk','mid','spread','lastPrice','position','averageEntry','pnl','openOrders','remainingMs','elapsedMs','atlasBuys','atlasSells','atlasBuyQty','atlasSellQty','atlasBuyMax','atlasBuyMin','atlasSellMax','atlasSellMin','atlasLastPrice','atlasLastSide','atlasVwap'] as const;
+export const STRATEGY_VARIABLES=['bestBid','bestAsk','mid','spread','lastPrice','position','averageEntry','pnl','openOrders','remainingMs','elapsedMs','atlasBuys','atlasSells','atlasBuyQty','atlasSellQty','atlasBuyMax','atlasBuyMin','atlasSellMax','atlasSellMin','atlasLastPrice','atlasLastSide','atlasVwap','newsSeq'] as const;
 export const STRATEGY_INTERVAL_MS=500,MAX_STRATEGY_ORDERS=6,MAX_STRATEGY_VARS=12,MAX_FORMULA_LENGTH=240;
 const FUNCTIONS:Record<string,[number,number]>={min:[1,8],max:[1,8],abs:[1,1],clamp:[3,3],round:[1,2],floor:[1,1],ceil:[1,1],sign:[1,1],sqrt:[1,1],or:[1,8],isnull:[1,1]};
 const CONSTANTS:Record<string,Value>={true:1,false:0,null:null};

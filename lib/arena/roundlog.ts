@@ -89,6 +89,10 @@ export function roundLog({state,trajectories,decisions:allRows}:{state:State;tra
  out.push('');
  // Decision timeline, merged with Atlas arrivals.
  const events:Event[]=[],shown=new Set<string>(),hasTranscript=new Set<string>();
+ for(const story of state.news?.stories??[]){
+  const mark=state.newsReview?.path.find(p=>p.id===story.id);
+  events.push({time:story.time,order:-1,lines:[`- ${rel(story.time)} · **${story.source}** · ${story.headline}`,story.body,...(mark?[`Closing replay · hidden value at publication: ${money(mark.center)}`]:[])]});
+ }
  for(const [i,k] of (atlas.ticks as any[]).entries()){
   const makers=[...new Set((k.executions||[]).map((x:any)=>names.get(x.maker)||x.maker))].join(', ');
   const text=k.filledQuantity>0?`**Atlas** ${k.side==='buy'?'buys':'sells'} ${k.filledQuantity}${k.requestedQuantity?'/'+k.requestedQuantity:''} @ ${money(k.averageFillPrice)}${k.limitPrice!=null?' (limit '+money(k.limitPrice)+')':''} from ${makers||'the book'}`:`**Atlas** ${k.side} ${k.requestedQuantity??''} at limit ${money(k.limitPrice)}: no fill${k.skipReason?' ('+k.skipReason+')':''} (best ${k.side==='buy'?'ask':'bid'} ${money(k.bestAvailablePrice)})`;

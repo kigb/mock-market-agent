@@ -10,6 +10,7 @@ this is a second implementation so the arena operator is not the only party who 
 """
 from bisect import bisect_right
 from itertools import accumulate
+from pathlib import Path
 import hashlib
 import json
 import math
@@ -59,6 +60,39 @@ def replay(seed: int, secret_hex: str, started_at: int, ends_at: int, version='h
                   if weights else js_round((u * 2 - 1) * LIMIT_BAND_CENTS))
         plan.append({'time': t, 'side': side, 'quantity': quantity, 'limit': center + offset})
     return center, plan
+
+def replay_news(seed, secret_hex, start, end):
+    """Replay the versioned story catalog and independent news stream in integer cents."""
+    initial, arrivals = replay(seed, secret_hex, start, end, 'hidden-center-v2')
+    catalog = json.loads((Path(__file__).resolve().parents[1] / 'lib/arena/news-catalog-v1.json').read_text())
+    key = hashlib.sha256(bytes.fromhex(secret_hex) + b'hidden_center_news:stories:v1').digest()
+    draw = uniform_stream(key, seed).__next__
+    duration = end - start
+    count = min(12, max(4, math.ceil(duration / 180000)))
+    recap = 1 + math.floor(draw() * (count - 1))
+    stories, path, center = [], [], initial
+    for i in range(count):
+        time = start + math.floor(duration * (i + .55 + .4 * draw()) / (count + .4))
+        if i == recap:
+            prior = stories[-1]
+            story = dict(source='Evening Business Review', headline='In the business digest: ' + prior['headline'],
+                         body='The digest cites the earlier ' + prior['source'] + ' report. ' + prior['body'], follows=prior['id'])
+        else:
+            item = catalog['dispatches'][math.floor(draw() * len(catalog['dispatches']))]
+            regional = draw() < .5
+            cents = (190 if regional else 65) + math.floor(draw() * (211 if regional else 111))
+            center = max(0, min(10000, center + item['direction'] * cents))
+            scope = 'Company staff say several operating regions are affected.' if regional else 'The change applies to one local operating site.'
+            story = dict(source=item['source'], headline=item['headline'] + ' at ' + catalog['projects'][i], body=item['body'] + ' ' + scope)
+        stories.append(dict(id=i+1, time=time, **story))
+        path.append(dict(id=i+1, time=time, center=center / 100))
+    timepoints = [e['time'] for e in path]
+    centers = [initial] + [js_round(e['center'] * 100) for e in path]
+    for arrival in arrivals:
+        current = centers[bisect_right(timepoints, arrival['time'])]
+        arrival['limit'] = max(0, min(10000, current + arrival['limit'] - initial))
+    return center, arrivals, dict(latestId=count, stories=stories), dict(initialCenter=initial/100, path=path)
+
 
 def replay_relative(seed, secret_hex, started_at, ends_at):
     def channel(name):
@@ -119,10 +153,16 @@ def verify(report: dict) -> bool:
         print(f'Relative plan OK: {len(plan)} arrivals, sizes, distances and recorded book-based limits match; no hidden center. Full price/FIFO verification also needs the ordered action log.')
         return ok
     version = (state.get('rules') or {}).get('rulesVersion', 'hidden-center-v1')
-    if version not in ('hidden-center-v1', 'hidden-center-v2'):
+    if version == 'hidden-center-news-v1':
+        center, plan, feed, review = replay_news(state['seed'], secret, state['startedAt'], state['endsAt'])
+        if state.get('news') != feed or state.get('newsReview') != review or state.get('settlementPrice') != center/100:
+            print('NEWS REPLAY MISMATCH: published stories, value path or settlement differs from the commitment.')
+            return False
+    elif version in ('hidden-center-v1', 'hidden-center-v2'):
+        center, plan = replay(state['seed'], secret, state['startedAt'], state['endsAt'], version)
+    else:
         print(f'UNKNOWN HIDDEN-CENTER RULES VERSION: {version}')
         return False
-    center, plan = replay(state['seed'], secret, state['startedAt'], state['endsAt'], version)
     if abs(center / 100 - atlas['center']) > 1e-9:
         print(f'CENTER MISMATCH: replayed {center/100:.2f}, revealed {atlas["center"]}')
         ok = False
