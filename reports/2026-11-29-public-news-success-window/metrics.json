@@ -1,0 +1,548 @@
+{
+ "start": 1796011477224,
+ "end": 1796012603390,
+ "sec": 1126.166,
+ "initial": 37.53,
+ "leaders": [
+  {
+   "sec": 1126.166,
+   "name": "Muse Spark Open · medium",
+   "C": 41.09,
+   "pnl": 337.81,
+   "position": 139,
+   "cash": -5373.7,
+   "realized": 363.43,
+   "qty": 979,
+   "fills": 89,
+   "makerqty": 925,
+   "peer": 243.43,
+   "atlas": -59.53,
+   "news": 153.91,
+   "mark_last": 457.35
+  },
+  {
+   "sec": 1126.166,
+   "name": "MiniMax M3 · low + strategy",
+   "C": 41.09,
+   "pnl": 75.15,
+   "position": 0,
+   "cash": 75.15,
+   "realized": 75.15,
+   "qty": 90,
+   "fills": 16,
+   "makerqty": 30,
+   "peer": 131.35,
+   "atlas": 0.0,
+   "news": -56.2,
+   "mark_last": 75.15
+  },
+  {
+   "sec": 1126.166,
+   "name": "Inkling 2 Small · low",
+   "C": 41.09,
+   "pnl": 45.27,
+   "position": 3,
+   "cash": -78.0,
+   "realized": 45.6,
+   "qty": 159,
+   "fills": 56,
+   "makerqty": 153,
+   "peer": 110.95,
+   "atlas": -88.66,
+   "news": 22.98,
+   "mark_last": 47.85
+  },
+  {
+   "sec": 1126.166,
+   "name": "DeepSeek V4.1 Flash · off",
+   "C": 41.09,
+   "pnl": -21.21,
+   "position": 15,
+   "cash": -637.56,
+   "realized": -15.06,
+   "qty": 751,
+   "fills": 91,
+   "makerqty": 649,
+   "peer": 101.07,
+   "atlas": -224.13,
+   "news": 101.85,
+   "mark_last": -8.31
+  },
+  {
+   "sec": 1126.166,
+   "name": "GLM 5.3 · low",
+   "C": 41.09,
+   "pnl": -22.95,
+   "position": 10,
+   "cash": -433.85,
+   "realized": -20.85,
+   "qty": 378,
+   "fills": 54,
+   "makerqty": 368,
+   "peer": 90.7,
+   "atlas": -168.53,
+   "news": 54.88,
+   "mark_last": -14.35
+  },
+  {
+   "sec": 1126.166,
+   "name": "GLM 5.3 · high",
+   "C": 41.09,
+   "pnl": -116.27,
+   "position": 7,
+   "cash": -403.9,
+   "realized": -110.05,
+   "qty": 1301,
+   "fills": 142,
+   "makerqty": 1243,
+   "peer": -168.76,
+   "atlas": -41.07,
+   "news": 93.56,
+   "mark_last": -110.25
+  },
+  {
+   "sec": 1126.166,
+   "name": "MiniMax M3 · low",
+   "C": 41.09,
+   "pnl": -477.59,
+   "position": -11,
+   "cash": -25.6,
+   "realized": -487.6,
+   "qty": 2805,
+   "fills": 234,
+   "makerqty": 122,
+   "peer": -508.74,
+   "atlas": -77.22,
+   "news": 108.37,
+   "mark_last": -487.05
+  }
+ ],
+ "calls": 5603,
+ "stats": [
+  {
+   "name": "DeepSeek V4.1 Flash · off",
+   "n": 427,
+   "decisions": 256,
+   "median_sec": 1.85,
+   "order_rounds": 114,
+   "wait_only": 136,
+   "flagged": 0,
+   "flagged_wait": 0,
+   "auto": {},
+   "installs": 0,
+   "last_success": 1126.099
+  },
+  {
+   "name": "GLM 5.3 · low",
+   "n": 1035,
+   "decisions": 1035,
+   "median_sec": 1.01,
+   "order_rounds": 30,
+   "wait_only": 1004,
+   "flagged": 0,
+   "flagged_wait": 0,
+   "auto": {},
+   "installs": 0,
+   "last_success": 1124.536
+  },
+  {
+   "name": "MiniMax M3 · low",
+   "n": 751,
+   "decisions": 712,
+   "median_sec": 1.3,
+   "order_rounds": 450,
+   "wait_only": 188,
+   "flagged": 0,
+   "flagged_wait": 0,
+   "auto": {},
+   "installs": 0,
+   "last_success": 1124.774
+  },
+  {
+   "name": "MiniMax M3 · low + strategy",
+   "n": 717,
+   "decisions": 705,
+   "median_sec": 1.41,
+   "order_rounds": 42,
+   "wait_only": 662,
+   "flagged": 644,
+   "flagged_wait": 631,
+   "auto": {
+    "place": 14,
+    "replace": 11
+   },
+   "installs": 7,
+   "last_success": 1124.644
+  },
+  {
+   "name": "Inkling 2 Small · low",
+   "n": 1147,
+   "decisions": 879,
+   "median_sec": 0.95,
+   "order_rounds": 62,
+   "wait_only": 812,
+   "flagged": 0,
+   "flagged_wait": 0,
+   "auto": {},
+   "installs": 0,
+   "last_success": 1124.003
+  },
+  {
+   "name": "Muse Spark Open · medium",
+   "n": 709,
+   "decisions": 505,
+   "median_sec": 0.87,
+   "order_rounds": 168,
+   "wait_only": 335,
+   "flagged": 0,
+   "flagged_wait": 0,
+   "auto": {},
+   "installs": 0,
+   "last_success": 1125.786
+  },
+  {
+   "name": "GLM 5.3 · high",
+   "n": 817,
+   "decisions": 808,
+   "median_sec": 1.07,
+   "order_rounds": 80,
+   "wait_only": 724,
+   "flagged": 0,
+   "flagged_wait": 0,
+   "auto": {},
+   "installs": 0,
+   "last_success": 1126.166
+  }
+ ],
+ "timeline": [
+  {
+   "id": 1,
+   "sec": 131.588,
+   "headline": "Inspection sends finished packs back for rework at North Quay",
+   "body": "A batch of Vale Battery packs must return to the factory for testing. The manufacturer will cover the work under warranty. The change applies to one local operating site.",
+   "C": 36.73,
+   "prior": 37.53,
+   "pre": {
+    "lo": 101.588,
+    "hi": 131.587999,
+    "qty": 46,
+    "n": 5,
+    "peer": 46,
+    "mae": 3.5569565217391292,
+    "vwap": 41.08695652173913
+   },
+   "post": {
+    "lo": 131.587999,
+    "hi": 161.587999,
+    "qty": 149,
+    "n": 12,
+    "peer": 130,
+    "mae": 1.3384563758389243,
+    "vwap": 36.006711409395976
+   }
+  },
+  {
+   "id": 2,
+   "sec": 272.469,
+   "headline": "Inspector clears a second assembly line at Bellwater",
+   "body": "An inspector has signed off on an additional line at Vale Battery. The plant can now fill orders that had been waiting for production slots. Company staff say several operating regions are affected.",
+   "C": 39.07,
+   "prior": 36.73,
+   "pre": {
+    "lo": 242.469,
+    "hi": 272.468999,
+    "qty": 282,
+    "n": 29,
+    "peer": 266,
+    "mae": 0.5263475177304973,
+    "vwap": 36.963652482269495
+   },
+   "post": {
+    "lo": 272.468999,
+    "hi": 302.468999,
+    "qty": 314,
+    "n": 30,
+    "peer": 295,
+    "mae": 0.9014649681528666,
+    "vwap": 39.31815286624204
+   }
+  },
+  {
+   "id": 3,
+   "sec": 488.385,
+   "headline": "Inspector clears a second assembly line at Alder Ridge",
+   "body": "An inspector has signed off on an additional line at Vale Battery. The plant can now fill orders that had been waiting for production slots. The change applies to one local operating site.",
+   "C": 40.44,
+   "prior": 39.07,
+   "pre": {
+    "lo": 458.385,
+    "hi": 488.384999,
+    "qty": 152,
+    "n": 17,
+    "peer": 130,
+    "mae": 1.3648684210526318,
+    "vwap": 40.43486842105263
+   },
+   "post": {
+    "lo": 488.384999,
+    "hi": 518.384999,
+    "qty": 243,
+    "n": 23,
+    "peer": 234,
+    "mae": 0.9250205761316891,
+    "vwap": 41.31069958847737
+   }
+  },
+  {
+   "id": 4,
+   "sec": 626.685,
+   "headline": "Rail route opens for battery shipments at Port Rowan",
+   "body": "Vale Battery can now ship packed cells by rail directly to customers. The company had been paying for refrigerated trucks on that route. The change applies to one local operating site.",
+   "C": 41.93,
+   "prior": 40.44,
+   "pre": {
+    "lo": 596.685,
+    "hi": 626.684999,
+    "qty": 39,
+    "n": 12,
+    "peer": 11,
+    "mae": 0.2971794871794893,
+    "vwap": 40.737179487179496
+   },
+   "post": {
+    "lo": 626.684999,
+    "hi": 656.684999,
+    "qty": 157,
+    "n": 18,
+    "peer": 144,
+    "mae": 0.7914649681528657,
+    "vwap": 41.97993630573249
+   }
+  },
+  {
+   "id": 5,
+   "sec": 793.475,
+   "headline": "Inspector clears a second assembly line at Marsh End",
+   "body": "An inspector has signed off on an additional line at Vale Battery. The plant can now fill orders that had been waiting for production slots. The change applies to one local operating site.",
+   "C": 43.55,
+   "prior": 41.93,
+   "pre": {
+    "lo": 763.475,
+    "hi": 793.474999,
+    "qty": 9,
+    "n": 6,
+    "peer": 0,
+    "mae": 0.22111111111111134,
+    "vwap": 42.055555555555564
+   },
+   "post": {
+    "lo": 793.474999,
+    "hi": 823.474999,
+    "qty": 49,
+    "n": 5,
+    "peer": 45,
+    "mae": 1.4091836734693846,
+    "vwap": 42.14081632653061
+   }
+  },
+  {
+   "id": 6,
+   "sec": 1023.461,
+   "headline": "Inspection sends finished packs back for rework at South Ferry",
+   "body": "A batch of Vale Battery packs must return to the factory for testing. The manufacturer will cover the work under warranty. Company staff say several operating regions are affected.",
+   "C": 41.09,
+   "prior": 43.55,
+   "pre": {
+    "lo": 993.461,
+    "hi": 1023.460999,
+    "qty": 9,
+    "n": 3,
+    "peer": 0,
+    "mae": 1.0499999999999972,
+    "vwap": 42.5
+   },
+   "post": {
+    "lo": 1023.460999,
+    "hi": 1053.460999,
+    "qty": 60,
+    "n": 11,
+    "peer": 52,
+    "mae": 0.9033333333333301,
+    "vwap": 41.99333333333333
+   }
+  }
+ ],
+ "phases": [
+  {
+   "lo": 0,
+   "hi": 600,
+   "qty": 2763,
+   "n": 309,
+   "peer": 2459,
+   "mae": 2.245736518277232,
+   "vwap": 40.252464712269266
+  },
+  {
+   "lo": 600,
+   "hi": 1126.166,
+   "qty": 727,
+   "n": 123,
+   "peer": 514,
+   "mae": 0.8007290233837674,
+   "vwap": 41.986176066024754
+  }
+ ],
+ "full": {
+  "lo": 0,
+  "hi": 1126.166,
+  "qty": 3490,
+  "n": 432,
+  "peer": 2973,
+  "mae": 1.9447277936962728,
+  "vwap": 40.61361318051576
+ },
+ "pairs": [
+  [
+   "GLM 5.3 · high",
+   "MiniMax M3 · low",
+   970
+  ],
+  [
+   "MiniMax M3 · low",
+   "Muse Spark Open · medium",
+   816
+  ],
+  [
+   "DeepSeek V4.1 Flash · off",
+   "MiniMax M3 · low",
+   553
+  ],
+  [
+   "GLM 5.3 · low",
+   "MiniMax M3 · low",
+   283
+  ],
+  [
+   "Atlas",
+   "GLM 5.3 · high",
+   202
+  ],
+  [
+   "Inkling 2 Small · low",
+   "MiniMax M3 · low",
+   107
+  ],
+  [
+   "Atlas",
+   "DeepSeek V4.1 Flash · off",
+   97
+  ],
+  [
+   "Atlas",
+   "Muse Spark Open · medium",
+   80
+  ],
+  [
+   "Atlas",
+   "MiniMax M3 · low",
+   56
+  ],
+  [
+   "Atlas",
+   "GLM 5.3 · low",
+   54
+  ],
+  [
+   "GLM 5.3 · high",
+   "Muse Spark Open · medium",
+   48
+  ],
+  [
+   "DeepSeek V4.1 Flash · off",
+   "GLM 5.3 · high",
+   36
+  ],
+  [
+   "GLM 5.3 · high",
+   "MiniMax M3 · low + strategy",
+   29
+  ],
+  [
+   "Atlas",
+   "Inkling 2 Small · low",
+   28
+  ],
+  [
+   "MiniMax M3 · low",
+   "MiniMax M3 · low + strategy",
+   20
+  ],
+  [
+   "DeepSeek V4.1 Flash · off",
+   "GLM 5.3 · low",
+   19
+  ],
+  [
+   "DeepSeek V4.1 Flash · off",
+   "MiniMax M3 · low + strategy",
+   18
+  ],
+  [
+   "MiniMax M3 · low + strategy",
+   "Muse Spark Open · medium",
+   15
+  ],
+  [
+   "DeepSeek V4.1 Flash · off",
+   "Inkling 2 Small · low",
+   15
+  ],
+  [
+   "DeepSeek V4.1 Flash · off",
+   "Muse Spark Open · medium",
+   13
+  ],
+  [
+   "GLM 5.3 · high",
+   "GLM 5.3 · low",
+   10
+  ],
+  [
+   "GLM 5.3 · low",
+   "MiniMax M3 · low + strategy",
+   8
+  ],
+  [
+   "GLM 5.3 · high",
+   "Inkling 2 Small · low",
+   6
+  ],
+  [
+   "GLM 5.3 · low",
+   "Muse Spark Open · medium",
+   4
+  ],
+  [
+   "Inkling 2 Small · low",
+   "Muse Spark Open · medium",
+   3
+  ]
+ ],
+ "atlas": {
+  "sec": 1126.166,
+  "name": "Atlas",
+  "C": 41.09,
+  "pnl": 179.79,
+  "position": -163,
+  "cash": 6877.46,
+  "realized": 171.08,
+  "qty": 517,
+  "fills": 182,
+  "makerqty": 0,
+  "peer": 0.0,
+  "atlas": 659.14,
+  "news": -479.35,
+  "mark_last": 39.61
+ },
+ "samples": 225
+}

@@ -162,6 +162,8 @@ A standing strategy changes what a comparison measures: an agent with one is jud
 
 The 30-minute Fireworks experiment compared standing strategies with direct orders at the same reasoning effort for MiniMax M3 and Kimi K3.1 Pro. [Results, P&L curves and counterparty analysis](reports/2026-11-27-hidden-c-standing-strategies/README.md)
 
+Seven Fireworks seats traded through six public stories that changed the hidden value. [Public-news experiment, decision audit and P&L curves](reports/2026-11-29-public-news-success-window/README.md)
+
 ## Round log
 
 Every finished round has a human-readable log. Press **Show round log** or **Download .md** on the results page, call `GET /api/arena/games/{id}/log`, or export with `POST /api/arena/games/{id}/export?format=markdown`; `run_match.py` saves one next to its results JSON. It contains the final leaderboard with latency and staleness, a market timeline (last price, bid/ask, spread, volume, Atlas fills, agent fills, decisions and errors per bucket), a chronological decision timeline in which each entry shows what the agent **saw** (last price, book, position, P&L, open orders, time left), what it **thought** (the full hidden reasoning, when the provider returns it), what it **said** (its visible reply), what it **did** (each tool call with its outcome: open, filled at a price, canceled, rejected), interleaved with every Atlas arrival (price, limit, counterparty, or why it did not fill) and provider errors, and a per-agent summary (action counts, fills, P&L path with peak and trough, latency, staleness, missed fills, late rounds). Credentials are never included.
