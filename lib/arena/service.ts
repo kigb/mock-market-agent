@@ -1,6 +1,6 @@
 import {DEFAULT_BOT_MODE,type BotMode} from './modes.ts';
 import {env} from 'cloudflare:workers';
-import {defaultAgent,DEFAULT_MAX_TOKENS,DEFAULT_STRATEGY,presetCallLimit} from './presets.ts';
+import {registeredAgentPreset,DEFAULT_MAX_TOKENS,DEFAULT_STRATEGY,presetCallLimit} from './presets.ts';
 import {addAgent,addEvent,ArenaError,callLimit,createGame,DURATION,durationOf,ensureRunning,intent,newsFeed,MIN_DECISION_GAP_MS,observation,orderBook,publicState,RULES,modeRules,rulesFor,startGame,strategyView,type AgentSpec,type Game,type Intent} from './engine.ts';
 import {agentAuth,authenticate,change,insertGame,replayMessages,reserveDefaultCall} from './store.ts';
 import {converse,headerSnapshot,labelParty,labelTicks,leanOrders,leanPosition,leanSnapshot,leanToolResult,partyLabels,READ_TOOLS,readSummary,scriptedCompletion,type ChatMessage,type Completion} from './conversation.ts';
@@ -125,7 +125,7 @@ export async function decision(id:string,token:string,config:ModelConfig|undefin
  };
  try{
   if(claim.result.preset){
-   const p=defaultAgent(claim.result.preset);
+   const p=registeredAgentPreset(claim.result.preset);
    const key=p?.provider==='fireworks'?env.FIREWORKS_API_KEY:env.SAIL_API_KEY;
    if(!p||!key)throw new ArenaError('This included agent has no configured provider access.',503);
    config={provider:p.provider,model:p.model,apiKey:key,temperature:.3,maxTokens:p.maxTokens??DEFAULT_MAX_TOKENS,prompt:DEFAULT_STRATEGY,reasoningEffort:p.reasoningEffort};

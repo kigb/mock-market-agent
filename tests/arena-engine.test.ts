@@ -56,29 +56,29 @@ test('six provided presets span speeds with one large-model control, pin models 
  assert.equal(g.agents.find(a=>a.preset==='fw-kimi-pro')?.name,'Kimi K3.1 Pro · low');
 });
 
-test('nine provided presets: seven plain agents across six labs and four reasoning tiers, plus two strategy-tool twins',async()=>{
+test('strategy lineup includes Inkling at low effort and a matched MiniMax standing-strategy seat',async()=>{
  const {DEFAULT_AGENTS}=await import('../lib/arena/presets.ts');
- assert.equal(DEFAULT_AGENTS.length,9);
+ assert.equal(DEFAULT_AGENTS.length,7);
  const specs=DEFAULT_AGENTS.map(a=>({...a}));
  const g=createGame('preset-fixture','host','',specs,1000);
- assert.equal(g.agents.filter(a=>a.preset).length,9);
- assert.equal(new Set(DEFAULT_AGENTS.map(a=>a.size.split(' · ')[0])).size,6,'six labs');
+ assert.equal(g.agents.filter(a=>a.preset).length,7);
+ assert.equal(new Set(DEFAULT_AGENTS.map(a=>a.size.split(' · ')[0])).size,5,'five labs');
  assert.ok(DEFAULT_AGENTS.every(a=>a.provider==='fireworks'&&a.model.startsWith('accounts/fireworks/models/')),'full Fireworks model paths');
- assert.ok(!DEFAULT_AGENTS.some(a=>/nemotron|qwen/i.test(a.model)),'no Nemotron or Qwen slot');assert.deepEqual([...new Set(DEFAULT_AGENTS.filter(a=>/flash/i.test(a.model)).map(a=>a.preset))],['fw-deepseek-flash'],'one Flash-class model');
+ assert.ok(!DEFAULT_AGENTS.some(a=>/kimi|gpt-oss|nemotron|qwen/i.test(a.model)));assert.deepEqual([...new Set(DEFAULT_AGENTS.filter(a=>/flash/i.test(a.model)).map(a=>a.preset))],['fw-deepseek-flash'],'one Flash-class model');
  // Every slot states its effort (the provider default can spend the whole completion on thinking); the plain agents span all four tiers.
  const plain=DEFAULT_AGENTS.filter(a=>!a.strategyTools),twins=DEFAULT_AGENTS.filter(a=>a.strategyTools);
- assert.equal(plain.length,7);assert.deepEqual(['none','low','medium','high'].map(tier=>plain.filter(a=>a.reasoningEffort===tier).length),[1,2,2,2]);
+ assert.equal(plain.length,6);assert.deepEqual(['none','low','medium','high'].map(tier=>plain.filter(a=>a.reasoningEffort===tier).length),[1,3,1,1]);
  assert.deepEqual(plain.filter(a=>a.model.endsWith('/glm-5p3')).map(a=>a.reasoningEffort),['low','high'],'one model at two reasoning budgets');
  // Each strategy-tool agent plays beside an untreated control: same model, same reasoning effort, same everything else.
- assert.deepEqual(twins.map(a=>a.preset),['fw-minimax-strategy','fw-kimi-pro-strategy']);
+ assert.deepEqual(twins.map(a=>a.preset),['fw-minimax-strategy']);
  for(const twin of twins){const control=plain.find(a=>a.model===twin.model)!;assert.equal(control.reasoningEffort,twin.reasoningEffort);assert.equal(control.intervalMs,twin.intervalMs);assert.equal(control.maxTokens,twin.maxTokens);assert.equal(twin.name,control.name+' + strategy');}
- assert.deepEqual(g.agents.filter(a=>a.strategyTools).map(a=>a.preset),['fw-minimax-strategy','fw-kimi-pro-strategy'],'the flag comes from the preset, not the client');
+ assert.deepEqual(g.agents.filter(a=>a.strategyTools).map(a=>a.preset),['fw-minimax-strategy'],'the flag comes from the preset, not the client');
  const pinned=createGame('pinned','h','',[{...plain[0],strategyTools:true},{...twins[0],strategyTools:false}],1000);
  assert.deepEqual(pinned.agents.filter(a=>a.strategyTools).map(a=>a.preset),[twins[0].preset]);
  assert.throws(()=>createGame('x','h','',[{...plain[0],strategyTools:'yes' as any}],1000),/strategyTools must be a boolean/);
  // Tiers a live probe showed to fail: rejected values, or thinking that exhausts the 4,096-token completion.
  const tiers=(slug:string)=>DEFAULT_AGENTS.filter(a=>a.model.endsWith('/'+slug)).map(a=>a.reasoningEffort);
- assert.deepEqual(tiers('deepseek-v4p1-flash-1017'),['none']);assert.ok(!tiers('gpt-oss-120b').some(t=>t==='none'||t==='high'));assert.ok(!tiers('glm-5p3').includes('none'));assert.ok(!tiers('muse-spark-open').includes('none'));
+ assert.deepEqual(tiers('deepseek-v4p1-flash-1017'),['none']);assert.deepEqual(tiers('inkling-2-small'),['low']);assert.ok(!tiers('glm-5p3').includes('none'));assert.ok(!tiers('muse-spark-open').includes('none'));
  for(const p of DEFAULT_AGENTS){
   assert.equal(g.agents.find(a=>a.preset===p.preset)?.intervalMs,0);
   assert.throws(()=>createGame('x','h','',[{...p,model:'arbitrary-model'}],1000));
@@ -89,9 +89,30 @@ test('nine provided presets: seven plain agents across six labs and four reasoni
  assert.ok(!JSON.stringify(publicState(g,1000)).includes('apiKey'));
 });
 
+test('saved strategy drafts replace GPT-OSS, preserve custom seats and leave existing rounds readable',async()=>{
+ const {defaultAgent,registeredAgentPreset,upgradeStrategyDraft}=await import('../lib/arena/presets.ts');
+ const retired=['fw-gpt-oss','fw-kimi-pro-high','fw-kimi-pro-strategy'];
+ for(const id of retired){
+  const old=registeredAgentPreset(id)!;
+  assert.ok(old);assert.equal(defaultAgent(id),undefined);
+  assert.throws(()=>createGame('retired','host','',[old],1000),/Unknown arena-provided agent/);
+ }
+ const custom={name:'Private desk'},maker={preset:'fw-minimax',name:'MiniMax'},inkling={preset:'fw-inkling-2-small-low',name:'Inkling 2 Small'};
+ const upgrade=(seats:{preset?:string;name:string}[])=>upgradeStrategyDraft(seats,p=>{
+  assert.equal(p.preset,inkling.preset);return inkling;
+ });
+ const draft:{preset?:string;name:string}[]=[maker,{preset:retired[0],name:'old'},custom,...retired.slice(1).map(preset=>({preset,name:'old'}))];
+ const updated=upgrade(draft);
+ assert.deepEqual(updated,[maker,inkling,custom]);assert.equal(upgrade(updated),updated);
+ assert.deepEqual(upgrade([...draft,inkling]),[maker,custom,inkling]);
+ assert.deepEqual(upgrade(draft.filter(a=>a.preset!==retired[0])),[maker,custom]);
+});
+
 test('Fireworks sends max_tokens, refuses silent prompt truncation, and passes reasoning effort only when set',async()=>{
  const bodies:any[]=[],mock:typeof fetch=async(_url,init)=>{bodies.push(JSON.parse(init!.body as string));return Response.json({choices:[{message:{tool_calls:[{function:{name:'wait',arguments:'{}'}}]}}]});};
- await infer({provider:'fireworks',model:'accounts/fireworks/models/gpt-oss-120b',apiKey:'TEST_ONLY',maxTokens:4096,reasoningEffort:'low'},{},12000,mock);
+ const {model,reasoningEffort}= (await import('../lib/arena/presets.ts')).DEFAULT_AGENTS.find(a=>a.preset==='fw-inkling-2-small-low')!;
+ await infer({provider:'fireworks',model,apiKey:'TEST_ONLY',maxTokens:4096,reasoningEffort},{},12000,mock);
+ assert.equal(bodies[0].model,'accounts/fireworks/models/inkling-2-small');
  await infer({provider:'fireworks',model:'accounts/fireworks/models/glm-5p3-flash',apiKey:'TEST_ONLY'},{},12000,mock);
  assert.equal(bodies[0].max_tokens,4096);assert.equal(bodies[0].max_completion_tokens,undefined);assert.equal(bodies[0].metadata,undefined);
  assert.equal(bodies[0].context_length_exceeded_behavior,'error');assert.equal(bodies[0].reasoning_effort,'low');

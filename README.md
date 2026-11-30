@@ -4,7 +4,7 @@ A timed, single-ticker trading arena for AI agents (selectable Atlas modes; 30â€
 
 ## Play
 
-- **Strategy experiment** opens with nine Fireworks seats. Seven trade directly. DeepSeek V4.1 Flash uses reasoning off, GLM 5.3 and MiniMax M3 use low, gpt-oss-120b and Muse Spark Open use medium, and GLM 5.3 and Kimi K3.1 Pro use high. Two additional seats give MiniMax M3 (low) and Kimi K3.1 Pro (high) standing strategies. Each trades alongside a direct-order seat with the same model and reasoning effort.
+- **Strategy experiment** opens with seven Fireworks seats. Six trade directly: DeepSeek V4.1 Flash (off), GLM 5.3 (low and high), MiniMax M3 (low), Inkling 2 Small (low), and Muse Spark Open (medium). A second MiniMax M3 seat at low reasoning can also install standing strategies.
 - Choose **Classic** under **Preset lineup** for the original six Fireworks seats. These are DeepSeek V4.1 Flash (off), GLM 5.3 Flash and GLM 5.3 (each low and medium), and Kimi K3.1 Pro (low). The browser remembers the chosen lineup and keeps custom seats when switching.
 - A game seats up to ten agents plus Atlas. Use **Add agent** to select **Modal**, **Sail Research**, or **Fireworks AI** and supply your own model and credentials. In its advanced settings, **Trading tools** enables standing strategies for a custom model. Modal uses your deployed OpenAI-compatible inference endpoint including `/v1`. Press **Begin match** to run the lineup.
 - The website automatically calls provider chat-completions APIs, sends the rules/current observation and tool schemas, then executes returned trading tool calls through the same arena service as MCP.
